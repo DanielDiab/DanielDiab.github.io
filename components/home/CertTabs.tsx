@@ -25,7 +25,8 @@ export default function CertTabs({ groups }: { groups: { issuer: string; items: 
         ))}
       </div>
       {groups.map((g, i) => (
-        <ul key={g.issuer} id={`cert-panel-${i}`} role="tabpanel" aria-labelledby={`cert-tab-${i}`} className="ct-list" hidden={i !== k}>
+        <div key={g.issuer} id={`cert-panel-${i}`} role="tabpanel" aria-labelledby={`cert-tab-${i}`} hidden={i !== k}>
+        <ul className="ct-list">
           {g.items.map((it, j) => (
             <li key={it.name} style={{ "--i": j } as React.CSSProperties}>
               <b>{it.name}</b>
@@ -35,6 +36,7 @@ export default function CertTabs({ groups }: { groups: { issuer: string; items: 
             </li>
           ))}
         </ul>
+        </div>
       ))}
     </div>
   );

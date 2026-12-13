@@ -20,12 +20,12 @@ html { scroll-behavior: smooth; }
 .sh-mark { margin-right: auto; }
 .sh-nav { display: flex; gap: 2px; }
 .sh-nav a { display: flex; align-items: baseline; gap: 8px; padding: 9px 13px; text-decoration: none; font-weight: 600; font-size: var(--s-small); transition: background-color 0.25s ease, color 0.25s ease; }
-.sh-nav a .num { color: var(--gold); font-size: 0.78em; }
+.sh-nav a .num { color: var(--gold-text); font-size: 0.78em; }
 .sh-nav a:hover { background: rgba(255, 255, 255, 0.1); }
 .sh-nav a.on { background: var(--gold); color: var(--ink); }
 .sh-nav a.on .num { color: var(--ink); }
 .sh-now { display: none; font-size: var(--s-small); font-weight: 600; }
-.sh-now span { color: var(--gold); }
+.sh-now span { color: var(--gold-text); }
 .sh-now b { margin-left: 6px; }
 .sh-cta { padding: 10px 16px; background: var(--white); color: var(--ink); font-weight: 700; font-size: var(--s-small); font-stretch: 120%; text-transform: uppercase; text-decoration: none; transition: background-color 0.2s ease; }
 .sh-cta:hover { background: var(--gold); }
@@ -40,8 +40,8 @@ html { scroll-behavior: smooth; }
 .h2-avail i { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
 .h2-avail i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--gold); animation: ping 2s var(--ease) infinite; }
 @keyframes ping { from { transform: scale(1); opacity: 0.8; } to { transform: scale(3.2); opacity: 0; } }
-.h2-role { color: var(--gold); }
-.h2-where time { color: var(--gold); margin-left: 6px; }
+.h2-role { color: var(--gold-text); }
+.h2-where time { color: var(--gold-text); margin-left: 6px; }
 
 .kn { margin: auto 0; padding: 3vh 0 4vh; font-size: clamp(4.5rem, 19vw, 23rem); line-height: 0.8; letter-spacing: -0.02em; }
 .kn-line { display: flex; align-items: center; overflow: hidden; white-space: nowrap; padding-top: 0.05em; }
@@ -138,8 +138,8 @@ html { scroll-behavior: smooth; }
 .field-ink .cmd-input::placeholder { color: rgba(225, 216, 201, 0.55); }
 .field-ink .keycap { background: rgba(255, 255, 255, 0.1); }
 .field-ink .cmd-name { font-size: clamp(1.4rem, 2.3vw, 2.25rem); }
-.field-ink .cmd-row[aria-selected="true"] { background: var(--gold); color: var(--ink); }
-.field-ink .cmd-row[aria-selected="true"] .keycap { background: var(--ink); color: var(--gold); }
+.field-ink .cmd-row[aria-expanded="true"] { background: var(--gold); color: var(--ink); }
+.field-ink .cmd-row[aria-expanded="true"] .keycap { background: var(--ink); color: var(--gold); }
 .cmd-proof { margin-top: 0; padding: 0 14px 14px 24px; background: var(--indigo); color: var(--white); }
 .cmd-proof a { color: var(--white) !important; font-weight: 700; }
 .field-ink .cmd-proof { background: var(--gold); color: var(--ink); }
@@ -252,8 +252,8 @@ html { scroll-behavior: smooth; }
 .cl-mail:hover { color: var(--gold); }
 .cl-mail:hover .round { transform: rotate(45deg) scale(1.06); }
 .cl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
-.cl-foot { padding: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: var(--gap-section); font-size: var(--s-small); opacity: 0.85; }
-.cl-foot time { color: var(--gold); }
+.cl-foot { padding: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: var(--gap-section); font-size: var(--s-small); color: rgba(246, 243, 236, 0.85); }
+.cl-foot time { color: var(--gold-text); }
 
 /* ---------- cursor ---------- */
 .cursor { position: fixed; left: 0; top: 0; z-index: 200; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
@@ -378,7 +378,7 @@ html { scroll-behavior: smooth; }
   .cs-dots { display: flex; gap: 6px; }
   .cs-dots button { display: block; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: rgba(255, 255, 255, 0.25); cursor: pointer; transition: width 0.35s var(--ease), background-color 0.35s ease; }
   .cs-dots button.on { width: 24px; background: var(--gold); }
-  .cs-swipe { font-size: var(--s-small); font-weight: 600; opacity: 0.8; }
+  .cs-swipe { font-size: var(--s-small); font-weight: 600; color: rgba(246, 243, 236, 0.85); }
   .cs-swipe .num { color: var(--gold); margin-left: 6px; }
 
   /* talks and events: a row you swipe */
