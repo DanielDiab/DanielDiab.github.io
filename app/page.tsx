@@ -64,7 +64,7 @@ export default async function Home() {
   const contact = (
     <>
       <h2 className="display pp-name">Contact</h2>
-      <p className="pp-sum">Got a workflow eating your week, or a role that fits? Send a few lines about it.</p>
+      <p className="pp-sum">Hiring for AI engineering? Let’s talk. Also open to freelance automation projects. I answer in English or Spanish.</p>
       <ul className="rows">
         <li><a href={`mailto:${profile.email}?subject=Hello%20Daniel`}>{profile.email}</a></li>
         <li><a href={profile.linkedin}>LinkedIn</a></li>

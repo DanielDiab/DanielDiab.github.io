@@ -243,15 +243,15 @@ export function Closing() {
     <section className="cl field-indigo" aria-labelledby="hello-title" data-reveal>
       <span id="hello" className="anchor" />
       <p className="chh-n rise"><span className="num">06</span><span>Contact</span></p>
-      <h2 id="hello-title" className="display cl-title"><Split text="Got a workflow eating your week?" /></h2>
-      <p className="cl-lead rise" style={css({ "--i": 4 })}>Or a role that fits? Send a few lines. I answer in English or Spanish.</p>
+      <h2 id="hello-title" className="display cl-title"><span className="cl-l"><Split text="Hiring for AI engineering?" /></span> <span className="cl-l"><Split text="Let’s talk." delay={4} /></span></h2>
+      <p className="cl-lead rise" style={css({ "--i": 4 })}>Also open to freelance automation projects. I answer in English or Spanish.</p>
       <a className="cl-mail rise" style={css({ "--i": 5 })} href={`mailto:${profile.email}?subject=Hello%20Daniel`} data-cursor="Write">
         <span>{profile.email}</span>
         <span className="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2.6" /></svg></span>
       </a>
       <div className="cl-row rise" style={css({ "--i": 6 })}>
         <CopyEmail email={profile.email} />
-        <a className="btn btn-light" href={profile.resume} download>Résumé (PDF)</a>
+        <a className="btn btn-light cl-cv" href={profile.resume} download>Résumé (PDF)</a>
         <a className="btn btn-light" href={profile.linkedin}>LinkedIn</a>
         <a className="btn btn-light" href={profile.github}>GitHub</a>
       </div>
