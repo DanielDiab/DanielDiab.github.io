@@ -568,8 +568,9 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   },
 ];
 
-// Tools used in jobs, courses and this site, without a project on display.
-export const toolbox = ["LangChain", "Voice agents", "n8n", "Azure Cosmos DB", "Open WebUI", "Next.js", "Three.js", "Node.js", "AWS", "Google Cloud", "Docker", "PostgreSQL", "MongoDB", "Redis", "Make", "Figma", "Java", "C and C++", "Linux", "SAP S/4HANA"];
+// AI and backend tools used in jobs and courses, without a project on display. Twelve at most:
+// the line is there to back the positioning, not to list everything (design and hardware live in their projects).
+export const toolbox = ["LangChain", "LangSmith", "Voice agents", "n8n", "Open WebUI", "Azure Cosmos DB", "PostgreSQL", "Redis", "Node.js", "Docker", "AWS", "Google Cloud"];
 
 // The chapter told as a sequence on the home page: each step swaps the photo beside it.
 export const chapterStory = [
