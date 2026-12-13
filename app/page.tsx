@@ -78,7 +78,7 @@ export default async function Home() {
   return (
     <>
       <Loader />
-      <SiteHeader email={profile.email} />
+      <SiteHeader email={profile.email} resume={profile.resume} />
       <Hero />
       <Skills />
       <Community />

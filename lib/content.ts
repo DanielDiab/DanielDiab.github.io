@@ -13,6 +13,8 @@ export const profile = {
   githubUser: "DanielDiab",
   linkedin: "https://www.linkedin.com/in/daniel-felipe-diab-gonzalez/",
   languages: "Spanish (native) · English (C1)",
+  // the PDF lives in public/; the hero, header, phone menu and contact link to it
+  resume: "/Daniel_Diab_Resume.pdf",
 };
 
 export type Stat = { value: string; label: string };

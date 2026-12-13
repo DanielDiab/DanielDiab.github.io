@@ -14,7 +14,7 @@ export const CHAPTERS = [
   { id: "hello", n: "06", label: "Contact" },
 ];
 
-export default function SiteHeader({ email }: { email: string }) {
+export default function SiteHeader({ email, resume }: { email: string; resume: string }) {
   const [active, setActive] = useState("about");
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -79,6 +79,7 @@ export default function SiteHeader({ email }: { email: string }) {
         <i aria-hidden="true" className={menu ? "x" : ""} />
         <em className="sr">{menu ? "Close the chapter menu" : "Open the chapter menu"}</em>
       </button>
+      <a className="sh-cta sh-cv" href={resume} download>Résumé (PDF)</a>
       <a className="sh-cta" href={`mailto:${email}?subject=Hello%20Daniel`}>Email me</a>
       <span className="sh-bar" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <div id="sh-menu" className={`sh-menu${menu ? " open" : ""}`} inert={!menu}>
@@ -93,7 +94,10 @@ export default function SiteHeader({ email }: { email: string }) {
             ))}
           </ol>
         </nav>
-        <a className="btn sh-menu-mail" href={`mailto:${email}?subject=Hello%20Daniel`}>{email}</a>
+        <div className="sh-menu-acts">
+          <a className="btn sh-menu-mail" href={`mailto:${email}?subject=Hello%20Daniel`}>{email}</a>
+          <a className="btn btn-light sh-menu-cv" href={resume} download>Résumé (PDF)</a>
+        </div>
       </div>
     </header>
   );

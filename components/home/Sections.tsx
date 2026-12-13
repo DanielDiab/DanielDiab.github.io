@@ -60,17 +60,23 @@ export function Hero() {
       <KineticName first="Daniel" last="Diab" photo="/img/portrait.jpg" />
 
       <div className="h2-foot">
-        <p className="h2-lead hl" style={css({ "--i": 1 })}>
-          I build AI agents that <Rotator words={["you can audit.", "check their own answers.", "run on your own devices.", "pass a test before they ship."]} />
-        </p>
+        <div className="h2-lead-wrap">
+          <p className="h2-lead hl" style={css({ "--i": 1 })}>
+            I build AI agents that <Rotator words={["you can audit.", "check their own answers.", "run on your own devices.", "pass a test before they ship."]} />
+          </p>
+          <p className="h2-acts hl" style={css({ "--i": 2 })}>
+            <a className="btn btn-light" href={`mailto:${profile.email}?subject=Hello%20Daniel`}>Email me</a>
+            <a className="btn" href={profile.resume} download>Résumé (PDF)</a>
+          </p>
+        </div>
         <ul className="h2-stats">
           {HERO_STATS.map((s, i) => (
-            <li key={s.s} className="hl" style={css({ "--i": i + 2 })}><CountUp value={s.v} className="num" /><span>{s.s}</span></li>
+            <li key={s.s} className="hl" style={css({ "--i": i + 3 })}><CountUp value={s.v} className="num" /><span>{s.s}</span></li>
           ))}
         </ul>
       </div>
 
-      <a href="#skills" className="h2-cue hl" style={css({ "--i": 6 })}><span>Scroll to start the tour</span><i aria-hidden="true" /></a>
+      <a href="#skills" className="h2-cue hl" style={css({ "--i": 7 })}><span>Scroll to start the tour</span><i aria-hidden="true" /></a>
     </section>
   );
 }
@@ -221,6 +227,7 @@ export function Closing() {
       </a>
       <div className="cl-row rise" style={css({ "--i": 6 })}>
         <CopyEmail email={profile.email} />
+        <a className="btn btn-light" href={profile.resume} download>Résumé (PDF)</a>
         <a className="btn btn-light" href={profile.linkedin}>LinkedIn</a>
         <a className="btn btn-light" href={profile.github}>GitHub</a>
       </div>
