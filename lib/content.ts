@@ -389,8 +389,8 @@ export const roles: Role[] = [
 export const education = {
   degree: "B.Sc. Systems and Computing Engineering",
   school: "Universidad de los Andes",
-  when: "Graduating late 2026",
-  detail: "Visual Computing option completed May 2026",
+  when: "Graduating Dec 2026",
+  detail: "Academic option (minor) in Visual Computing, completed May 2026",
 };
 
 export const stack: { group: string; items: string[] }[] = [

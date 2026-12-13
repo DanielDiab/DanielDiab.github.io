@@ -178,7 +178,7 @@ export function Path() {
           <p>{education.school}</p>
           <dl>
             <div><dt>When</dt><dd>{education.when}</dd></div>
-            <div><dt>Option</dt><dd>{education.detail}</dd></div>
+            <div><dt>Minor</dt><dd>{education.detail}</dd></div>
             <div><dt>Languages</dt><dd>{profile.languages}</dd></div>
           </dl>
         </aside>
