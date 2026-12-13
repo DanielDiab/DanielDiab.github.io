@@ -11,7 +11,7 @@ export const profile = {
   email: "diabgonzalez9@gmail.com",
   github: "https://github.com/DanielDiab",
   githubUser: "DanielDiab",
-  linkedin: "https://www.linkedin.com/in/daniel-felipe-diab-gonzalez-427523347/",
+  linkedin: "https://www.linkedin.com/in/daniel-felipe-diab-gonzalez/",
   languages: "Spanish (native) · English (C1)",
 };
 
