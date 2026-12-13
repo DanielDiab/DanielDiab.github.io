@@ -1,7 +1,6 @@
 import Shell from "@/components/Shell";
 import { Closing, Community, Hero, Path, ProjectList, Skills, WorkBand } from "@/components/home/Sections";
 import SiteHeader from "@/components/fx/SiteHeader";
-import Loader from "@/components/fx/Loader";
 import CommandList from "@/components/CommandList";
 import CopyEmail from "@/components/CopyEmail";
 import { STILLS, STILL_BG } from "@/components/Stills";
@@ -77,7 +76,6 @@ export default async function Home() {
 
   return (
     <>
-      <Loader />
       <SiteHeader email={profile.email} resume={profile.resume} />
       <Hero />
       <Skills />

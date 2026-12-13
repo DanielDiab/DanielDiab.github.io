@@ -1,4 +1,4 @@
-/* The guided home page: opening curtain, kinetic name, chapters 01 to 06, cursor.
+/* The guided home page: kinetic name, chapters 01 to 06, cursor.
    Same palette and type as globals.css; this file adds the motion and the chapter layouts. */
 
 html { scroll-behavior: smooth; }
@@ -10,22 +10,10 @@ html { scroll-behavior: smooth; }
 .js .sw > span { display: inline-block; transform: translateY(112%); transition: transform 1.05s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
 .js .in .sw > span { transform: none; }
 
-/* ---------- opening curtain ---------- */
-.loader { display: none; }
-.js.curtain .loader { display: block; position: fixed; inset: 0; z-index: 100; background: var(--gold); }
-.loader-in { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 26px var(--m); background: var(--ink); color: var(--white); }
-.loader-top, .loader-bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; font-weight: 600; }
-.loader-top span, .loader-bot > span:first-child { animation: load 0.8s var(--ease) both; }
-.loader-mid { font-size: clamp(3.5rem, 12vw, 11rem); line-height: 0.86; }
-.loader-mid span { display: block; animation: knup 1s var(--ease) both; }
-.loader-mid span + span { animation-delay: 0.12s; color: var(--gold); }
-.loader-num { font-size: clamp(3rem, 9vw, 8rem); font-weight: 800; font-stretch: 150%; line-height: 0.85; color: var(--gold); }
-.js.curtain.loaded .loader-in { transform: translateY(-100%); transition: transform 0.9s cubic-bezier(.77, 0, .18, 1); }
-.js.curtain.loaded .loader { transform: translateY(-100%); transition: transform 0.9s cubic-bezier(.77, 0, .18, 1) 0.16s; }
 
 /* ---------- the guide: fixed header with chapters and progress ---------- */
 .sh { position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; align-items: center; gap: 18px; padding: 18px var(--m); color: var(--white); transition: background-color 0.35s ease, transform 0.6s var(--ease), padding 0.35s var(--ease); }
-.js.loaded .sh { animation: shin 0.9s var(--ease) backwards 0.5s; }
+.js.loaded .sh { animation: shin 0.6s var(--ease) backwards 0.1s; }
 @keyframes shin { from { transform: translateY(-100%); } }
 .sh.solid { background: var(--ink); padding-top: 10px; padding-bottom: 10px; }
 .sh.away, body:has(.app.has-panel) .sh { transform: translateY(-110%); }
@@ -65,10 +53,11 @@ html { scroll-behavior: smooth; }
 .kn-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: scale(1.28); transform-origin: 50% 54%; transition: transform 1.2s var(--ease); }
 .kn-face:hover img { transform: scale(1.36); }
 .js:not(.loaded) .kn-l { transform: translateY(112%); }
-.js.loaded .kn-l { animation: knup 1.2s var(--ease) both; animation-delay: calc(var(--i, 0) * 55ms + 250ms); }
+/* the entrance is short: every letter is in place within about 0.85s of the first paint */
+.js.loaded .kn-l { animation: knup 0.6s var(--ease) both; animation-delay: calc(var(--i, 0) * 25ms); }
 @keyframes knup { from { transform: translateY(112%); } }
 .js:not(.loaded) .kn-face { width: 0; margin-right: 0; }
-.js.loaded .kn-face { animation: face 1.3s var(--ease) both 0.85s; }
+.js.loaded .kn-face { animation: face 0.7s var(--ease) both 0.15s; }
 @keyframes face { from { width: 0; margin-right: 0; } }
 
 .h2-foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 40px; align-items: end; opacity: calc(1 - var(--p, 0) * 1.8); }
@@ -89,7 +78,7 @@ html { scroll-behavior: smooth; }
 .h2-cue i::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 50%; background: var(--gold); animation: cue 1.8s var(--ease) infinite; }
 @keyframes cue { from { transform: translateY(-100%); } to { transform: translateY(200%); } }
 .js:not(.loaded) .hl { opacity: 0; }
-.js.loaded .hl { animation: load 1s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 700ms); }
+.js.loaded .hl { animation: load 0.6s var(--ease) both; animation-delay: calc(var(--i, 0) * 50ms + 100ms); }
 
 /* ---------- chapter heads ---------- */
 .ch { padding: var(--gap-section) var(--m); }
@@ -423,7 +412,7 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   .sh-menu, .sh-menu a:not(.btn) { transition: none !important; transform: none !important; }
   .js .sw > span { transform: none !important; transition: none !important; }
-  .js .kn-l, .js .kn-face, .js .hl, .js.loaded .sh, .ct-list li, .loader-mid span { animation: none !important; transform: none !important; opacity: 1 !important; }
+  .js .kn-l, .js .kn-face, .js .hl, .js.loaded .sh, .ct-list li { animation: none !important; transform: none !important; opacity: 1 !important; }
   .js:not(.loaded) .kn-face { width: 0.64em; }
   .kn-1, .kn-2, .mq-a, .mq-b, .wb-track { translate: none !important; transform: none !important; }
   .h2-foot { opacity: 1 !important; }

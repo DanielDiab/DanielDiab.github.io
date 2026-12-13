@@ -57,7 +57,7 @@ export default function KineticName({ first, last, photo }: Props) {
     ro.observe(document.body);
     document.fonts?.ready.then(measure);
     // wait for the entrance to settle before measuring
-    const t0 = setTimeout(measure, 2600);
+    const t0 = setTimeout(measure, 1200);
     measure();
     window.addEventListener("pointermove", onMove, { passive: true });
     raf = requestAnimationFrame(tick);
