@@ -16,16 +16,19 @@ sequence, with a fixed header that names the chapter you're in and a gold bar fo
    a pinned frame and each one wipes in its photo. Then the talks and events.
 4. **Path.** Experience as a timeline whose bar fills as you scroll, education beside it, and every
    certification in tabs by issuer, with IDs and verification links.
-5. **Work.** A gold band leads into the exhibition room (Three.js): five projects, each a monitor on a
+5. **Work.** A gold band, then every project as a plain list (name, one line, two or three technologies,
+   a link to the case study) so the work reads in seconds and without script. Below it the exhibition room
+   (Three.js, loaded only when it comes near the screen): six projects, each a monitor on a
    plinth. Hover lifts a monitor, click opens its panel. The dock (Work, What I do, About, Contact) only
    appears inside the room. The URL hash names the open panel, so /#charter opens straight to it.
-6. **Contact.** The question, the address as one large link, copy and profile buttons.
+6. **Contact.** The question, the address as one large link, copy, résumé and profile buttons.
 
-A short curtain plays once per visit (a counter to 100, then it lifts). On mouse and trackpad a gold ring
+There is no opening curtain: the name and headline settle within a second of the first paint. On mouse and trackpad a gold ring
 trails the pointer and says "Open" over monitors and "View" over project cards. Case-study pages at
 /work/[slug]/ keep the full story for sharing and search.
 
-**Projects on display.** Five: Kith, Charter, CHRO/MATIC, Stochastic and PACO. The Uniandes agent platform is parked
+**Projects on display.** Six, in this order: Kith, Charter, SenecaReader, CHRO/MATIC, Stochastic and PACO.
+SenecaReader belongs to Universidad de los Andes, so its page uses a drawing and public facts only. The Uniandes agent platform is parked
 (`parkedProjects` in `lib/content.ts`) until its contract allows screenshots and figures; the role stays in the timeline.
 OptiCloud (a course project) and the freelance work (a job, not a project) were taken off the wall; the
 freelance results live in the Experience timeline.
@@ -39,6 +42,7 @@ A Japandi / Edo palette chosen by Daniel: named Japanese colours, flat fields ed
 | indigo | `#2d4351` | ai-iro               | hero, contact, footer; selected command row  |
 | ink    | `#1b1b1b` | sumi-iro             | work; text                                   |
 | gold   | `#cda247` | yamabuki             | the button, proof band, letters over the photo |
+| gold-text | `#d0a853` | yamabuki, a step lighter | small gold text on indigo, where `#cda247` falls under 4.5:1 |
 | brown  | `#362a20` | kogecha              | about                                        |
 | bone   | `#e1d8c9` | kinari               | what I do, case-study body                   |
 | white  | `#f6f3ec` | gofun                | text on dark fields                          |
@@ -56,7 +60,8 @@ Six sizes: 16 / 19 / 26 / 76 / 130 px, plus the 216px hero line.
   (`components/fx/ScrollFX.tsx` writes each `[data-progress]` element's progress into `--p`).
 - Headings rise word by word out of a mask; blocks rise or slide in once.
 - Panels slide in from the right; with a panel open the room recentres in the space left.
-- Everything stops under `prefers-reduced-motion`: no curtain, no cursor, no scroll effects, all content shown.
+- Counters carry their real value in the HTML; only figures below the fold count up, once, when seen.
+- Everything stops under `prefers-reduced-motion`: no entrance, no cursor, no scroll effects, all content shown.
 
 ## Pictures
 
