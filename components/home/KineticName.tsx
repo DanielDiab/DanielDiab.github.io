@@ -71,10 +71,12 @@ export default function KineticName({ first, last, photo }: Props) {
   });
 
   return (
-    <h1 ref={root} className="kn display" aria-label={`${first} ${last}`}>
+    <h1 ref={root} className="kn display">
+      {/* screen readers and search engines read the name as text; the letters below are for the eye */}
+      <span className="sr">{first} {last}</span>
       <span className="kn-line kn-1" aria-hidden="true">{word(first)}</span>
       <span className="kn-line kn-2" aria-hidden="true">
-        <span className="kn-face"><img src={photo} width={580} height={580} alt="" /></span>
+        <span className="kn-face"><img src={photo} width={580} height={580} alt={`${first} ${last}, portrait`} /></span>
         {word(last)}
       </span>
     </h1>

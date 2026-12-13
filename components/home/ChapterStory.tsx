@@ -50,7 +50,8 @@ export default function ChapterStory({ steps, photos }: { steps: Step[]; photos:
             return (
               <img
                 key={s.photo + i}
-                src={p.src} width={p.w} height={p.h} alt={i === k ? p.alt : ""}
+                src={p.src} width={p.w} height={p.h} alt={p.alt}
+                aria-hidden={i === k ? undefined : true}
                 loading={i < 2 ? "eager" : "lazy"}
                 className={i === k ? "on" : i < k ? "past" : ""}
               />
