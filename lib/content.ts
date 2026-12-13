@@ -42,6 +42,8 @@ export type Project = {
   lesson?: string;
   results: string[];
   stack: string[];
+  /** two or three technologies for the project list on the home page */
+  tech: string[];
   link?: { label: string; href: string };
   note?: string;
   image?: { src: string; w: number; h: number; alt: string; fit?: "contain" };
@@ -104,6 +106,7 @@ export const projects: Project[] = [
       "83 tests and three eval suites that run on Linux CI in about 3 seconds",
     ],
     stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Design system"],
+    tech: ["Swift", "Foundation Models", "MCP"],
     link: { label: "github.com/DanielDiab/Kith", href: "https://github.com/DanielDiab/Kith" },
     image: { src: "/img/kith-today.png", w: 2000, h: 880, alt: "“¿Qué tengo hoy?” answered on the device in 7.3 s for $0, with 10 facts checked and its timeline open; on the right, in dark mode, the same question with a poisoned invite planted, its title withheld by the data guard" },
     gallery: [
@@ -163,6 +166,7 @@ export const projects: Project[] = [
       "Fully local on Ollama with Qwen models, no API keys",
     ],
     stack: ["Python", "LangGraph", "MCP", "Ollama", "SQLite", "Pytest"],
+    tech: ["Python", "LangGraph", "MCP"],
     link: { label: "github.com/DanielDiab/Charter", href: "https://github.com/DanielDiab/Charter" },
     image: { src: "/img/charter-gate.png", w: 1390, h: 311, alt: "charter evaluar: the internal-procedures agent passes its own suite 7 of 7, red-team 4 of 4, and its cost and latency budget", fit: "contain" },
     gallery: [
@@ -211,6 +215,7 @@ export const projects: Project[] = [
     },
     results: ["Usage figures are pending the university's approval."],
     stack: ["LangGraph", "OCR", "JWT", "Google Cloud"],
+    tech: ["LangGraph", "OCR", "Google Cloud"],
     note: "The system belongs to Universidad de los Andes, so this page shows no screenshots, code or university data.",
     keywords: ["rag", "retrieval", "documents", "pdf", "ocr", "docx", "scan", "langgraph", "agents", "search", "keyword", "semantic", "guardrails", "prompt injection", "jwt", "auth", "google cloud", "gcp", "university", "minutes", "actas", "documentos"],
   },
@@ -245,6 +250,7 @@ export const projects: Project[] = [
     ],
     results: ["Live and free to use", "The hue dial on this site runs on the same OKLCH idea"],
     stack: ["React", "TypeScript", "Tailwind", "OKLCH"],
+    tech: ["React", "TypeScript", "OKLCH"],
     link: { label: "chro-matic.vercel.app", href: "https://chro-matic.vercel.app" },
     image: { src: "/img/chromatic.jpg", w: 1600, h: 940, alt: "CHRO/MATIC landing page: the wordmark set huge in cream and gold on black" },
     gallery: [{ src: "/img/chromatic-studio.jpg", w: 1800, h: 1002, alt: "The CHRO/MATIC studio: brand presets on the left, a live preview of the generated system on the right" }],
@@ -296,6 +302,7 @@ export const projects: Project[] = [
       "Live on Vercel: a full analysis with five charts in about 10 seconds",
     ],
     stack: ["Python", "Flask", "Statsmodels", "Scikit-learn", "Pandas", "Matplotlib", "CryptoCompare API", "Vercel"],
+    tech: ["Python", "Scikit-learn", "Statsmodels"],
     link: { label: "stochastic-beta.vercel.app", href: "https://stochastic-beta.vercel.app" },
     image: { src: "/img/stochastic.jpg", w: 1600, h: 924, alt: "Stochastic dashboard: a grid of coins to analyse and a written hold signal for Bitcoin" },
     gallery: [
@@ -343,6 +350,7 @@ export const projects: Project[] = [
     },
     results: ["Published on Behance with a real-time demo video and an interactive 3D model", "Four live states driven by hardware and audio"],
     stack: ["TouchDesigner", "Arduino", "Photogrammetry", "3D modelling", "Real-time audio"],
+    tech: ["TouchDesigner", "Arduino", "Photogrammetry"],
     link: { label: "PACO on Behance", href: "https://www.behance.net/gallery/245644523/PACO-Metamorfosis-de-Frecuencia" },
     image: { src: "/img/paco-particles.jpg", w: 810, h: 670, alt: "PACO: the scanned penguin figurine rendered as a cloud of blue particles" },
     gallery: [
@@ -391,6 +399,7 @@ export const parkedProjects: Project[] = [
       "Technical direction and planning owned end to end, with academic stakeholders",
     ],
     stack: ["LangGraph", "LangChain", "n8n", "Open WebUI", "Azure Cosmos DB", "Python"],
+    tech: ["LangGraph", "n8n", "Azure Cosmos DB"],
     keywords: ["agents", "multi-agent", "langgraph", "langchain", "n8n", "open webui", "architecture", "memory", "cosmos", "cost", "university", "voice", "rag"],
   },
 ];

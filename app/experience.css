@@ -229,6 +229,23 @@ html { scroll-behavior: smooth; }
 .wb-track { display: flex; width: max-content; white-space: nowrap; font-size: clamp(3.5rem, 12vw, 12.5rem); line-height: 0.88; transform: translateX(calc(var(--p, 0.5) * -42%)); will-change: transform; }
 .wb-track span { display: inline-flex; align-items: center; }
 .wb-track i { display: inline-block; width: 0.22em; height: 0.22em; margin: 0 0.35em; border-radius: 50%; background: var(--indigo); }
+/* the projects as a list, before the room */
+.pl { padding: clamp(44px, 5vw, 76px) var(--m) clamp(48px, 6vw, 92px); }
+.pl-list { margin-top: 18px; }
+.pl-list li + li { margin-top: 4px; }
+.pl-row { display: grid; grid-template-columns: 2.6em minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr) auto; gap: 6px 24px; align-items: baseline; padding: 20px 18px; background: rgba(255, 255, 255, 0.05); color: inherit; text-decoration: none; transition: background-color 0.25s ease, color 0.25s ease, padding-left 0.35s var(--ease); }
+.pl-row:hover, .pl-row:focus-visible { background: var(--gold); color: var(--ink); padding-left: 26px; }
+.pl-n { color: var(--gold); font-weight: 700; font-size: var(--s-small); }
+.pl-row:hover .pl-n, .pl-row:focus-visible .pl-n { color: var(--ink); }
+.pl-name { font-size: var(--s-lead); font-weight: 800; font-stretch: 130%; text-transform: uppercase; line-height: 1.05; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.pl-kind { font-weight: 600; }
+.pl-tech { font-size: var(--s-small); font-weight: 600; color: var(--gold); }
+.pl-row:hover .pl-tech, .pl-row:focus-visible .pl-tech { color: var(--ink); }
+.pl-go { display: inline-flex; align-items: center; gap: 8px; font-size: var(--s-small); font-weight: 700; font-stretch: 120%; text-transform: uppercase; white-space: nowrap; }
+.pl-go svg { width: 18px; height: 18px; transition: transform 0.35s var(--ease); }
+.pl-row:hover .pl-go svg { transform: translateX(4px); }
+.pl-note { margin-top: 18px; font-size: var(--s-small); font-weight: 600; }
+
 .wb-p { max-width: 34ch; padding: 28px var(--m) 0; font-size: var(--s-lead); font-weight: 600; line-height: 1.3; }
 
 /* the dock belongs to the room: it only shows there */
@@ -280,6 +297,16 @@ html { scroll-behavior: smooth; }
   .chh { grid-template-columns: 1fr; }
   .ch-community .chh-lead { grid-column: 1; }
   .sm, .lab, .pa-grid { grid-template-columns: 1fr; }
+  .pl-row { grid-template-columns: 2.2em minmax(0, 1fr) auto; grid-template-areas: "n name go" ". kind kind" ". tech tech"; gap: 4px 12px; padding: 16px 14px; }
+  .pl-n { grid-area: n; }
+  .pl-name { grid-area: name; }
+  .pl-kind { grid-area: kind; }
+  .pl-tech { grid-area: tech; }
+  .pl-go { grid-area: go; align-self: center; }
+  /* on a phone the arrow says it; the words stay for screen readers */
+  .pl-go-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pl-go svg { width: 22px; height: 22px; }
+  .pl-name { overflow-wrap: normal; }
   .lab-trace, .pa-edu { position: static; }
   /* on a phone the projects stay pinned above the skills, so a tap shows its answer */
   .sm { gap: 18px; }
@@ -400,4 +427,7 @@ html { scroll-behavior: smooth; }
   .cs-frame img, .cs-frame img.on { transition: none; transform: none; }
   .tl::after { transform: none; }
   .cursor { display: none; }
+  .pl-row, .pl-go svg { transition: none; }
+  .pl-row:hover, .pl-row:focus-visible { padding-left: 18px; }
+  .pl-row:hover .pl-go svg { transform: none; }
 }

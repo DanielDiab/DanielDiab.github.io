@@ -1,5 +1,5 @@
 import Shell from "@/components/Shell";
-import { Closing, Community, Hero, Path, Skills, WorkBand } from "@/components/home/Sections";
+import { Closing, Community, Hero, Path, ProjectList, Skills, WorkBand } from "@/components/home/Sections";
 import SiteHeader from "@/components/fx/SiteHeader";
 import Loader from "@/components/fx/Loader";
 import CommandList from "@/components/CommandList";
@@ -84,6 +84,7 @@ export default async function Home() {
       <Community />
       <Path />
       <WorkBand />
+      <ProjectList />
       <Shell
         projects={projects}
         exhibits={exhibits}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AgentTrace from "@/components/AgentTrace";
 import CommandList from "@/components/CommandList";
 import CopyEmail from "@/components/CopyEmail";
@@ -207,7 +208,30 @@ export function WorkBand() {
       <span id="selected-work" className="anchor" />
       <p className="chh-n"><span className="num">05</span><span>Work</span></p>
       <div className="wb-track display" aria-hidden="true">{words}</div>
-      <h2 id="wb-title" className="wb-p">Six projects, each on its own monitor. Pick one to open it.</h2>
+      <h2 id="wb-title" className="wb-p">Six projects, each with a case study. The list comes first; the room below shows them on monitors.</h2>
+    </section>
+  );
+}
+
+/** The projects as a plain list before the 3D room: readable at a glance, with or without script. */
+export function ProjectList() {
+  return (
+    <section className="pl field-ink" aria-labelledby="pl-title">
+      <h3 id="pl-title" className="lab-h">Case studies</h3>
+      <ol className="pl-list">
+        {projects.map((p, i) => (
+          <li key={p.slug}>
+            <Link className="pl-row" href={`/work/${p.slug}/`} data-cursor="View">
+              <span className="num pl-n">{String(i + 1).padStart(2, "0")}</span>
+              <b className="pl-name">{p.name}</b>
+              <span className="pl-kind">{p.kind}</span>
+              <span className="pl-tech">{p.tech.join(" · ")}</span>
+              <span className="pl-go"><span className="pl-go-t">Case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.6" /></svg></span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <p className="pl-note">Or step into the room below and pick a monitor.</p>
     </section>
   );
 }
