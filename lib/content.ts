@@ -209,14 +209,14 @@ export const projects: Project[] = [
   {
     slug: "stochastic",
     name: "Stochastic",
-    kind: "Crypto forecasting, backtested",
+    kind: "Market data pipeline with backtesting",
     context: "Personal project, built to learn machine learning for finance",
     period: "2026",
     status: "Live",
     summary:
-      "A live web app that analyses any crypto from five and a half years of daily prices: ARIMA and Random Forest forecasts seven days ahead, RSI, MACD and moving averages, and a buy, sell or hold call written out in Spanish. A walk-forward backtest over a full year keeps every number honest.",
+      "An engineering exercise in machine learning for finance: a pipeline that pulls five and a half years of daily crypto prices, two models that share one module with their backtest, technical indicators with a rule-based reading written out in plain Spanish, and a one-year walk-forward backtest that measures every model against a naive baseline.",
     problem:
-      "Forecasting tools hand you a number and a confident chart. I wanted the whole chain, from live market data to models to an answer a person can reason about, and a way to know how far to trust each piece of it.",
+      "Most market dashboards hand you a number and a confident chart. I wanted to build the whole chain myself, from live data to models to an explanation a person can follow, and a test that says how far each piece can be trusted before anyone reads it as more than an exercise.",
     built: [
       {
         title: "A live data pipeline",
@@ -227,8 +227,8 @@ export const projects: Project[] = [
         body: "ARIMA(1,1,1) on log prices with a 95% interval, and a Random Forest per horizon that predicts returns from indicators scaled to the price, trained only on days whose outcome was already known. The app and the backtest import the same code, so what gets measured is what runs.",
       },
       {
-        title: "A call you can read",
-        body: "RSI, MACD and the 50- and 200-day averages vote buy or sell, and the app writes out the call and why in plain Spanish, next to how that same rule did over the last year.",
+        title: "A rule-based reading, explained",
+        body: "RSI, MACD and the 50- and 200-day averages are combined by a fixed rule into a buy, sell or hold reading. The app writes out the reading and the reasons behind it in plain Spanish, next to how that same rule did over the last year.",
       },
       {
         title: "A walk-forward backtest",
@@ -252,7 +252,6 @@ export const projects: Project[] = [
       "Live on Vercel: a full analysis with five charts in about 10 seconds",
     ],
     stack: ["Python", "Flask", "Statsmodels", "Scikit-learn", "Pandas", "Matplotlib", "CryptoCompare API", "Vercel"],
-    note: "Code and backtest: github.com/DanielDiab/criptoapp",
     link: { label: "stochastic-beta.vercel.app", href: "https://stochastic-beta.vercel.app" },
     image: { src: "/img/stochastic.jpg", w: 1600, h: 924, alt: "Stochastic dashboard: a grid of coins to analyse and a written hold signal for Bitcoin" },
     gallery: [
@@ -547,7 +546,7 @@ export const capabilities: Capability[] = [
   { key: "W", name: "Web apps in Next.js", body: "Full-stack products in Next.js, React and Node, from scoping to deployment. This site is one.", href: "/work/chromatic/", proof: "CHRO/MATIC and this site", keywords: ["web", "next", "react", "node", "typescript", "frontend", "fullstack", "app", "site", "angular"] },
   { key: "R", name: "Real-time interactive visuals", body: "Installations that react to sound and to people: 3D scans, particles and hardware, built in TouchDesigner with Arduino.", href: "/work/paco/", proof: "PACO", keywords: ["touchdesigner", "arduino", "interactive", "installation", "visuals", "3d", "photogrammetry", "audio", "creative", "art", "event", "museum"] },
   { key: "I", name: "Cloud infrastructure", body: "Services on AWS and Google Cloud: gateways, containers, private networks, databases and caching.", href: "/#path", proof: "AWS Cloud Practitioner and a four-service AWS deployment at Uniandes", keywords: ["aws", "cloud", "gcp", "docker", "microservices", "devops", "infrastructure", "ec2", "redis", "postgres", "kubernetes"] },
-  { key: "F", name: "Forecasting with ML", body: "Time-series and machine-learning models on live data, backtested walk-forward against a naive baseline before anyone trusts them, with each call explained.", href: "/work/stochastic/", proof: "Stochastic", keywords: ["ml", "machine learning", "forecast", "prediction", "data", "arima", "random forest", "crypto", "finance", "python", "model", "backtest", "evaluation"] },
+  { key: "F", name: "Data pipelines with ML and backtesting", body: "Live data cleaned and cached, time-series and machine-learning models on top, and a walk-forward backtest against a naive baseline before anyone trusts the output.", href: "/work/stochastic/", proof: "Stochastic", keywords: ["ml", "machine learning", "forecast", "prediction", "data", "arima", "random forest", "crypto", "finance", "python", "model", "backtest", "evaluation"] },
 ];
 
 // Talks and events, from LinkedIn.
