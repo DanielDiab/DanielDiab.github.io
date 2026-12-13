@@ -173,6 +173,48 @@ export const projects: Project[] = [
     keywords: ["agents", "platform", "governance", "evaluation", "evals", "gate", "mcp", "langgraph", "ollama", "guardrails", "yaml", "manifest", "enterprise", "llm", "testing", "rag"],
   },
   {
+    slug: "senecareader",
+    name: "SenecaReader",
+    kind: "Retrieval agent over decades of council minutes",
+    context: "Research Assistant, Generative AI, Universidad de los Andes",
+    period: "2026",
+    status: "In production at the university",
+    summary:
+      "A LangGraph agent the Faculty of Engineering at Universidad de los Andes uses in production to query decades of council minutes in natural language. I built it as a research assistant in Generative AI; the system belongs to the university.",
+    problem:
+      "The council minutes span decades and come as PDFs, scanned images and Word files. Before anyone can ask them a question in plain language, the text has to be recovered and structured, and the search has to find exact references like resolution numbers and dates, not only passages that sound alike.",
+    built: [
+      {
+        title: "An ingestion pipeline",
+        body: "PDFs, scanned images read with OCR, and DOCX files become structured, indexed JSON. The pipeline recovers hyperlinks, repairs lost accents that were breaking search, and extracts action items.",
+      },
+      {
+        title: "A resumable batch CLI",
+        body: "Ingestion runs as a batch command-line tool that can be stopped and resumed, so a long run over the archive picks up where it left off.",
+      },
+      {
+        title: "Keyword and semantic search as separate tools",
+        body: "The LangGraph agent gets keyword search and semantic search as two tools instead of one retriever, because purely semantic search missed exact references such as resolution numbers and dates.",
+      },
+      {
+        title: "Access control and guardrails",
+        body: "JWT authentication in front of the agent, and guardrails against prompt injection.",
+      },
+      {
+        title: "Deployed on Google Cloud",
+        body: "The system runs on Google Cloud and is used in production by the Faculty of Engineering.",
+      },
+    ],
+    decision: {
+      title: "Two search tools instead of one",
+      body: "Semantic retrieval alone failed on exact references: a resolution number or a date. Giving the agent keyword search as its own tool, next to semantic search, covers both kinds of question.",
+    },
+    results: ["Usage figures are pending the university's approval."],
+    stack: ["LangGraph", "OCR", "JWT", "Google Cloud"],
+    note: "The system belongs to Universidad de los Andes, so this page shows no screenshots, code or university data.",
+    keywords: ["rag", "retrieval", "documents", "pdf", "ocr", "docx", "scan", "langgraph", "agents", "search", "keyword", "semantic", "guardrails", "prompt injection", "jwt", "auth", "google cloud", "gcp", "university", "minutes", "actas", "documentos"],
+  },
+  {
     slug: "chromatic",
     name: "CHRO/MATIC",
     kind: "Design system generator",
@@ -379,7 +421,7 @@ export const services: Service[] = [
 export type Role = { when: string; title: string; org: string; detail: string };
 
 export const roles: Role[] = [
-  { when: "Jan 2026 – now", title: "Research Assistant, Generative AI", org: "Universidad de los Andes", detail: "Leads the architecture of the university's platform of connected AI agents: voice agents, class agents and process automation, on LangGraph, n8n and Open WebUI with memory on Azure Cosmos DB." },
+  { when: "Jan 2026 – now", title: "Research Assistant, Generative AI", org: "Universidad de los Andes", detail: "Built SenecaReader, a retrieval agent the Faculty of Engineering uses in production over decades of council minutes. Leads the architecture of the university's platform of connected AI agents: voice agents, class agents and process automation, on LangGraph, n8n and Open WebUI with memory on Azure Cosmos DB." },
   { when: "Aug 2026 – now", title: "Teaching Assistant, Business Systems", org: "Universidad de los Andes", detail: "SAP S/4HANA and Dolibarr ERP/CRM, and the Design-Led innovation method. Trains students to talk like consultants." },
   { when: "Dec 2025 – now", title: "President", org: "IEEE Computer Society Uniandes", detail: "70+ active members, 8+ projects running at once, nearly 20 technical events with industry companies, and more hands-on AI workshops." },
   { when: "Apr 2026 – now", title: "Ambassador", org: "IEEE CS SYP TechX Initiative", detail: "Represents the program within the Section, supporting outreach and technical education." },
@@ -472,11 +514,11 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   {
     group: "AI and agents",
     skills: [
-      { name: "LangGraph", projects: ["charter"] },
+      { name: "LangGraph", projects: ["charter", "senecareader"] },
       { name: "MCP servers", projects: ["kith", "charter"] },
-      { name: "RAG", projects: ["charter"] },
+      { name: "RAG", projects: ["charter", "senecareader"] },
       { name: "Evals and red-teaming", projects: ["kith", "charter"] },
-      { name: "Guardrails", projects: ["kith", "charter"] },
+      { name: "Guardrails", projects: ["kith", "charter", "senecareader"] },
       { name: "Local models, Ollama", projects: ["kith", "charter"] },
       { name: "Claude API", projects: ["kith"] },
       { name: "Apple Foundation Models", projects: ["kith"] },
@@ -539,7 +581,7 @@ export type Capability = { key: string; name: string; body: string; href: string
 export const capabilities: Capability[] = [
   { key: "A", name: "LangChain and LangGraph agents", body: "Agents with tools, memory and retrieval, wired into your systems through MCP, with guardrails so they refuse prompt injection and questions outside their material.", href: "/work/charter/", proof: "Charter and the Uniandes agent platform", keywords: ["agent", "langgraph", "langchain", "guardrails", "llm", "ai", "mcp", "chatbot", "assistant", "agente", "prompt injection", "tools", "memory"] },
   { key: "V", name: "Voice and class agents", body: "Agents people talk to, and agents that sit inside a class or a process and answer for it.", href: "/#path", proof: "In development at Uniandes, as research assistant", keywords: ["voice", "voz", "call", "speech", "class", "teaching", "education", "students", "assistant", "llamadas"] },
-  { key: "D", name: "Search your documents", body: "PDFs, scans and Word files turned into structured data your team can question in plain language, with links back to the source.", href: "/#path", proof: "RAG architectures at Uniandes, and Charter", keywords: ["documents", "pdf", "ocr", "rag", "retrieval", "search", "knowledge", "documentos", "buscar", "scan"] },
+  { key: "D", name: "Search your documents", body: "PDFs, scans and Word files turned into structured data your team can question in plain language, with keyword and semantic search side by side.", href: "/work/senecareader/", proof: "SenecaReader, in production at Uniandes", keywords: ["documents", "pdf", "ocr", "rag", "retrieval", "search", "knowledge", "documentos", "buscar", "scan"] },
   { key: "L", name: "Lead and sales automation", body: "Workflows in n8n or Make that capture, qualify and follow up on leads without someone watching.", href: "/#path", proof: "+35% client sales as a freelancer", keywords: ["leads", "sales", "crm", "n8n", "make", "automation", "workflow", "ventas", "automatizar", "follow up", "marketing"] },
   { key: "G", name: "Agent evaluation and governance", body: "Eval suites, red-team tests and a gate that keeps an agent unpublished until it passes, plus an inventory of every agent, model and cost.", href: "/work/charter/", proof: "Charter and Kith", keywords: ["evaluation", "evals", "testing", "governance", "compliance", "red team", "security", "inventory", "audit", "quality", "gate"] },
   { key: "C", name: "LLM cost review", body: "I go through how your product calls models and cut the waste in prompts, model choice and caching without hurting answers.", href: "/#path", proof: "−25% operating cost for a freelance client", keywords: ["cost", "tokens", "price", "budget", "optimization", "api", "claude", "openai", "costos", "ahorro", "cheap"] },

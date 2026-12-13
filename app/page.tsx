@@ -13,8 +13,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { alternates: { canonical: `${SITE_URL}/` } };
 
-// Which plinth each project stands on: three tall ones at the back, two in front.
-const ROOM = ["chromatic", "kith", "charter", "stochastic", "paco"];
+// Which plinth each project stands on: three tall ones at the back, three in front.
+const ROOM = ["senecareader", "kith", "charter", "chromatic", "stochastic", "paco"];
 // Terminal screenshots read as blank at monitor size, so Charter shows its drawing on the screen.
 const DRAWN = new Set(["charter"]);
 // A 4:3 picture fills a monitor; Kith's confirmation screen is exactly that shape.
@@ -89,7 +89,7 @@ export default async function Home() {
         exhibits={exhibits}
         intro={{
           title: "The work, on display",
-          lead: "Five projects, one per monitor. Pick one to open it, or use Work below for the list.",
+          lead: "Six projects, one per monitor. Pick one to open it, or use Work below for the list.",
           where: "Bogotá, open to work",
         }}
         panels={{ work, "what-i-do": whatIDo, contact }}
