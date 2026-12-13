@@ -8,6 +8,10 @@ import { STILLS, STILL_BG } from "@/components/Stills";
 import type { Exhibit } from "@/components/Exhibition";
 import { profile, projects } from "@/lib/content";
 import { getRepos } from "@/lib/github";
+import { SITE_URL } from "@/lib/site";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: `${SITE_URL}/` } };
 
 // Which plinth each project stands on: three tall ones at the back, two in front.
 const ROOM = ["chromatic", "kith", "charter", "stochastic", "paco"];

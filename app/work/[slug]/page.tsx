@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PaletteDemo from "@/components/PaletteDemo";
 import { STILLS, STILL_BG } from "@/components/Stills";
-import { projects } from "@/lib/content";
+import { profile, projects } from "@/lib/content";
+import { shareMetadata } from "@/lib/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
@@ -18,7 +19,10 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
-  return p ? { title: p.name, description: p.summary } : {};
+  if (!p) return {};
+  // same text as the <title> (the layout's template adds the name) and the page's own summary
+  const title = `${p.name} | ${profile.name}`;
+  return { title: p.name, description: p.summary, ...shareMetadata({ title, description: p.summary, path: `/work/${p.slug}/`, type: "article" }) };
 }
 
 // Size a display title so it fits two lines: limited by total length and by its longest word.

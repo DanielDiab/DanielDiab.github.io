@@ -8,16 +8,16 @@ import ScrollFX from "@/components/fx/ScrollFX";
 import Cursor from "@/components/fx/Cursor";
 import { bootScript } from "@/lib/theme";
 import { profile } from "@/lib/content";
-
-const title = `${profile.name}, AI and automation engineer`;
-const description = "I build AI agents that know what they can't answer, and automations that pay for themselves. Bogotá, Colombia.";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, shareMetadata } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://danieldiab.github.io"),
-  title: { default: title, template: `%s | ${profile.name}` },
-  description,
-  openGraph: { title, description, url: "https://danieldiab.github.io", siteName: profile.name, type: "website" },
-  twitter: { card: "summary", title, description },
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${profile.name}` },
+  description: SITE_DESCRIPTION,
+  authors: [{ name: profile.name, url: SITE_URL }],
+  // the canonical link is set per page (app/page.tsx, app/work/[slug]/page.tsx), not inherited
+  ...shareMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/" }),
+  alternates: undefined,
 };
 
 export const viewport: Viewport = { themeColor: "#2d4351" };

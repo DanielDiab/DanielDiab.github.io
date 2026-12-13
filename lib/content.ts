@@ -4,7 +4,7 @@
 export const profile = {
   name: "Daniel Diab",
   fullName: "Daniel Felipe Diab González",
-  role: "Full-stack and AI engineer",
+  role: "AI Engineer",
   location: "Bogotá, Colombia",
   timezone: "UTC−5",
   status: "Open to full-time roles and automation projects",
