@@ -2,17 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Counts a figure like "70+" or "~20" up from zero once it scrolls into view.
+// A figure like "70+" or "~20". The HTML always carries the real value, so it reads right without
+// script and with reduced motion. With motion allowed, a figure that starts below the fold is reset
+// to zero and counts up once it scrolls into view; one already on screen is left alone, so it never
+// flashes from the real value to zero.
 export default function CountUp({ value, className }: { value: string; className?: string }) {
   const m = value.match(/^(\D*)(\d+)(.*)$/);
-  const [n, setN] = useState(m ? 0 : null);
+  const target = m ? parseInt(m[2], 10) : 0;
+  const [n, setN] = useState(target);
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (!m) return;
-    const target = parseInt(m[2], 10);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(target); return; }
     const el = ref.current;
-    if (!el) return;
+    if (!m || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return;
+    setN(0);
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
@@ -26,7 +30,14 @@ export default function CountUp({ value, className }: { value: string; className
       raf = requestAnimationFrame(run);
     }, { threshold: 0.4 });
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); cancelAnimationFrame(raf); setN(target); };
   }, [value]);
-  return <b ref={ref} className={className} aria-label={value}>{m ? `${m[1]}${n}${m[3]}` : value}</b>;
+  if (!m) return <b className={className}>{value}</b>;
+  // assistive tech reads the real figure once, never the numbers in between
+  return (
+    <b ref={ref} className={className}>
+      <span aria-hidden="true">{`${m[1]}${n}${m[3]}`}</span>
+      <span className="sr">{value}</span>
+    </b>
+  );
 }
