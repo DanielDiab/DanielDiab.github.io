@@ -68,7 +68,7 @@ html { scroll-behavior: smooth; }
 .rot > span.on { transform: none; }
 .rot > span.out { transform: translateY(-110%); }
 .h2-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.h2-stats li { container-type: inline-size; padding: 16px 16px 18px; background: rgba(0, 0, 0, 0.2); transition: background-color 0.3s ease, transform 0.4s var(--ease); }
+.h2-stats li { position: relative; container-type: inline-size; padding: 16px 16px 18px; background: rgba(0, 0, 0, 0.2); transition: background-color 0.3s ease, transform 0.4s var(--ease); }
 .h2-stats li:hover { background: var(--gold); color: var(--ink); transform: translateY(-4px); }
 .h2-stats b { display: block; font-size: min(clamp(2rem, 3.4vw, 3.5rem), 25cqi); font-weight: 800; font-stretch: 150%; line-height: 0.9; color: var(--gold); }
 .h2-stats li:hover b { color: var(--ink); }
@@ -91,6 +91,9 @@ html { scroll-behavior: smooth; }
 .ch-community .chh-t { grid-column: 1 / -1; font-size: clamp(2.5rem, 6.2vw, 6.75rem); }
 .chh-lead { max-width: 40ch; font-size: var(--s-body); opacity: 0.9; padding-bottom: 0.4em; }
 .ch-community .chh-lead { grid-column: 2; }
+/* EXPERIENCE is one long word: it takes the full width, like the community title, so it never runs into the lead */
+.ch-path .chh-t { grid-column: 1 / -1; font-size: min(clamp(2.75rem, 7.6vw, 8rem), 10.5vw); }
+.ch-path .chh-lead { grid-column: 2; }
 
 /* ---------- 02 skills ---------- */
 .mq { margin: 0 calc(-1 * var(--m)) clamp(48px, 6vw, 92px); overflow: hidden; }
@@ -149,8 +152,8 @@ html { scroll-behavior: smooth; }
 
 /* ---------- 03 community ---------- */
 .cm-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: var(--gap-section); }
-.cm-stats li { padding: 24px 22px; background: rgba(0, 0, 0, 0.22); }
-.cm-stats b { display: block; font-size: clamp(2.75rem, 6vw, 6.25rem); line-height: 0.88; color: var(--gold); }
+.cm-stats li { position: relative; container-type: inline-size; padding: 24px 22px; background: rgba(0, 0, 0, 0.22); }
+.cm-stats b { display: block; font-size: min(clamp(2.75rem, 6vw, 6.25rem), 34cqi); line-height: 0.88; color: var(--gold); }
 .cm-stats li > span { display: block; margin-top: 12px; font-weight: 600; }
 
 .cs { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); }
@@ -286,7 +289,7 @@ html { scroll-behavior: smooth; }
   .kn { font-size: 19vw; padding: 5vh 0; }
   .h2-stats { grid-template-columns: 1fr 1fr; }
   .chh { grid-template-columns: 1fr; }
-  .ch-community .chh-lead { grid-column: 1; }
+  .ch-community .chh-lead, .ch-path .chh-lead { grid-column: 1; }
   .sm, .lab, .pa-grid { grid-template-columns: 1fr; }
   .pl-row { grid-template-columns: 2.2em minmax(0, 1fr) auto; grid-template-areas: "n name go" ". kind kind" ". tech tech"; gap: 4px 12px; padding: 16px 14px; }
   .pl-n { grid-area: n; }
@@ -307,7 +310,7 @@ html { scroll-behavior: smooth; }
   .sm-meta { display: block; padding: 6px 8px 8px; }
   .sm-meta .num, .sm-meta em { display: none; }
   .sm-meta b { display: block; font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cm-stats { grid-template-columns: 1fr 1fr; }
+  .cm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cs { grid-template-columns: 1fr; gap: 0; }
   .tl li { grid-template-columns: 1fr; padding: 16px 12px; }
   .tl li::before { top: 20px; }
