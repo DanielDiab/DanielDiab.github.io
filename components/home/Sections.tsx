@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AgentTrace from "@/components/AgentTrace";
 import CommandList from "@/components/CommandList";
 import CopyEmail from "@/components/CopyEmail";
@@ -60,17 +61,23 @@ export function Hero() {
       <KineticName first="Daniel" last="Diab" photo="/img/portrait.jpg" />
 
       <div className="h2-foot">
-        <p className="h2-lead hl" style={css({ "--i": 1 })}>
-          I build AI agents that <Rotator words={["you can audit.", "check their own answers.", "run on your own devices.", "pass a test before they ship."]} />
-        </p>
+        <div className="h2-lead-wrap">
+          <p className="h2-lead hl" style={css({ "--i": 1 })}>
+            I build AI agents that <Rotator words={["you can audit.", "check their own answers.", "run on your own devices.", "pass a test before they ship."]} />
+          </p>
+          <p className="h2-acts hl" style={css({ "--i": 2 })}>
+            <a className="btn btn-light" href={`mailto:${profile.email}?subject=Hello%20Daniel`}>Email me</a>
+            <a className="btn" href={profile.resume} download>Résumé (PDF)</a>
+          </p>
+        </div>
         <ul className="h2-stats">
           {HERO_STATS.map((s, i) => (
-            <li key={s.s} className="hl" style={css({ "--i": i + 2 })}><CountUp value={s.v} className="num" /><span>{s.s}</span></li>
+            <li key={s.s} className="hl" style={css({ "--i": i + 3 })}><CountUp value={s.v} className="num" /><span>{s.s}</span></li>
           ))}
         </ul>
       </div>
 
-      <a href="#skills" className="h2-cue hl" style={css({ "--i": 6 })}><span>Scroll to start the tour</span><i aria-hidden="true" /></a>
+      <a href="#skills" className="h2-cue hl" style={css({ "--i": 7 })}><span>Scroll to start the tour</span><i aria-hidden="true" /></a>
     </section>
   );
 }
@@ -178,7 +185,7 @@ export function Path() {
           <p>{education.school}</p>
           <dl>
             <div><dt>When</dt><dd>{education.when}</dd></div>
-            <div><dt>Option</dt><dd>{education.detail}</dd></div>
+            <div><dt>Minor</dt><dd>{education.detail}</dd></div>
             <div><dt>Languages</dt><dd>{profile.languages}</dd></div>
           </dl>
         </aside>
@@ -201,7 +208,30 @@ export function WorkBand() {
       <span id="selected-work" className="anchor" />
       <p className="chh-n"><span className="num">05</span><span>Work</span></p>
       <div className="wb-track display" aria-hidden="true">{words}</div>
-      <h2 id="wb-title" className="wb-p">Five projects, each on its own monitor. Pick one to open it.</h2>
+      <h2 id="wb-title" className="wb-p">Six projects, each with a case study. The list comes first; the room below shows them on monitors.</h2>
+    </section>
+  );
+}
+
+/** The projects as a plain list before the 3D room: readable at a glance, with or without script. */
+export function ProjectList() {
+  return (
+    <section className="pl field-ink" aria-labelledby="pl-title">
+      <h3 id="pl-title" className="lab-h">Case studies</h3>
+      <ol className="pl-list">
+        {projects.map((p, i) => (
+          <li key={p.slug}>
+            <Link className="pl-row" href={`/work/${p.slug}/`} data-cursor="View">
+              <span className="num pl-n">{String(i + 1).padStart(2, "0")}</span>
+              <b className="pl-name">{p.name}</b>
+              <span className="pl-kind">{p.kind}</span>
+              <span className="pl-tech">{p.tech.join(" · ")}</span>
+              <span className="pl-go"><span className="pl-go-t">Case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.6" /></svg></span>
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <p className="pl-note">Or step into the room below and pick a monitor.</p>
     </section>
   );
 }
@@ -213,14 +243,15 @@ export function Closing() {
     <section className="cl field-indigo" aria-labelledby="hello-title" data-reveal>
       <span id="hello" className="anchor" />
       <p className="chh-n rise"><span className="num">06</span><span>Contact</span></p>
-      <h2 id="hello-title" className="display cl-title"><Split text="Got a workflow eating your week?" /></h2>
-      <p className="cl-lead rise" style={css({ "--i": 4 })}>Or a role that fits? Send a few lines. I answer in English or Spanish.</p>
+      <h2 id="hello-title" className="display cl-title"><span className="cl-l"><Split text="Hiring for AI engineering?" /></span> <span className="cl-l"><Split text="Let’s talk." delay={4} /></span></h2>
+      <p className="cl-lead rise" style={css({ "--i": 4 })}>Also open to freelance automation projects. I answer in English or Spanish.</p>
       <a className="cl-mail rise" style={css({ "--i": 5 })} href={`mailto:${profile.email}?subject=Hello%20Daniel`} data-cursor="Write">
         <span>{profile.email}</span>
         <span className="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2.6" /></svg></span>
       </a>
       <div className="cl-row rise" style={css({ "--i": 6 })}>
         <CopyEmail email={profile.email} />
+        <a className="btn btn-light cl-cv" href={profile.resume} download>Résumé (PDF)</a>
         <a className="btn btn-light" href={profile.linkedin}>LinkedIn</a>
         <a className="btn btn-light" href={profile.github}>GitHub</a>
       </div>

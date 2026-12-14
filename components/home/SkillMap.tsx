@@ -91,6 +91,7 @@ export default function SkillMap({ groups, cards }: { groups: { group: string; s
                   onFocus={() => setProject(c.slug)}
                   onBlur={() => setProject(null)}
                 >
+                  {/* decorative: the link already names the project and says what it is */}
                   <span className="sm-thumb" style={{ background: STILL_BG[c.slug] ?? "#1b1b1b" }}>
                     {c.image ? <img src={c.image.src} width={c.image.w} height={c.image.h} alt="" loading="lazy" /> : Still ? <Still /> : null}
                   </span>

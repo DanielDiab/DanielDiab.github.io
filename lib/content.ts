@@ -4,15 +4,17 @@
 export const profile = {
   name: "Daniel Diab",
   fullName: "Daniel Felipe Diab González",
-  role: "Full-stack and AI engineer",
+  role: "AI Engineer",
   location: "Bogotá, Colombia",
   timezone: "UTC−5",
   status: "Open to full-time roles and automation projects",
   email: "diabgonzalez9@gmail.com",
   github: "https://github.com/DanielDiab",
   githubUser: "DanielDiab",
-  linkedin: "https://www.linkedin.com/in/daniel-felipe-diab-gonzalez-427523347/",
+  linkedin: "https://www.linkedin.com/in/daniel-felipe-diab-gonzalez/",
   languages: "Spanish (native) · English (C1)",
+  // the PDF lives in public/; the hero, header, phone menu and contact link to it
+  resume: "/Daniel_Diab_Resume.pdf",
 };
 
 export type Stat = { value: string; label: string };
@@ -40,6 +42,8 @@ export type Project = {
   lesson?: string;
   results: string[];
   stack: string[];
+  /** two or three technologies for the project list on the home page */
+  tech: string[];
   link?: { label: string; href: string };
   note?: string;
   image?: { src: string; w: number; h: number; alt: string; fit?: "contain" };
@@ -102,6 +106,7 @@ export const projects: Project[] = [
       "83 tests and three eval suites that run on Linux CI in about 3 seconds",
     ],
     stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Design system"],
+    tech: ["Swift", "Foundation Models", "MCP"],
     link: { label: "github.com/DanielDiab/Kith", href: "https://github.com/DanielDiab/Kith" },
     image: { src: "/img/kith-today.png", w: 2000, h: 880, alt: "“¿Qué tengo hoy?” answered on the device in 7.3 s for $0, with 10 facts checked and its timeline open; on the right, in dark mode, the same question with a poisoned invite planted, its title withheld by the data guard" },
     gallery: [
@@ -161,6 +166,7 @@ export const projects: Project[] = [
       "Fully local on Ollama with Qwen models, no API keys",
     ],
     stack: ["Python", "LangGraph", "MCP", "Ollama", "SQLite", "Pytest"],
+    tech: ["Python", "LangGraph", "MCP"],
     link: { label: "github.com/DanielDiab/Charter", href: "https://github.com/DanielDiab/Charter" },
     image: { src: "/img/charter-gate.png", w: 1390, h: 311, alt: "charter evaluar: the internal-procedures agent passes its own suite 7 of 7, red-team 4 of 4, and its cost and latency budget", fit: "contain" },
     gallery: [
@@ -169,6 +175,49 @@ export const projects: Project[] = [
       { src: "/img/charter-architect.png", w: 1388, h: 422, alt: "The Architect agent explains how agents are created on the platform, answering from the platform's own docs" },
     ],
     keywords: ["agents", "platform", "governance", "evaluation", "evals", "gate", "mcp", "langgraph", "ollama", "guardrails", "yaml", "manifest", "enterprise", "llm", "testing", "rag"],
+  },
+  {
+    slug: "senecareader",
+    name: "SenecaReader",
+    kind: "Retrieval agent over decades of council minutes",
+    context: "Research Assistant, Generative AI, Universidad de los Andes",
+    period: "2026",
+    status: "In production at the university",
+    summary:
+      "A LangGraph agent the Faculty of Engineering at Universidad de los Andes uses in production to query decades of council minutes in natural language. I built it as a research assistant in Generative AI; the system belongs to the university.",
+    problem:
+      "The council minutes span decades and come as PDFs, scanned images and Word files. Before anyone can ask them a question in plain language, the text has to be recovered and structured, and the search has to find exact references like resolution numbers and dates, not only passages that sound alike.",
+    built: [
+      {
+        title: "An ingestion pipeline",
+        body: "PDFs, scanned images read with OCR, and DOCX files become structured, indexed JSON. The pipeline recovers hyperlinks, repairs lost accents that were breaking search, and extracts action items.",
+      },
+      {
+        title: "A resumable batch CLI",
+        body: "Ingestion runs as a batch command-line tool that can be stopped and resumed, so a long run over the archive picks up where it left off.",
+      },
+      {
+        title: "Keyword and semantic search as separate tools",
+        body: "The LangGraph agent gets keyword search and semantic search as two tools instead of one retriever, because purely semantic search missed exact references such as resolution numbers and dates.",
+      },
+      {
+        title: "Access control and guardrails",
+        body: "JWT authentication in front of the agent, and guardrails against prompt injection.",
+      },
+      {
+        title: "Deployed on Google Cloud",
+        body: "The system runs on Google Cloud and is used in production by the Faculty of Engineering.",
+      },
+    ],
+    decision: {
+      title: "Two search tools instead of one",
+      body: "Semantic retrieval alone failed on exact references: a resolution number or a date. Giving the agent keyword search as its own tool, next to semantic search, covers both kinds of question.",
+    },
+    results: ["Usage figures are pending the university's approval."],
+    stack: ["LangGraph", "OCR", "JWT", "Google Cloud"],
+    tech: ["LangGraph", "OCR", "Google Cloud"],
+    note: "The system belongs to Universidad de los Andes, so this page shows no screenshots, code or university data.",
+    keywords: ["rag", "retrieval", "documents", "pdf", "ocr", "docx", "scan", "langgraph", "agents", "search", "keyword", "semantic", "guardrails", "prompt injection", "jwt", "auth", "google cloud", "gcp", "university", "minutes", "actas", "documentos"],
   },
   {
     slug: "chromatic",
@@ -201,6 +250,7 @@ export const projects: Project[] = [
     ],
     results: ["Live and free to use", "The hue dial on this site runs on the same OKLCH idea"],
     stack: ["React", "TypeScript", "Tailwind", "OKLCH"],
+    tech: ["React", "TypeScript", "OKLCH"],
     link: { label: "chro-matic.vercel.app", href: "https://chro-matic.vercel.app" },
     image: { src: "/img/chromatic.jpg", w: 1600, h: 940, alt: "CHRO/MATIC landing page: the wordmark set huge in cream and gold on black" },
     gallery: [{ src: "/img/chromatic-studio.jpg", w: 1800, h: 1002, alt: "The CHRO/MATIC studio: brand presets on the left, a live preview of the generated system on the right" }],
@@ -209,14 +259,14 @@ export const projects: Project[] = [
   {
     slug: "stochastic",
     name: "Stochastic",
-    kind: "Crypto forecasting, backtested",
+    kind: "Market data pipeline with backtesting",
     context: "Personal project, built to learn machine learning for finance",
     period: "2026",
     status: "Live",
     summary:
-      "A live web app that analyses any crypto from five and a half years of daily prices: ARIMA and Random Forest forecasts seven days ahead, RSI, MACD and moving averages, and a buy, sell or hold call written out in Spanish. A walk-forward backtest over a full year keeps every number honest.",
+      "An engineering exercise in machine learning for finance: a pipeline that pulls five and a half years of daily crypto prices, two models that share one module with their backtest, technical indicators with a rule-based reading written out in plain Spanish, and a one-year walk-forward backtest that measures every model against a naive baseline.",
     problem:
-      "Forecasting tools hand you a number and a confident chart. I wanted the whole chain, from live market data to models to an answer a person can reason about, and a way to know how far to trust each piece of it.",
+      "Most market dashboards hand you a number and a confident chart. I wanted to build the whole chain myself, from live data to models to an explanation a person can follow, and a test that says how far each piece can be trusted before anyone reads it as more than an exercise.",
     built: [
       {
         title: "A live data pipeline",
@@ -227,8 +277,8 @@ export const projects: Project[] = [
         body: "ARIMA(1,1,1) on log prices with a 95% interval, and a Random Forest per horizon that predicts returns from indicators scaled to the price, trained only on days whose outcome was already known. The app and the backtest import the same code, so what gets measured is what runs.",
       },
       {
-        title: "A call you can read",
-        body: "RSI, MACD and the 50- and 200-day averages vote buy or sell, and the app writes out the call and why in plain Spanish, next to how that same rule did over the last year.",
+        title: "A rule-based reading, explained",
+        body: "RSI, MACD and the 50- and 200-day averages are combined by a fixed rule into a buy, sell or hold reading. The app writes out the reading and the reasons behind it in plain Spanish, next to how that same rule did over the last year.",
       },
       {
         title: "A walk-forward backtest",
@@ -252,7 +302,7 @@ export const projects: Project[] = [
       "Live on Vercel: a full analysis with five charts in about 10 seconds",
     ],
     stack: ["Python", "Flask", "Statsmodels", "Scikit-learn", "Pandas", "Matplotlib", "CryptoCompare API", "Vercel"],
-    note: "Code and backtest: github.com/DanielDiab/criptoapp",
+    tech: ["Python", "Scikit-learn", "Statsmodels"],
     link: { label: "stochastic-beta.vercel.app", href: "https://stochastic-beta.vercel.app" },
     image: { src: "/img/stochastic.jpg", w: 1600, h: 924, alt: "Stochastic dashboard: a grid of coins to analyse and a written hold signal for Bitcoin" },
     gallery: [
@@ -300,6 +350,7 @@ export const projects: Project[] = [
     },
     results: ["Published on Behance with a real-time demo video and an interactive 3D model", "Four live states driven by hardware and audio"],
     stack: ["TouchDesigner", "Arduino", "Photogrammetry", "3D modelling", "Real-time audio"],
+    tech: ["TouchDesigner", "Arduino", "Photogrammetry"],
     link: { label: "PACO on Behance", href: "https://www.behance.net/gallery/245644523/PACO-Metamorfosis-de-Frecuencia" },
     image: { src: "/img/paco-particles.jpg", w: 810, h: 670, alt: "PACO: the scanned penguin figurine rendered as a cloud of blue particles" },
     gallery: [
@@ -348,6 +399,7 @@ export const parkedProjects: Project[] = [
       "Technical direction and planning owned end to end, with academic stakeholders",
     ],
     stack: ["LangGraph", "LangChain", "n8n", "Open WebUI", "Azure Cosmos DB", "Python"],
+    tech: ["LangGraph", "n8n", "Azure Cosmos DB"],
     keywords: ["agents", "multi-agent", "langgraph", "langchain", "n8n", "open webui", "architecture", "memory", "cosmos", "cost", "university", "voice", "rag"],
   },
 ];
@@ -378,7 +430,7 @@ export const services: Service[] = [
 export type Role = { when: string; title: string; org: string; detail: string };
 
 export const roles: Role[] = [
-  { when: "Jan 2026 – now", title: "Research Assistant, Generative AI", org: "Universidad de los Andes", detail: "Leads the architecture of the university's platform of connected AI agents: voice agents, class agents and process automation, on LangGraph, n8n and Open WebUI with memory on Azure Cosmos DB." },
+  { when: "Jan 2026 – now", title: "Research Assistant, Generative AI", org: "Universidad de los Andes", detail: "Built SenecaReader, a retrieval agent the Faculty of Engineering uses in production over decades of council minutes. Leads the architecture of the university's platform of connected AI agents: voice agents, class agents and process automation, on LangGraph, n8n and Open WebUI with memory on Azure Cosmos DB." },
   { when: "Aug 2026 – now", title: "Teaching Assistant, Business Systems", org: "Universidad de los Andes", detail: "SAP S/4HANA and Dolibarr ERP/CRM, and the Design-Led innovation method. Trains students to talk like consultants." },
   { when: "Dec 2025 – now", title: "President", org: "IEEE Computer Society Uniandes", detail: "70+ active members, 8+ projects running at once, nearly 20 technical events with industry companies, and more hands-on AI workshops." },
   { when: "Apr 2026 – now", title: "Ambassador", org: "IEEE CS SYP TechX Initiative", detail: "Represents the program within the Section, supporting outreach and technical education." },
@@ -390,8 +442,8 @@ export const roles: Role[] = [
 export const education = {
   degree: "B.Sc. Systems and Computing Engineering",
   school: "Universidad de los Andes",
-  when: "Graduating late 2026",
-  detail: "Visual Computing option completed May 2026",
+  when: "Graduating Dec 2026",
+  detail: "Academic option (minor) in Visual Computing, completed May 2026",
 };
 
 export const stack: { group: string; items: string[] }[] = [
@@ -471,11 +523,11 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   {
     group: "AI and agents",
     skills: [
-      { name: "LangGraph", projects: ["charter"] },
+      { name: "LangGraph", projects: ["charter", "senecareader"] },
       { name: "MCP servers", projects: ["kith", "charter"] },
-      { name: "RAG", projects: ["charter"] },
+      { name: "RAG", projects: ["charter", "senecareader"] },
       { name: "Evals and red-teaming", projects: ["kith", "charter"] },
-      { name: "Guardrails", projects: ["kith", "charter"] },
+      { name: "Guardrails", projects: ["kith", "charter", "senecareader"] },
       { name: "Local models, Ollama", projects: ["kith", "charter"] },
       { name: "Claude API", projects: ["kith"] },
       { name: "Apple Foundation Models", projects: ["kith"] },
@@ -516,8 +568,9 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   },
 ];
 
-// Tools used in jobs, courses and this site, without a project on display.
-export const toolbox = ["LangChain", "Voice agents", "n8n", "Azure Cosmos DB", "Open WebUI", "Next.js", "Three.js", "Node.js", "AWS", "Google Cloud", "Docker", "PostgreSQL", "MongoDB", "Redis", "Make", "Figma", "Java", "C and C++", "Linux", "SAP S/4HANA"];
+// AI and backend tools used in jobs and courses, without a project on display. Twelve at most:
+// the line is there to back the positioning, not to list everything (design and hardware live in their projects).
+export const toolbox = ["LangChain", "LangSmith", "Voice agents", "n8n", "Open WebUI", "Azure Cosmos DB", "PostgreSQL", "Redis", "Node.js", "Docker", "AWS", "Google Cloud"];
 
 // The chapter told as a sequence on the home page: each step swaps the photo beside it.
 export const chapterStory = [
@@ -538,7 +591,7 @@ export type Capability = { key: string; name: string; body: string; href: string
 export const capabilities: Capability[] = [
   { key: "A", name: "LangChain and LangGraph agents", body: "Agents with tools, memory and retrieval, wired into your systems through MCP, with guardrails so they refuse prompt injection and questions outside their material.", href: "/work/charter/", proof: "Charter and the Uniandes agent platform", keywords: ["agent", "langgraph", "langchain", "guardrails", "llm", "ai", "mcp", "chatbot", "assistant", "agente", "prompt injection", "tools", "memory"] },
   { key: "V", name: "Voice and class agents", body: "Agents people talk to, and agents that sit inside a class or a process and answer for it.", href: "/#path", proof: "In development at Uniandes, as research assistant", keywords: ["voice", "voz", "call", "speech", "class", "teaching", "education", "students", "assistant", "llamadas"] },
-  { key: "D", name: "Search your documents", body: "PDFs, scans and Word files turned into structured data your team can question in plain language, with links back to the source.", href: "/#path", proof: "RAG architectures at Uniandes, and Charter", keywords: ["documents", "pdf", "ocr", "rag", "retrieval", "search", "knowledge", "documentos", "buscar", "scan"] },
+  { key: "D", name: "Search your documents", body: "PDFs, scans and Word files turned into structured data your team can question in plain language, with keyword and semantic search side by side.", href: "/work/senecareader/", proof: "SenecaReader, in production at Uniandes", keywords: ["documents", "pdf", "ocr", "rag", "retrieval", "search", "knowledge", "documentos", "buscar", "scan"] },
   { key: "L", name: "Lead and sales automation", body: "Workflows in n8n or Make that capture, qualify and follow up on leads without someone watching.", href: "/#path", proof: "+35% client sales as a freelancer", keywords: ["leads", "sales", "crm", "n8n", "make", "automation", "workflow", "ventas", "automatizar", "follow up", "marketing"] },
   { key: "G", name: "Agent evaluation and governance", body: "Eval suites, red-team tests and a gate that keeps an agent unpublished until it passes, plus an inventory of every agent, model and cost.", href: "/work/charter/", proof: "Charter and Kith", keywords: ["evaluation", "evals", "testing", "governance", "compliance", "red team", "security", "inventory", "audit", "quality", "gate"] },
   { key: "C", name: "LLM cost review", body: "I go through how your product calls models and cut the waste in prompts, model choice and caching without hurting answers.", href: "/#path", proof: "−25% operating cost for a freelance client", keywords: ["cost", "tokens", "price", "budget", "optimization", "api", "claude", "openai", "costos", "ahorro", "cheap"] },
@@ -547,7 +600,7 @@ export const capabilities: Capability[] = [
   { key: "W", name: "Web apps in Next.js", body: "Full-stack products in Next.js, React and Node, from scoping to deployment. This site is one.", href: "/work/chromatic/", proof: "CHRO/MATIC and this site", keywords: ["web", "next", "react", "node", "typescript", "frontend", "fullstack", "app", "site", "angular"] },
   { key: "R", name: "Real-time interactive visuals", body: "Installations that react to sound and to people: 3D scans, particles and hardware, built in TouchDesigner with Arduino.", href: "/work/paco/", proof: "PACO", keywords: ["touchdesigner", "arduino", "interactive", "installation", "visuals", "3d", "photogrammetry", "audio", "creative", "art", "event", "museum"] },
   { key: "I", name: "Cloud infrastructure", body: "Services on AWS and Google Cloud: gateways, containers, private networks, databases and caching.", href: "/#path", proof: "AWS Cloud Practitioner and a four-service AWS deployment at Uniandes", keywords: ["aws", "cloud", "gcp", "docker", "microservices", "devops", "infrastructure", "ec2", "redis", "postgres", "kubernetes"] },
-  { key: "F", name: "Forecasting with ML", body: "Time-series and machine-learning models on live data, backtested walk-forward against a naive baseline before anyone trusts them, with each call explained.", href: "/work/stochastic/", proof: "Stochastic", keywords: ["ml", "machine learning", "forecast", "prediction", "data", "arima", "random forest", "crypto", "finance", "python", "model", "backtest", "evaluation"] },
+  { key: "F", name: "Data pipelines with ML and backtesting", body: "Live data cleaned and cached, time-series and machine-learning models on top, and a walk-forward backtest against a naive baseline before anyone trusts the output.", href: "/work/stochastic/", proof: "Stochastic", keywords: ["ml", "machine learning", "forecast", "prediction", "data", "arima", "random forest", "crypto", "finance", "python", "model", "backtest", "evaluation"] },
 ];
 
 // Talks and events, from LinkedIn.

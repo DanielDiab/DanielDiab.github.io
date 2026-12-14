@@ -58,13 +58,14 @@ export default function CommandList({ uid = "cmd", hotkey = true }: { uid?: stri
         onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); move(rows[0]?.key === current?.key ? 0 : 1); document.getElementById(`${uid}-${current?.key}`)?.focus(); } }}
         aria-controls={`${uid}-list`}
       />
-      <div className="cmd-list" id={`${uid}-list`} role="listbox" aria-label="What I do" onKeyDown={onListKey}>
+      {/* a list of buttons that each expand their answer; arrow keys and letters move between them */}
+      <ul className="cmd-list" id={`${uid}-list`} aria-label="What I do" onKeyDown={onListKey}>
         {rows.map((c) => {
           const on = c.key === current?.key;
           return (
-            <div key={c.key}>
+            <li key={c.key}>
               <button
-                id={`${uid}-${c.key}`} type="button" role="option" aria-selected={on} className="cmd-row"
+                id={`${uid}-${c.key}`} type="button" aria-expanded={on} className="cmd-row"
                 tabIndex={on ? 0 : -1}
                 onMouseEnter={() => setSel(c.key)} onFocus={() => setSel(c.key)} onClick={() => setSel(c.key)}
               >
@@ -84,12 +85,12 @@ export default function CommandList({ uid = "cmd", hotkey = true }: { uid?: stri
                   <Link href={c.href}>{c.href.startsWith("/work/") ? "Read the case study" : "See where"}</Link>
                 </p>
               )}
-            </div>
+            </li>
           );
         })}
-        {trace?.blocked === "injection" && <p className="cmd-empty" role="status">The input guardrail stopped that. It reads like an instruction, not a question. Try &ldquo;documents&rdquo; or &ldquo;sales&rdquo;.</p>}
-        {trace?.blocked === "off-topic" && <p className="cmd-empty" role="status">Nothing I do matches that, so I won&apos;t pretend. Try &ldquo;PDF&rdquo;, &ldquo;AWS&rdquo; or &ldquo;costs&rdquo;.</p>}
-      </div>
+      </ul>
+      {trace?.blocked === "injection" && <p className="cmd-empty" role="status">The input guardrail stopped that. It reads like an instruction, not a question. Try &ldquo;documents&rdquo; or &ldquo;sales&rdquo;.</p>}
+      {trace?.blocked === "off-topic" && <p className="cmd-empty" role="status">Nothing I do matches that, so I won&apos;t pretend. Try &ldquo;PDF&rdquo;, &ldquo;AWS&rdquo; or &ldquo;costs&rdquo;.</p>}
       <p className="cmd-trace" aria-live="polite">
         {trace && !trace.blocked
           ? <>Ranked in {trace.ms.toFixed(1)} ms: {trace.keyword.length} keyword hits, {trace.concept.length} concept hits{trace.concepts.length ? ` (${trace.concepts.join(", ")})` : ""}, fused by reciprocal rank. Runs in your browser.</>

@@ -1,16 +1,19 @@
 import Shell from "@/components/Shell";
-import { Closing, Community, Hero, Path, Skills, WorkBand } from "@/components/home/Sections";
+import { Closing, Community, Hero, Path, ProjectList, Skills, WorkBand } from "@/components/home/Sections";
 import SiteHeader from "@/components/fx/SiteHeader";
-import Loader from "@/components/fx/Loader";
 import CommandList from "@/components/CommandList";
 import CopyEmail from "@/components/CopyEmail";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import type { Exhibit } from "@/components/Exhibition";
 import { profile, projects } from "@/lib/content";
 import { getRepos } from "@/lib/github";
+import { SITE_URL } from "@/lib/site";
+import type { Metadata } from "next";
 
-// Which plinth each project stands on: three tall ones at the back, two in front.
-const ROOM = ["chromatic", "kith", "charter", "stochastic", "paco"];
+export const metadata: Metadata = { alternates: { canonical: `${SITE_URL}/` } };
+
+// Which plinth each project stands on: three tall ones at the back, three in front.
+const ROOM = ["senecareader", "kith", "charter", "chromatic", "stochastic", "paco"];
 // Terminal screenshots read as blank at monitor size, so Charter shows its drawing on the screen.
 const DRAWN = new Set(["charter"]);
 // A 4:3 picture fills a monitor; Kith's confirmation screen is exactly that shape.
@@ -60,7 +63,7 @@ export default async function Home() {
   const contact = (
     <>
       <h2 className="display pp-name">Contact</h2>
-      <p className="pp-sum">Got a workflow eating your week, or a role that fits? Send a few lines about it.</p>
+      <p className="pp-sum">Hiring for AI engineering? Let’s talk. Also open to freelance automation projects. I answer in English or Spanish.</p>
       <ul className="rows">
         <li><a href={`mailto:${profile.email}?subject=Hello%20Daniel`}>{profile.email}</a></li>
         <li><a href={profile.linkedin}>LinkedIn</a></li>
@@ -73,19 +76,19 @@ export default async function Home() {
 
   return (
     <>
-      <Loader />
-      <SiteHeader email={profile.email} />
+      <SiteHeader email={profile.email} resume={profile.resume} />
       <Hero />
       <Skills />
       <Community />
       <Path />
       <WorkBand />
+      <ProjectList />
       <Shell
         projects={projects}
         exhibits={exhibits}
         intro={{
           title: "The work, on display",
-          lead: "Five projects, one per monitor. Pick one to open it, or use Work below for the list.",
+          lead: "Six projects, one per monitor. Pick one to open it, or use Work below for the list.",
           where: "Bogotá, open to work",
         }}
         panels={{ work, "what-i-do": whatIDo, contact }}

@@ -1,14 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import Exhibition, { type Exhibit } from "./Exhibition";
+import type { Exhibit } from "./Exhibition";
 import { STILLS, STILL_BG } from "./Stills";
 import type { Project } from "@/lib/content";
 
 // The home page as one screen: a top bar, the exhibition room, a dock of four sections at the
 // bottom, and panels that slide in over the room. The hash names the open panel, so links like
 // /#about or /#charter open straight to it.
+
+// Three.js only loads when the room comes near the screen; the project list above it carries the content.
+const Exhibition = dynamic(() => import("./Exhibition"), { ssr: false });
 
 type PanelId = "work" | "what-i-do" | "contact";
 // About and Work are places on the page (the intro above, the room below); the other two are panels.
@@ -94,6 +98,7 @@ export default function Shell({
   const [hover, setHover] = useState<string | null>(null);
   const [narrow, setNarrow] = useState(false);
   const [inRoom, setInRoom] = useState(false);
+  const [near, setNear] = useState(false);
   const roomRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
@@ -124,7 +129,9 @@ export default function Shell({
     n(); mq.addEventListener("change", n);
     const io = new IntersectionObserver(([e]) => setInRoom(e.isIntersecting && e.intersectionRatio > 0.5), { threshold: [0, 0.25, 0.5, 0.75, 1] });
     if (roomRef.current) io.observe(roomRef.current);
-    return () => { window.removeEventListener("hashchange", fromHash); mq.removeEventListener("change", n); io.disconnect(); };
+    const soon = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); soon.disconnect(); } }, { rootMargin: "600px 0px" });
+    if (roomRef.current) soon.observe(roomRef.current);
+    return () => { window.removeEventListener("hashchange", fromHash); mq.removeEventListener("change", n); io.disconnect(); soon.disconnect(); };
   }, [valid]);
 
   useEffect(() => {
@@ -165,7 +172,7 @@ export default function Shell({
         <p className="status"><span>{intro.where}</span><BogotaClock /></p>
       </header>
 
-      <Exhibition key={narrow ? "portrait" : "landscape"} exhibits={exhibits} onSelect={show} onHover={setHover} paused={(!!open && narrow) || !inRoom} shifted={!!open && !narrow} />
+      {near && <Exhibition key={narrow ? "portrait" : "landscape"} exhibits={exhibits} onSelect={show} onHover={setHover} paused={(!!open && narrow) || !inRoom} shifted={!!open && !narrow} />}
 
       <div className="intro">
         <h2 className="display">{intro.title}</h2>
@@ -211,9 +218,6 @@ export default function Shell({
         {open === "contact" && <div className="pp">{panels.contact}</div>}
       </aside>
 
-      <noscript>
-        <ul className="noscript-list">{projects.map((p) => <li key={p.slug}><a href={`/work/${p.slug}/`}>{p.name}</a></li>)}</ul>
-      </noscript>
     </div>
   );
 }

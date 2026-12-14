@@ -8,6 +8,7 @@
   --indigo: #2d4351;
   --brown: #362a20;
   --gold: #cda247;
+  --gold-text: #d0a853; /* gold for small text on indigo: 4.6:1 where #cda247 gives 4.36:1 */
   --olive: #665b29;
   --bone: #e1d8c9;
   --bone-2: #d6cdbd;
@@ -204,8 +205,8 @@ code { font-family: var(--code); font-size: 0.85em; }
 .keycap { flex: none; display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; background: var(--bone-2); font-weight: 700; font-size: var(--s-body); }
 .cmd-row { transition: background-color 0.25s ease, color 0.25s ease, padding-left 0.45s var(--ease); }
 .cmd-row:hover { padding-left: 24px; }
-.cmd-row[aria-selected="true"] { background: var(--indigo); color: var(--white); padding-left: 24px; }
-.cmd-row[aria-selected="true"] .keycap { background: var(--ink); color: var(--bone); }
+.cmd-row[aria-expanded="true"] { background: var(--indigo); color: var(--white); padding-left: 24px; }
+.cmd-row[aria-expanded="true"] .keycap { background: var(--ink); color: var(--bone); }
 .cmd-detail { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 10px; font-size: var(--s-body); max-width: 100%; }
 .cmd-detail p { max-width: 56ch; }
 .cmd-detail a { font-weight: 700; color: var(--gold); }
