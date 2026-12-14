@@ -16,6 +16,8 @@ html { scroll-behavior: smooth; }
 .js.loaded .sh { animation: shin 0.6s var(--ease) backwards 0.1s; }
 @keyframes shin { from { transform: translateY(-100%); } }
 .sh.solid { background: var(--ink); padding-top: 10px; padding-bottom: 10px; }
+/* without script the bar never learns it has scrolled, so it is solid from the start */
+html:not(.js) .sh { background: var(--ink); }
 .sh.away, body:has(.app.has-panel) .sh { transform: translateY(-110%); }
 .sh-mark { margin-right: auto; }
 .sh-nav { display: flex; gap: 2px; }
