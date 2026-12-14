@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  Source of public/og.png, the 1200x630 preview shown when the site is shared.
+  To regenerate after `npm install`: open this file in Chrome, set the viewport to 1200x630
+  (DevTools device toolbar) and use "Capture screenshot", then save it as public/og.png.
+  Same palette and type as the site: indigo field, gofun text, yamabuki gold, TikTok Sans.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og image</title>
+<style>
+  @font-face {
+    font-family: "TikTok Sans Variable";
+    src: url("../node_modules/@fontsource-variable/tiktok-sans/files/tiktok-sans-latin-standard-normal.woff2") format("woff2-variations");
+    font-weight: 300 900; font-stretch: 75% 150%;
+  }
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #2d4351; color: #f6f3ec; font-family: "TikTok Sans Variable", sans-serif; }
+  .card { box-sizing: border-box; height: 100%; padding: 56px 64px 52px; display: flex; flex-direction: column; justify-content: space-between; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 26px; font-weight: 600; }
+  .avail { display: flex; align-items: center; gap: 14px; }
+  .avail i { width: 14px; height: 14px; border-radius: 50%; background: #cda247; }
+  .name { margin: 0; font-weight: 800; font-stretch: 150%; text-transform: uppercase; font-size: 184px; line-height: 0.88; letter-spacing: -0.01em; }
+  .name span { display: flex; align-items: center; }
+  .face { flex: none; width: 0.64em; height: 0.76em; margin-right: 0.1em; border-radius: 0.32em; overflow: hidden; background: #cda247; }
+  .face img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.28); transform-origin: 50% 54%; }
+  .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+  .role { margin: 0; color: #cda247; font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: 54px; line-height: 1; }
+  .what { margin: 14px 0 0; font-size: 34px; font-weight: 600; }
+  .url { margin: 0; font-size: 28px; font-weight: 700; color: #cda247; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top"><span class="avail"><i></i>Bogotá, Colombia</span></div>
+    <h1 class="name"><span>Daniel</span><span><span class="face"><img src="../public/img/portrait.jpg" alt=""></span>Diab</span></h1>
+    <div class="foot">
+      <div>
+        <p class="role">AI Engineer</p>
+        <p class="what">Agents · RAG · Evaluation</p>
+      </div>
+      <p class="url">danieldiab.github.io</p>
+    </div>
+  </div>
+</body>
+</html>
