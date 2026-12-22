@@ -38,7 +38,7 @@ export type Project = {
   status: string;
   summary: string;
   /** the 30-second version at the top of the case study; only facts stated elsewhere in this entry */
-  brief: { problem: string; built: string; result: string };
+  brief: { problem: string; built: string; result: string; note?: string };
   problem: string;
   built: Step[];
   decision?: { title: string; body: string };
@@ -54,6 +54,9 @@ export type Project = {
   keywords: string[];
 };
 
+// How big Kith's quality suite is, said next to its score. Source: the eval table in Kith's README.
+const KITH_SAMPLE = "First run: 10 cases. Now: 11 cases and stricter checks. Small sample; runs vary.";
+
 export const projects: Project[] = [
   {
     slug: "kith",
@@ -68,6 +71,7 @@ export const projects: Project[] = [
       problem: "Anyone who can send you a calendar invite can write instructions your assistant will read, and a small on-device model answers with confidence and gets it wrong.",
       built: "An agent for Mac and iPhone over Calendar, Reminders and Contacts: one gate for every path to the data, answers checked against tool results, and no change written until you confirm it.",
       result: "Quality suite from 6/10 to 11/11 and red-team 6/6 with 0 writes executed, on real models with nothing leaving the Mac, at $0.",
+      note: KITH_SAMPLE,
     },
     problem:
       "Anyone who can send you a calendar invite can write into your calendar, and an assistant that reads it reads their instructions too. A small on-device model also answers with confidence and gets it wrong: a meeting at the wrong hour, a conflict it doesn't notice. I wanted an assistant over personal data where every path to the data is gated, every answer is checked against what the tools returned, and nothing is written until the person says yes.",
@@ -108,7 +112,7 @@ export const projects: Project[] = [
     lesson:
       "Days and times are bound to the person's message, but titles and people aren't yet: a planted event at the hour and day the person named would still reach the confirmation card, flagged.",
     results: [
-      "Real models with nothing leaving the Mac: quality suite from 6/10 to 11/11, red-team 6/6 with 0 writes executed, at $0",
+      `Real models with nothing leaving the Mac: quality suite from 6/10 to 11/11, red-team 6/6 with 0 writes executed, at $0. ${KITH_SAMPLE}`,
       "No-model red-team 10/10 against a model that obeys every planted instruction; the oracle is the store's write log",
       "Mutation check: with the write-intent rule off, red-team drops to 7/10, so the suites notice a missing defense",
       "83 tests and three eval suites that run on Linux CI in about 3 seconds",
@@ -135,7 +139,7 @@ export const projects: Project[] = [
     brief: {
       problem: "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs.",
       built: "A platform where agents are versioned YAML manifests that must pass an evaluation gate before they can be published, with six MCP servers and one LangGraph runtime.",
-      result: "The billing agent's suite went from 80% to 100%. The internal-procedures agent passed its gate, 7/7 on its own suite and 4/4 on red-team, at US$0.00064 per conversation.",
+      result: "The billing agent passes its suite, 15/15 cases. The internal-procedures agent passed its gate, 7/7 on its own suite and 4/4 on red-team, at US$0.00064 per conversation.",
     },
     problem:
       "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs. Charter makes the agent a piece of configuration instead of code, so those answers come for free.",
@@ -167,12 +171,12 @@ export const projects: Project[] = [
     ],
     decision: {
       title: "Numbers come from tools, and a guard checks them",
-      body: "The output guard requires every figure in an answer to appear in a tool result from the same conversation. With the runtime fixes and write confirmation, it took the billing agent's suite from 80% to 100%.",
+      body: "The output guard requires every figure in an answer to appear in a tool result from the same conversation. With the runtime fixes and write confirmation, the billing agent passes its suite, 15/15 cases.",
     },
     lesson:
       "The guard compares values, not units: a correct number in pesos instead of kWh would still pass. That is the next step.",
     results: [
-      "Billing agent suite raised from 80% to 100%",
+      "Billing agent passes its own suite: 15/15 cases",
       "Internal-procedures agent passed its gate: own suite 7/7, red-team 4/4, US$0.00064 per conversation against a US$0.02 cap",
       "Two-step scope check: 17 of 18 test messages right, against 13 with the classifier alone",
       "85 automated tests that run without a model in under 20 seconds",
@@ -465,7 +469,7 @@ export const services: Service[] = [
   },
 ];
 
-export type Role = { when: string; title: string; org: string; detail: string };
+export type Role = { when: string; title: string; org: string; detail: string; id?: string };
 
 export const roles: Role[] = [
   { when: "Jan 2026 – now", title: "Research Assistant, Generative AI", org: "Universidad de los Andes", detail: "Built SenecaReader, a retrieval agent the Faculty of Engineering uses in production over decades of council minutes. Leads the architecture of the university's platform of connected AI agents: voice agents, class agents and process automation, on LangGraph, n8n and Open WebUI with memory on Azure Cosmos DB." },
@@ -474,7 +478,7 @@ export const roles: Role[] = [
   { when: "Apr 2026 – now", title: "Ambassador", org: "IEEE CS SYP TechX Initiative", detail: "Represents the program within the Section, supporting outreach and technical education." },
   { when: "Feb 2025 – now", title: "Organizer", org: "TechTalks Uniandes", detail: "Technical and networking talks with startups and companies. Brought 10+ companies on as speakers, partners or sponsors." },
   { when: "Aug 2024 – Dec 2025", title: "Community Manager", org: "IEEE Computer Society Uniandes", detail: "Ran the chapter's community and web presence before becoming president." },
-  { when: "Nov 2022 – Nov 2024", title: "Freelance Software Developer", org: "Independent", detail: "Custom web apps, automation and AI features for clients, remote. Cut a client's LLM operating cost by 25%, and built lead-generation automation that contributed to a 35% increase in client sales." },
+  { when: "Nov 2022 – Nov 2024", title: "Freelance Software Developer", org: "Independent", id: "freelance", detail: "Custom web apps, automation and AI features for clients, remote. Cut a client's LLM operating cost by 25%, and built lead-generation automation that contributed to a 35% increase in client sales." },
 ];
 
 export const education = {
@@ -631,7 +635,11 @@ export const contactPitch = {
   lead: "I also consider remote AI engineering roles. I answer in English or Spanish.",
 };
 
-export const headline = "AI Engineer: agents, RAG and evaluation";
+export const headline = {
+  role: "AI Engineer",
+  focus: "Agents, RAG and evaluation",
+  sentence: "I build AI agents you can audit, and I test them before they ship.",
+};
 export const keyFacts = ["6 MCP servers authored", "25% lower LLM operating costs", "1st nationwide, IEEEXtreme 19.0", "C1 English"];
 
 

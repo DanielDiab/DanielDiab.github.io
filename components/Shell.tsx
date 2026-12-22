@@ -27,7 +27,7 @@ const DOCK: { id: "about" | PanelId; label: string }[] = [
   { id: "contact", label: "Contact" },
 ];
 const PANELS: PanelId[] = ["work", "what-i-do", "contact"];
-const PLACES = ["about", "skills", "chapter", "path", "certifications", "exhibition", "selected-work", "hello"];
+const PLACES = ["about", "skills", "chapter", "path", "freelance", "certifications", "ieeextreme", "exhibition", "selected-work", "hello"];
 // Where the room's links lead when it can't run: the same content exists on the page.
 const WITHOUT_ROOM = (h: string) => h === "contact" ? "hello" : h === "what-i-do" ? "skills" : "selected-work";
 

@@ -5,13 +5,14 @@ Direction: **Loud and flat** (tasteskill v2, seed 291383188), set for a brutalis
 **The idea.** The home page is a guided tour in six chapters, numbered because they are a real
 sequence, with a fixed header that names the chapter you're in and a gold bar for how far along you are.
 
-1. **Intro.** The name fills the screen in TikTok Sans with its width and weight axes live: letters near the
+1. **Intro.** The name is the signature, set in TikTok Sans with its width and weight axes live: letters near the
    pointer condense and darken, and without a pointer a slow wave runs through them. The portrait sits
-   inside the second line. One sentence with a rotating ending, four proof figures, a scroll cue.
+   inside the second line. Under it, the role at 32 to 40px (24px on a phone), one fixed sentence, direct links to
+   Charter and Kith, and four figures that each link to what backs them. On a phone, Email me and Résumé show without scrolling.
 2. **Skills.** A scroll-driven marquee of every skill, then the skill map: each skill points to the projects
    that prove it. Point at a skill and those projects light up; point at a project and its skills light up.
    Until someone touches it, the map walks through a few skills by itself. Below it, the searchable
-   "What I do" list and the live agent trace.
+   "What I do" list and the agent trace, labelled as an illustrative run.
 3. **Community.** IEEE Computer Society Uniandes: the figures, then the story as a sequence. Steps scroll past
    a pinned frame and each one wipes in its photo. Then the talks and events.
 4. **Path.** Experience as a timeline whose bar fills as you scroll, education beside it, and every

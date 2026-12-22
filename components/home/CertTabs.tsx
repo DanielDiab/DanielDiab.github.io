@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Credential } from "@/lib/content";
 
 // Every certification, one issuer at a time. All panels are in the page, so search engines and
 // people without script still get the first one; the tabs only choose which shows.
 export default function CertTabs({ groups }: { groups: { issuer: string; items: Credential[] }[] }) {
   const [k, setK] = useState(0);
+  // The hero's "1st" links to the IEEEXtreme award, so its tab has to be the one showing.
+  useEffect(() => {
+    const ieee = groups.findIndex((g) => g.issuer === "IEEE");
+    const onHash = () => { if (window.location.hash === "#ieeextreme" && ieee >= 0) setK(ieee); };
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [groups]);
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();

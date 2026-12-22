@@ -61,8 +61,8 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
       </header>
 
       <section className="brief field-ink" aria-label="In short">
-        {([["Problem", p.brief.problem], ["What I built", p.brief.built], ["Result", p.brief.result]] as const).map(([title, body]) => (
-          <div key={title}><h2>{title}</h2><p>{body}</p></div>
+        {([["Problem", p.brief.problem], ["What I built", p.brief.built], ["Result", p.brief.result, p.brief.note]] as const).map(([title, body, note]) => (
+          <div key={title}><h2>{title}</h2><p>{body}</p>{note && <p className="brief-note">{note}</p>}</div>
         ))}
       </section>
 
