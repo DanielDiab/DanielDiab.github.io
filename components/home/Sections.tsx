@@ -208,7 +208,7 @@ export function WorkBand() {
       <span id="selected-work" className="anchor" />
       <p className="chh-n"><span className="num">05</span><span>Work</span></p>
       <div className="wb-track display" aria-hidden="true">{words}</div>
-      <h2 id="wb-title" className="wb-p">Six projects, each with a case study. The list comes first; the room below shows them on monitors.</h2>
+      <h2 id="wb-title" className="wb-p">Six projects, each with a case study. <span className="room-only">The list comes first; the room below shows them on monitors.</span></h2>
     </section>
   );
 }
@@ -231,7 +231,7 @@ export function ProjectList() {
           </li>
         ))}
       </ol>
-      <p className="pl-note">Or step into the room below and pick a monitor.</p>
+      <p className="pl-note room-only">Or step into the room below and pick a monitor.</p>
     </section>
   );
 }

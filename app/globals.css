@@ -284,6 +284,8 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 /* addresses wrap after a slash (PathLabel), not inside a word */
 .path-label { overflow-wrap: normal; }
 .case-facts a { color: var(--white); text-decoration: underline; }
+/* lines that point at the 3D room go with it when it can't run */
+.no-room .room-only { display: none; }
 /* the 30-second version: three columns under the hero, one under the other on phones */
 .brief { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; padding: 48px var(--m); }
 .brief h2 { color: var(--gold); font-size: var(--s-lead); font-weight: 800; font-stretch: 130%; line-height: 1.1; text-transform: uppercase; }

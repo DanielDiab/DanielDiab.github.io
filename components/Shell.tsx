@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exhibit } from "./Exhibition";
 import PathLabel from "./PathLabel";
+import RoomBoundary from "./RoomBoundary";
 import { STILLS, STILL_BG } from "./Stills";
 import type { Project } from "@/lib/content";
 import { track } from "@/lib/analytics";
@@ -27,6 +28,8 @@ const DOCK: { id: "about" | PanelId; label: string }[] = [
 ];
 const PANELS: PanelId[] = ["work", "what-i-do", "contact"];
 const PLACES = ["about", "skills", "chapter", "path", "certifications", "exhibition", "selected-work", "hello"];
+// Where the room's links lead when it can't run: the same content exists on the page.
+const WITHOUT_ROOM = (h: string) => h === "contact" ? "hello" : h === "what-i-do" ? "skills" : "selected-work";
 
 function BogotaClock() {
   const [t, setT] = useState("");
@@ -102,6 +105,8 @@ export default function Shell({
   const [narrow, setNarrow] = useState(false);
   const [inRoom, setInRoom] = useState(false);
   const [near, setNear] = useState(false);
+  const [gone, setGone] = useState(false);
+  const goneRef = useRef(false);
   const roomRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
@@ -121,7 +126,8 @@ export default function Shell({
     // On load jump straight there; later hash changes glide.
     const fromHash = (e?: Event) => {
       const behavior: ScrollBehavior = e ? scrollMotion() : "instant";
-      const h = window.location.hash.slice(1);
+      let h = window.location.hash.slice(1);
+      if (goneRef.current && (h === "exhibition" || valid(h))) h = WITHOUT_ROOM(h);
       if (PLACES.includes(h)) { setOpen(null); document.getElementById(h)?.scrollIntoView({ behavior }); return; }
       setOpen(h && valid(h) ? h : null);
       if (h && valid(h) && h !== "what-i-do" && h !== "contact") roomRef.current?.scrollIntoView({ behavior });
@@ -137,6 +143,17 @@ export default function Shell({
     if (roomRef.current) soon.observe(roomRef.current);
     return () => { window.removeEventListener("hashchange", fromHash); mq.removeEventListener("change", n); io.disconnect(); soon.disconnect(); };
   }, [valid]);
+
+  // The room failed: take it off the page, and send whoever came for one of its panels to the list.
+  const onFail = useCallback(() => { goneRef.current = true; setOpen(null); setGone(true); }, []);
+  useEffect(() => {
+    if (!gone) return;
+    document.documentElement.classList.add("no-room");
+    const h = window.location.hash.slice(1);
+    if (h === "exhibition" || valid(h)) document.getElementById(WITHOUT_ROOM(h))?.scrollIntoView({ behavior: "instant" });
+    window.dispatchEvent(new Event("scroll")); // the header hides over the room; let it look again
+    return () => document.documentElement.classList.remove("no-room");
+  }, [gone, valid]);
 
   useEffect(() => {
     document.body.style.overflow = open && narrow ? "hidden" : "";
@@ -169,6 +186,7 @@ export default function Shell({
     show(open === id ? null : id);
   };
 
+  if (gone) return null;
   return (
     <div ref={roomRef} id="exhibition" className={`app${open ? " has-panel" : ""}${inRoom ? " in-room" : ""}`}>
       <header className="topbar">
@@ -176,7 +194,7 @@ export default function Shell({
         <p className="status"><span>{intro.where}</span><BogotaClock /></p>
       </header>
 
-      {near && <Exhibition key={narrow ? "portrait" : "landscape"} exhibits={exhibits} onSelect={show} onHover={setHover} paused={(!!open && narrow) || !inRoom} shifted={!!open && !narrow} />}
+      {near && <RoomBoundary onFail={onFail}><Exhibition key={narrow ? "portrait" : "landscape"} exhibits={exhibits} onSelect={show} onHover={setHover} paused={(!!open && narrow) || !inRoom} shifted={!!open && !narrow} /></RoomBoundary>}
 
       <div className="intro">
         <h2 className="display">{intro.title}</h2>

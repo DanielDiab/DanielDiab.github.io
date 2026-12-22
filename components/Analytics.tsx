@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { COUNTER, readRef, refCode, track } from "@/lib/analytics";
+import { alreadyCounted } from "@/lib/reload";
 import { SITE_URL } from "@/lib/site";
 
 /** The name a link is counted under. */
@@ -23,7 +24,7 @@ export default function Analytics() {
     if (location.origin !== SITE_URL) return;
     readRef();
     // the script takes these as defaults: the code goes with every count, clicks included
-    window.goatcounter = { ...window.goatcounter, ...(refCode() && { referrer: refCode() }) };
+    window.goatcounter = { ...window.goatcounter, ...(refCode() && { referrer: refCode() }), ...(alreadyCounted() && { no_onload: true }) };
     // the script counts the first page by itself as it loads
     const s = document.createElement("script");
     s.async = true;
