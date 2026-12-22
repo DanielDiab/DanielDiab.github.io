@@ -524,7 +524,7 @@ export const credentials: { issuer: string; items: Credential[] }[] = [
       { name: "AI Fluency", date: "Sept 2026" },
     ],
   },
-  { issuer: "AWS", items: [{ name: "Cloud Practitioner Essentials", date: "Aug 2026", id: "9756fd36-5166-4744-90e0-8338ed03daf3" }] },
+  { issuer: "AWS", items: [{ name: "Cloud Practitioner Essentials (course)", date: "Aug 2026", id: "9756fd36-5166-4744-90e0-8338ed03daf3" }] },
   {
     issuer: "University of Colorado Boulder",
     items: [
