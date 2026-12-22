@@ -533,7 +533,13 @@ export const credentials: { issuer: string; items: Credential[] }[] = [
       { name: "The Structured Query Language (SQL)", date: "Mar 2025", id: "BPEYONQMLTIT", url: "https://www.coursera.org/account/accomplishments/records/BPEYONQMLTIT" },
     ],
   },
-  { issuer: "Universidad de los Andes", items: [{ name: "Introduction to UML", date: "Feb 2025", id: "ZGRA6VYBVFVK" }] },
+  {
+    issuer: "Universidad de los Andes",
+    items: [
+      { name: "Fundamentals of Agent Building", date: "Oct 2026", id: "513SLAKK7B7H" },
+      { name: "Introduction to UML", date: "Feb 2025", id: "ZGRA6VYBVFVK" },
+    ],
+  },
 ];
 
 // The IEEE Computer Society Uniandes chapter Daniel leads, from his CV and LinkedIn.
