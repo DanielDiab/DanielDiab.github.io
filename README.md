@@ -39,11 +39,20 @@ Which projects each skill points to is set in `skillGroups`; the Community story
 files load, only visit counts leave, and only the inline scripts of that page run. A new external image, font, script or API has to be added there.
 The workflow's actions are pinned to commits, and only the deploy job can publish.
 
+## When a script is missing
+
+After a deploy, a cached page can ask for a script chunk that no longer exists (`ChunkLoadError`). The one chunk loaded
+later is the 3D room, and its failure used to take the whole page down. Now `components/RoomBoundary.tsx` contains it: the page
+reloads once per tab (`lib/reload.ts`, guarded in `sessionStorage`; without storage it never reloads), and if the room still
+can't run, or there is no WebGL, it leaves the page and the project list stays. `app/error.tsx` and `app/global-error.tsx`
+cover any other failure. To try it, block the chunk that contains `WebGLRenderer` in the browser's network tools.
+
 ## Visits
 
 Visits are counted by [GoatCounter](https://danielporfolio.goatcounter.com), without cookies, only on the published site.
 Its script is a copy in `public/vendor/`. It counts pages, résumé downloads, email clicks, outgoing links and the panels
-opened in the room (`lib/analytics.ts`). Share links as `https://danieldiab.github.io/?ref=name` to tell them apart, and
+opened in the room (`lib/analytics.ts`). Share links as `https://danieldiab.github.io/?ref=name` to tell them apart (1 to 20
+letters, digits, `-` or `_`; the code is kept in memory and goes with later pages and clicks until the page is reloaded or closed), and
 open `https://danieldiab.github.io/#toggle-goatcounter` once per browser to leave your own visits out.
 
 ## Run locally
