@@ -36,8 +36,15 @@ Which projects each skill points to is set in `skillGroups`; the Community story
 ## Security
 
 `npm run build` ends with `scripts/csp.mjs`, which writes a Content-Security-Policy into every page: only the site's own
-files load, and only the inline scripts of that page run. A new external image, font, script or API has to be added there.
+files load, only visit counts leave, and only the inline scripts of that page run. A new external image, font, script or API has to be added there.
 The workflow's actions are pinned to commits, and only the deploy job can publish.
+
+## Visits
+
+Visits are counted by [GoatCounter](https://danielporfolio.goatcounter.com), without cookies, only on the published site.
+Its script is a copy in `public/vendor/`. It counts pages, résumé downloads, email clicks, outgoing links and the panels
+opened in the room (`lib/analytics.ts`). Share links as `https://danieldiab.github.io/?ref=name` to tell them apart, and
+open `https://danieldiab.github.io/#toggle-goatcounter` once per browser to leave your own visits out.
 
 ## Run locally
 

@@ -3,6 +3,7 @@ import "@fontsource-variable/tiktok-sans/standard.css";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import "./experience.css";
+import Analytics from "@/components/Analytics";
 import Reveal from "@/components/Reveal";
 import ScrollFX from "@/components/fx/ScrollFX";
 import Cursor from "@/components/fx/Cursor";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Reveal />
         <ScrollFX />
         <Cursor />
+        <Analytics />
       </body>
     </html>
   );

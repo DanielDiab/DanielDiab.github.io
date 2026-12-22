@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/analytics";
 
 export default function CopyEmail({ email }: { email: string }) {
   const [msg, setMsg] = useState("");
@@ -8,6 +9,7 @@ export default function CopyEmail({ email }: { email: string }) {
     try {
       await navigator.clipboard.writeText(email);
       setMsg("Copied");
+      track("email-copy");
     } catch {
       setMsg("Copy blocked. Select the address above.");
     }

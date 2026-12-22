@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exhibit } from "./Exhibition";
 import { STILLS, STILL_BG } from "./Stills";
 import type { Project } from "@/lib/content";
+import { track } from "@/lib/analytics";
 import { scrollMotion } from "@/lib/motion";
 
 // The home page as one screen: a top bar, the exhibition room, a dock of four sections at the
@@ -109,6 +110,7 @@ export default function Shell({
   const show = useCallback((id: string | null) => {
     if (id && !valid(id)) id = null;
     if (id) lastFocus.current = document.activeElement as HTMLElement;
+    if (id) track(`open-${id}`);
     setOpen(id);
     const url = id ? `#${id}` : window.location.pathname;
     window.history.replaceState(null, "", url);

@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const out = fileURLToPath(new URL("../out", import.meta.url));
+// The visit counter: the only outside address pages may talk to (same as COUNTER in lib/analytics.ts).
+const COUNTER = "https://danielporfolio.goatcounter.com/count";
 const pages = readdirSync(out, { recursive: true }).filter((f) => f.endsWith(".html"));
 if (!pages.length) throw new Error("csp: no pages in out/, run next build first");
 
@@ -20,9 +22,9 @@ for (const file of pages) {
     "default-src 'none'",
     `script-src 'self' ${hashes.join(" ")}`,
     "style-src 'self' 'unsafe-inline'", // React writes style attributes
-    "img-src 'self' data: blob:", // blob: the 3D room turns its drawings into textures
+    `img-src 'self' data: blob: ${COUNTER}`, // blob: the 3D room turns its drawings into textures
     "font-src 'self'",
-    "connect-src 'self'",
+    `connect-src 'self' ${COUNTER}`,
     "manifest-src 'self'",
     "base-uri 'none'",
     "form-action 'none'",
