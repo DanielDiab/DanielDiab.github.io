@@ -9,7 +9,7 @@ import KineticName from "./KineticName";
 import Rotator from "./Rotator";
 import SkillMap from "./SkillMap";
 import { BogotaTime } from "./BogotaTime";
-import { chapter, chapterStory, credentials, education, events, headline, photos, profile, projects, roles, skillGroups, toolbox } from "@/lib/content";
+import { chapter, chapterStory, contactPitch, credentials, education, events, headline, photos, profile, projects, roles, skillGroups, toolbox } from "@/lib/content";
 
 // The home page's chapters, in reading order. Each one is a flat field of one colour.
 
@@ -53,7 +53,7 @@ export function Hero() {
   return (
     <section id="about" className="hero2 field-indigo" data-progress="exit" aria-label="Introduction">
       <div className="h2-top hl" style={css({ "--i": 0 })}>
-        <p className="h2-avail"><i aria-hidden="true" />Open to full-time roles and projects</p>
+        <p className="h2-avail"><i aria-hidden="true" />{profile.status}</p>
         <p className="h2-role">{headline}</p>
         <p className="h2-where">Bogotá <BogotaTime /></p>
       </div>
@@ -243,8 +243,8 @@ export function Closing() {
     <section className="cl field-indigo" aria-labelledby="hello-title" data-reveal>
       <span id="hello" className="anchor" />
       <p className="chh-n rise"><span className="num">06</span><span>Contact</span></p>
-      <h2 id="hello-title" className="display cl-title"><span className="cl-l"><Split text="Hiring for AI engineering?" /></span> <span className="cl-l"><Split text="Let’s talk." delay={4} /></span></h2>
-      <p className="cl-lead rise" style={css({ "--i": 4 })}>Also open to freelance automation projects. I answer in English or Spanish.</p>
+      <h2 id="hello-title" className="display cl-title"><span className="cl-l"><Split text={contactPitch.title[0]} /></span> <span className="cl-l"><Split text={contactPitch.title[1]} delay={5} /></span></h2>
+      <p className="cl-lead rise" style={css({ "--i": 4 })}>{contactPitch.lead}</p>
       <a className="cl-mail rise" style={css({ "--i": 5 })} href={`mailto:${profile.email}?subject=Hello%20Daniel`} data-cursor="Write">
         <span>{profile.email}</span>
         <span className="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2.6" /></svg></span>

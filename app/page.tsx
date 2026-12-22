@@ -5,7 +5,7 @@ import CommandList from "@/components/CommandList";
 import CopyEmail from "@/components/CopyEmail";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import type { Exhibit } from "@/components/Exhibition";
-import { profile, projects } from "@/lib/content";
+import { contactPitch, profile, projects } from "@/lib/content";
 import { getRepos } from "@/lib/github";
 import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
@@ -62,8 +62,8 @@ export default async function Home() {
 
   const contact = (
     <>
-      <h2 className="display pp-name">Contact</h2>
-      <p className="pp-sum">Hiring for AI engineering? Let’s talk. Also open to freelance automation projects. I answer in English or Spanish.</p>
+      <h2 className="display pp-name pp-ask">{contactPitch.title.join(" ")}</h2>
+      <p className="pp-sum">{contactPitch.lead}</p>
       <ul className="rows">
         <li><a href={`mailto:${profile.email}?subject=Hello%20Daniel`}>{profile.email}</a></li>
         <li><a href={profile.linkedin}>LinkedIn</a></li>
@@ -89,7 +89,7 @@ export default async function Home() {
         intro={{
           title: "The work, on display",
           lead: "Six projects, one per monitor. Pick one to open it, or use Work below for the list.",
-          where: "Bogotá, open to work",
+          where: profile.status,
         }}
         panels={{ work, "what-i-do": whatIDo, contact }}
       />

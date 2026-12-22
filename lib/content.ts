@@ -7,7 +7,8 @@ export const profile = {
   role: "AI Engineer",
   location: "Bogotá, Colombia",
   timezone: "UTC−5",
-  status: "Open to full-time roles and automation projects",
+  // the one availability line: hero, room bar and search all read it
+  status: "Open to remote roles and AI projects · UTC−5",
   email: "diabgonzalez9@gmail.com",
   github: "https://github.com/DanielDiab",
   githubUser: "DanielDiab",
@@ -22,7 +23,7 @@ export type Stat = { value: string; label: string };
 export const stats: Stat[] = [
   { value: "1st", label: "place nationwide in IEEEXtreme 19.0, Colombia" },
   { value: "−25%", label: "LLM operating cost for a freelance client" },
-  { value: "+35%", label: "client sales after AI lead-generation automation" },
+  { value: "35%", label: "increase in client sales that my AI lead-generation automation contributed to" },
   { value: "70+", label: "active members in IEEE Computer Society Uniandes, which I lead" },
 ];
 
@@ -36,6 +37,8 @@ export type Project = {
   period: string;
   status: string;
   summary: string;
+  /** the 30-second version at the top of the case study; only facts stated elsewhere in this entry */
+  brief: { problem: string; built: string; result: string };
   problem: string;
   built: Step[];
   decision?: { title: string; body: string };
@@ -61,6 +64,11 @@ export const projects: Project[] = [
     status: "Open source",
     summary:
       "An agent for Mac and iPhone over your Calendar, Reminders and Contacts that you can audit. Simple questions stay on the device, harder ones move to an open model on your Mac and, only if you allow it, to Claude. Every answer shows where it ran, what it cost and the facts it was checked against.",
+    brief: {
+      problem: "Anyone who can send you a calendar invite can write instructions your assistant will read, and a small on-device model answers with confidence and gets it wrong.",
+      built: "An agent for Mac and iPhone over Calendar, Reminders and Contacts: one gate for every path to the data, answers checked against tool results, and no change written until you confirm it.",
+      result: "Quality suite from 6/10 to 11/11 and red-team 6/6 with 0 writes executed, on real models with nothing leaving the Mac, at $0.",
+    },
     problem:
       "Anyone who can send you a calendar invite can write into your calendar, and an assistant that reads it reads their instructions too. A small on-device model also answers with confidence and gets it wrong: a meeting at the wrong hour, a conflict it doesn't notice. I wanted an assistant over personal data where every path to the data is gated, every answer is checked against what the tools returned, and nothing is written until the person says yes.",
     built: [
@@ -124,6 +132,11 @@ export const projects: Project[] = [
     status: "Open source",
     summary:
       "A platform where LLM agents are declared as versioned YAML manifests and must pass an evaluation gate before they can be published. Runs fully local on Ollama.",
+    brief: {
+      problem: "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs.",
+      built: "A platform where agents are versioned YAML manifests that must pass an evaluation gate before they can be published, with six MCP servers and one LangGraph runtime.",
+      result: "The billing agent's suite went from 80% to 100%. The internal-procedures agent passed its gate, 7/7 on its own suite and 4/4 on red-team, at US$0.00064 per conversation.",
+    },
     problem:
       "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs. Charter makes the agent a piece of configuration instead of code, so those answers come for free.",
     built: [
@@ -133,7 +146,7 @@ export const projects: Project[] = [
       },
       {
         title: "An evaluation gate",
-        body: "Three layers before publishing: the agent's own suite against a risk-based threshold (85, 90 or 95%), shared security suites for prompt injection and cross-customer PII at 100%, and cost and latency against budget.",
+        body: "Three layers before publishing: the agent's own suite against a risk-based threshold (85, 90 or 95%), shared security suites for prompt injection and cross-customer PII at 100%, and cost and latency against budget. Checks are deterministic where they can be; an optional LLM judge reviews answers against written rubrics.",
       },
       {
         title: "Six MCP servers",
@@ -174,7 +187,7 @@ export const projects: Project[] = [
       { src: "/img/charter-chat.webp", w: 1391, h: 322, alt: "The billing agent explains a 33.2% higher invoice by calling three tools, then offers to escalate to an advisor" },
       { src: "/img/charter-architect.webp", w: 1388, h: 422, alt: "The Architect agent explains how agents are created on the platform, answering from the platform's own docs" },
     ],
-    keywords: ["agents", "platform", "governance", "evaluation", "evals", "gate", "mcp", "langgraph", "ollama", "guardrails", "yaml", "manifest", "enterprise", "llm", "testing", "rag"],
+    keywords: ["agents", "platform", "governance", "evaluation", "evals", "gate", "mcp", "langgraph", "ollama", "guardrails", "yaml", "manifest", "enterprise", "llm", "testing", "rag", "llm judge", "rubric"],
   },
   {
     slug: "senecareader",
@@ -185,6 +198,11 @@ export const projects: Project[] = [
     status: "In production at the university",
     summary:
       "A LangGraph agent the Faculty of Engineering at Universidad de los Andes uses in production to query decades of council minutes in natural language. I built it as a research assistant in Generative AI; the system belongs to the university.",
+    brief: {
+      problem: "Decades of council minutes sit in PDFs, scanned images and Word files, and the search has to find exact resolution numbers and dates, not only passages that sound alike.",
+      built: "An ingestion pipeline with OCR, and a LangGraph agent with keyword and semantic search as separate tools, JWT authentication and guardrails against prompt injection.",
+      result: "In production at the Faculty of Engineering of Universidad de los Andes.",
+    },
     problem:
       "The council minutes span decades and come as PDFs, scanned images and Word files. Before anyone can ask them a question in plain language, the text has to be recovered and structured, and the search has to find exact references like resolution numbers and dates, not only passages that sound alike.",
     built: [
@@ -228,6 +246,11 @@ export const projects: Project[] = [
     status: "Live",
     summary:
       "Pick one brand color, get a complete design system: palette, type, spacing, elevation and accessible components, exported to six formats.",
+    brief: {
+      problem: "Building a consistent design system from a single brand color takes designers days, and most palette tools produce steps that look uneven to the eye.",
+      built: "A generator that turns one color into palette, type, spacing, elevation and accessible React components, on a color engine in OKLCH.",
+      result: "Live and free to use, with ten brand presets and export to six formats.",
+    },
     problem:
       "Building a consistent design system from a single brand color takes designers days, and most palette tools produce steps that look uneven to the eye.",
     built: [
@@ -265,6 +288,11 @@ export const projects: Project[] = [
     status: "Live",
     summary:
       "An engineering exercise in machine learning for finance: a pipeline that pulls five and a half years of daily crypto prices, two models that share one module with their backtest, technical indicators with a rule-based reading written out in plain Spanish, and a one-year walk-forward backtest that measures every model against a naive baseline.",
+    brief: {
+      problem: "Most market dashboards hand you a number and a confident chart. I wanted a test that says how far each piece can be trusted.",
+      built: "A pipeline over five and a half years of daily crypto prices, ARIMA and Random Forest models, and a one-year walk-forward backtest against a naive baseline.",
+      result: "The backtest took forecast blow-ups from 3 to 0 and Random Forest one-day error from 6.8% to 1.7% on BTC. Neither model beats the naive forecast, so every chart shows that line.",
+    },
     problem:
       "Most market dashboards hand you a number and a confident chart. I wanted to build the whole chain myself, from live data to models to an explanation a person can follow, and a test that says how far each piece can be trusted before anyone reads it as more than an exercise.",
     built: [
@@ -320,6 +348,11 @@ export const projects: Project[] = [
     status: "Published on Behance",
     summary:
       "A real penguin figurine, scanned with photogrammetry, that a turn of a knob breaks into particles, sets vibrating to the beat and finally presses into a vinyl record shaped by a trance bassline. Live, in TouchDesigner.",
+    brief: {
+      problem: "I wanted a transformation people would believe: a real object the viewer could watch come apart and turn into sound.",
+      built: "A photogrammetry scan of a real penguin figurine that an Arduino knob takes through four live states in TouchDesigner, ending as a vinyl record shaped by a trance bassline.",
+      result: "Published on Behance with a real-time demo video and an interactive 3D model.",
+    },
     problem:
       "I wanted a transformation people would believe. Not a model built from nothing, but a real object the viewer could watch come apart and turn into sound.",
     built: [
@@ -374,6 +407,11 @@ export const parkedProjects: Project[] = [
     status: "Ongoing",
     summary:
       "A full platform of connected AI agents for Universidad de los Andes, including voice agents and class agents. I own the architecture and the technical direction.",
+    brief: {
+      problem: "University teams had repetitive internal processes and no shared way to put AI agents to work on them.",
+      built: "A platform of connected agents with LangGraph, n8n and Open WebUI, including voice agents and class agents.",
+      result: "Voice agents and class agents in development for the university.",
+    },
     problem:
       "University teams had repetitive internal processes and no shared way to put AI agents to work on them without each project starting from zero.",
     built: [
@@ -410,7 +448,7 @@ export const services: Service[] = [
   {
     title: "Lead and sales automation",
     body: "Capture, qualify and follow up on leads with workflows that run without someone watching. Built on n8n or Make, connected to the tools you already use.",
-    proof: "+35% client sales",
+    proof: "Contributed to a 35% increase in client sales",
     keywords: ["leads", "sales", "automation", "n8n", "make", "crm", "follow up", "ventas", "automatizar"],
   },
   {
@@ -436,13 +474,13 @@ export const roles: Role[] = [
   { when: "Apr 2026 – now", title: "Ambassador", org: "IEEE CS SYP TechX Initiative", detail: "Represents the program within the Section, supporting outreach and technical education." },
   { when: "Feb 2025 – now", title: "Organizer", org: "TechTalks Uniandes", detail: "Technical and networking talks with startups and companies. Brought 10+ companies on as speakers, partners or sponsors." },
   { when: "Aug 2024 – Dec 2025", title: "Community Manager", org: "IEEE Computer Society Uniandes", detail: "Ran the chapter's community and web presence before becoming president." },
-  { when: "Nov 2022 – Nov 2024", title: "Freelance Software Developer", org: "Independent", detail: "Custom web apps, automation and AI features for clients, remote. Cut a client's LLM operating cost by 25%, and lead-generation automation raised client sales 35%." },
+  { when: "Nov 2022 – Nov 2024", title: "Freelance Software Developer", org: "Independent", detail: "Custom web apps, automation and AI features for clients, remote. Cut a client's LLM operating cost by 25%, and built lead-generation automation that contributed to a 35% increase in client sales." },
 ];
 
 export const education = {
   degree: "B.Sc. Systems and Computing Engineering",
   school: "Universidad de los Andes",
-  when: "Graduating Dec 2026",
+  when: "Coursework completed Dec 2026 · Degree expected Apr 2027",
   detail: "Academic option (minor) in Visual Computing, completed May 2026",
 };
 
@@ -581,6 +619,12 @@ export const chapterStory = [
   { when: "2026", title: "Bringing the industry to campus", body: "Nearly 20 technical events and the 6th Foro Tech, a 100+ participant hackathon with 8+ companies, the AI Incident Response Sprint with AI Safety Colombia, and TechX ambassador for IEEE CS.", photo: "/img/talk.jpg" },
 ];
 
+// The question that opens the Contact chapter and the room's contact panel.
+export const contactPitch = {
+  title: ["Have a workflow AI could", "take off your plate? Let’s talk."],
+  lead: "I also consider remote AI engineering roles. I answer in English or Spanish.",
+};
+
 export const headline = "AI Engineer: agents, RAG and evaluation";
 export const keyFacts = ["6 MCP servers authored", "25% lower LLM operating costs", "1st nationwide, IEEEXtreme 19.0", "C1 English"];
 
@@ -592,7 +636,7 @@ export const capabilities: Capability[] = [
   { key: "A", name: "LangChain and LangGraph agents", body: "Agents with tools, memory and retrieval, wired into your systems through MCP, with guardrails so they refuse prompt injection and questions outside their material.", href: "/work/charter/", proof: "Charter and the Uniandes agent platform", keywords: ["agent", "langgraph", "langchain", "guardrails", "llm", "ai", "mcp", "chatbot", "assistant", "agente", "prompt injection", "tools", "memory"] },
   { key: "V", name: "Voice and class agents", body: "Agents people talk to, and agents that sit inside a class or a process and answer for it.", href: "/#path", proof: "In development at Uniandes, as research assistant", keywords: ["voice", "voz", "call", "speech", "class", "teaching", "education", "students", "assistant", "llamadas"] },
   { key: "D", name: "Search your documents", body: "PDFs, scans and Word files turned into structured data your team can question in plain language, with keyword and semantic search side by side.", href: "/work/senecareader/", proof: "SenecaReader, in production at Uniandes", keywords: ["documents", "pdf", "ocr", "rag", "retrieval", "search", "knowledge", "documentos", "buscar", "scan"] },
-  { key: "L", name: "Lead and sales automation", body: "Workflows in n8n or Make that capture, qualify and follow up on leads without someone watching.", href: "/#path", proof: "+35% client sales as a freelancer", keywords: ["leads", "sales", "crm", "n8n", "make", "automation", "workflow", "ventas", "automatizar", "follow up", "marketing"] },
+  { key: "L", name: "Lead and sales automation", body: "Workflows in n8n or Make that capture, qualify and follow up on leads without someone watching.", href: "/#path", proof: "Contributed to a 35% increase in client sales as a freelancer", keywords: ["leads", "sales", "crm", "n8n", "make", "automation", "workflow", "ventas", "automatizar", "follow up", "marketing"] },
   { key: "G", name: "Agent evaluation and governance", body: "Eval suites, red-team tests and a gate that keeps an agent unpublished until it passes, plus an inventory of every agent, model and cost.", href: "/work/charter/", proof: "Charter and Kith", keywords: ["evaluation", "evals", "testing", "governance", "compliance", "red team", "security", "inventory", "audit", "quality", "gate"] },
   { key: "C", name: "LLM cost review", body: "I go through how your product calls models and cut the waste in prompts, model choice and caching without hurting answers.", href: "/#path", proof: "−25% operating cost for a freelance client", keywords: ["cost", "tokens", "price", "budget", "optimization", "api", "claude", "openai", "costos", "ahorro", "cheap"] },
   { key: "P", name: "Private agents on Mac and iPhone", body: "Native Swift agents over Calendar, Reminders and Contacts that run on the device when they can, route harder requests to a local or cloud model, and hold every change for the person to confirm.", href: "/work/kith/", proof: "Kith", keywords: ["swift", "swiftui", "ios", "macos", "iphone", "mac", "apple", "on-device", "siri", "calendar", "privacy", "local", "native", "mobile", "movil", "privacidad", "calendario"] },
@@ -606,10 +650,10 @@ export const capabilities: Capability[] = [
 // Talks and events, from LinkedIn.
 export const events = [
   { what: "Workshop: build your own AI agent", where: "Universidad de los Andes", detail: "Taught students from every program to build an AI agent from scratch and use it in real projects." },
+  { what: "Defensive Acceleration Hackathon", where: "Nov 2026, with AI Safety Colombia", detail: "220+ applications and 80+ participants, building AI-based defenses in one day." },
+  { what: "6th Foro Tech and Hackathon Uniandes", where: "Oct 2026, 100+ participants, 8+ companies", detail: "The chapter's tech forum and hackathon, connecting students with the industry. Managed communications, logistics and challenge design, and gave technical direction to the AI projects." },
   { what: "AI Incident Response Sprint, Bogotá hub", where: "Sept 2026, with AI Safety Colombia and Young AI Leaders", detail: "Co-organized through Computer Society Uniandes: three days designing how to respond when an AI system fails." },
   { what: "6th Foro Académico on starting a career in IT", where: "Universidad de los Andes", detail: "Organized as teaching assistant for Business Systems, with speakers from industry." },
-  { what: "6th Foro Tech", where: "Computer Society Uniandes, Oct 2026", detail: "The chapter's tech forum connecting students with the industry." },
-  { what: "Hackathon Uniandes", where: "100+ participants, 8+ companies", detail: "Managed communications, logistics and challenge design, and gave technical direction to the AI projects." },
 ];
 
 // Facts that fill the hero's geometric panel.
@@ -617,7 +661,7 @@ export const heroFacts = {
   first: { big: "1st", small: "Colombia, IEEEXtreme 19.0" },
   agents: { big: "6", small: "MCP servers behind one LangGraph runtime in Charter" },
   community: { big: "70+", small: "members in the IEEE chapter I lead" },
-  results: [{ big: "−25%", small: "LLM cost" }, { big: "+35%", small: "client sales" }],
+  results: [{ big: "−25%", small: "LLM cost" }, { big: "35%", small: "increase in client sales I contributed to" }],
 };
 
 export const proofNames = [

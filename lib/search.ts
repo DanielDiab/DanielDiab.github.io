@@ -122,7 +122,7 @@ export function buildDocs(): Doc[] {
     href: "/#about",
     kind: "About",
     text: `${education.degree} ${education.school} ${education.when} ${education.detail} university degree graduate student`,
-    answer: `${education.degree}, ${education.school}, ${education.when.toLowerCase()}. ${education.detail}.`,
+    answer: `${education.degree}, ${education.school}, ${education.when}. ${education.detail}.`,
   });
   roles.forEach((r, i) =>
     docs.push({ id: `role-${i}`, title: `${r.title}, ${r.org}`, href: "/#about", kind: "Role", text: `${r.title} ${r.org} ${r.detail} ${r.when}`, answer: `${r.title} at ${r.org} (${r.when}). ${r.detail}` })

@@ -282,6 +282,10 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 .case-facts dt { font-size: var(--s-small); opacity: 0.8; }
 .case-facts dd { font-weight: 700; overflow-wrap: anywhere; }
 .case-facts a { color: var(--white); text-decoration: underline; }
+/* the 30-second version: three columns under the hero, one under the other on phones */
+.brief { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; padding: 48px var(--m); }
+.brief h2 { color: var(--gold); font-size: var(--s-lead); font-weight: 800; font-stretch: 130%; line-height: 1.1; text-transform: uppercase; }
+.brief p { margin-top: 10px; max-width: 44ch; }
 .case-still { height: clamp(280px, 40vw, 560px); position: relative; background: var(--bg); }
 .case-still svg, .case-still img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .case-still img { object-fit: contain; object-position: center; padding: 24px var(--m); }
@@ -344,7 +348,7 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
   .b { min-height: 190px; }
   .b-community { justify-content: flex-end; }
   .b-photo { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 4 / 3; }
-  .repos, .about-top, .roles, .block, .case-sub { grid-template-columns: 1fr; }
+  .repos, .about-top, .roles, .block, .case-sub, .brief { grid-template-columns: 1fr; }
   .built li { grid-template-columns: 1fr; }
   .pipe { grid-template-columns: 1fr 1fr; }
   .pipe > li:last-child { grid-column: 1 / -1; }
@@ -424,6 +428,8 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 
 .pp-count { font-size: var(--s-small); color: var(--muted); font-weight: 600; }
 .pp-name { font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 0.92; margin-top: 8px; overflow-wrap: anywhere; }
+/* a long question: smaller, and below the Close button */
+.pp-ask { margin-top: 56px; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 0.95; }
 .pp-kind { margin-top: 10px; font-size: var(--s-lead); color: var(--muted); font-weight: 500; }
 .pp-sum { margin-top: 22px; font-size: var(--s-lead); line-height: 1.35; font-weight: 500; max-width: 36ch; }
 .pp-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin-top: 28px; padding: 18px; background: var(--bone-2); }

@@ -57,7 +57,13 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         </div>
       </header>
 
-      <div className={`case-still${p.image ? " has-img" : ""}`} style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties} data-reveal><div className="open" style={{ position: "absolute", inset: 0 }}>{p.image ? <img src={p.image.src} width={p.image.w} height={p.image.h} alt={p.image.alt} style={p.slug === "paco" || p.image.fit ? { objectFit: "contain", objectPosition: "center", padding: p.image.fit ? "24px var(--m)" : undefined } : undefined} /> : <Still />}</div></div>
+      <section className="brief field-ink" aria-label="In short" data-reveal>
+        {([["Problem", p.brief.problem], ["What I built", p.brief.built], ["Result", p.brief.result]] as const).map(([title, body], k) => (
+          <div key={title} className="rise" style={{ "--i": k } as React.CSSProperties}><h2>{title}</h2><p>{body}</p></div>
+        ))}
+      </section>
+
+      <div className={`case-still${p.image ? " has-img" : ""}`} style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties} data-reveal><div className="open" style={{ position: "absolute", inset: 0 }}>{p.image ? <img src={p.image.src} width={p.image.w} height={p.image.h} alt={p.image.alt} fetchPriority="high" style={p.slug === "paco" || p.image.fit ? { objectFit: "contain", objectPosition: "center", padding: p.image.fit ? "24px var(--m)" : undefined } : undefined} /> : <Still />}</div></div>
 
       <section className="block field-bone" data-reveal>
         <h2 className="display rise">The problem</h2>

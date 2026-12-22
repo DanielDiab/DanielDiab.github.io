@@ -248,8 +248,8 @@ html:not(.js) .sh { background: var(--ink); }
 
 /* ---------- 06 contact ---------- */
 .cl { padding: var(--gap-section) var(--m) 28px; }
-/* two lines at desktop widths: the question, then the answer */
-.cl-title { margin: 22px 0; font-size: clamp(2.25rem, 4.8vw, 5.5rem); line-height: 0.9; }
+/* two lines at desktop widths, sized so the second one fits; on phones the words flow as one text */
+.cl-title { margin: 22px 0; font-size: clamp(2rem, 3.9vw, 5.5rem); line-height: 0.95; }
 .cl-l { display: block; }
 .cl-lead { max-width: 36ch; font-size: var(--s-lead); line-height: 1.3; }
 .cl-mail { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 48px; padding: 26px 0; border-top: 4px solid rgba(255, 255, 255, 0.18); border-bottom: 4px solid rgba(255, 255, 255, 0.18); font-size: clamp(1.5rem, 4.6vw, 4.75rem); font-weight: 700; letter-spacing: -0.025em; text-decoration: none; transition: color 0.3s ease; }
@@ -326,7 +326,7 @@ html:not(.js) .sh { background: var(--ink); }
   .tl::before, .tl::after { left: 4px; }
   .tl li::before { left: -32px; }
   .cl-mail { font-size: 6.4vw; }
-  /* ENGINEERING? is the longest word and must clear the margin on a 360px phone */
+  /* WORKFLOW AI is the longest line and must clear the margin on a 360px phone */
   .cl-title { font-size: 8.8vw; }
 }
 
@@ -399,6 +399,7 @@ html:not(.js) .sh { background: var(--ink); }
   .ct-list { grid-template-columns: 1fr; }
 
   /* contact: buttons you can hit with a thumb */
+  .cl-l { display: inline; }
   .cl-row { display: grid; grid-template-columns: 1fr 1fr; }
   .cl-row .btn { width: 100%; }
   .cl-row > .btn:first-child, .cl-row .toast, .cl-row .cl-cv { grid-column: 1 / -1; }
