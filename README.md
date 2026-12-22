@@ -15,20 +15,36 @@ Personal portfolio of Daniel Diab, built with Next.js (static export) and deploy
 - **Project list, then the exhibition room:** every project as a plain list with a link to its case study, and below
   it a Three.js room where each project is a monitor on a plinth; click one to open its panel. Three.js loads only
   when the room comes near the screen.
-- **Case studies** at `/work/[slug]/`, generated from `lib/content.ts`, each with its own share tags.
-- **Share preview and search:** `public/og.png` (drawn from `scripts/og-image.html`), favicons in `app/`,
+- **Case studies** at `/work/[slug]/`, generated from `lib/content.ts`. Each opens with a short Problem, What I built
+  and Result block (`brief`) and has its own share tags and image.
+- **Share preview and search:** `public/og.png` for the home page (drawn from `scripts/og-image.html`) and
+  `public/og/<slug>.jpg` for each case study (`node scripts/og-cases.mjs`), favicons in `app/`,
   and `sitemap.xml` and `robots.txt` generated at build time. Site title and description live in `lib/site.ts`.
 - **Résumé:** `public/Daniel_Diab_Resume.pdf`, linked from the hero, the header, the phone menu and Contact.
 - **GitHub section** in the Work panel, fetched from the GitHub API at build time. Coursework repos are hidden by the pattern in `lib/github.ts`.
 
 ## Replace pictures
 
-Photos and screenshots live in `public/img/`. Projects without screenshots use drawings from `components/Stills.tsx`; add an `image` (and optional `gallery`) to the project in `lib/content.ts` to replace one.
+Photos and screenshots live in `public/img/`. Projects without screenshots use drawings from `components/Stills.tsx`; add an `image` (and optional `gallery`) to the project in `lib/content.ts` to replace one. Save screenshots as WebP under 250 KB, then run
+`node scripts/og-cases.mjs` to redraw the share images.
 
 ## Edit content
 
 Everything the site says lives in `lib/content.ts`. The search index is built from the same file.
 Which projects each skill points to is set in `skillGroups`; the Community story is `chapterStory`.
+
+## Security
+
+`npm run build` ends with `scripts/csp.mjs`, which writes a Content-Security-Policy into every page: only the site's own
+files load, only visit counts leave, and only the inline scripts of that page run. A new external image, font, script or API has to be added there.
+The workflow's actions are pinned to commits, and only the deploy job can publish.
+
+## Visits
+
+Visits are counted by [GoatCounter](https://danielporfolio.goatcounter.com), without cookies, only on the published site.
+Its script is a copy in `public/vendor/`. It counts pages, résumé downloads, email clicks, outgoing links and the panels
+opened in the room (`lib/analytics.ts`). Share links as `https://danieldiab.github.io/?ref=name` to tell them apart, and
+open `https://danieldiab.github.io/#toggle-goatcounter` once per browser to leave your own visits out.
 
 ## Run locally
 

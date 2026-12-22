@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { scrollMotion } from "@/lib/motion";
 
 // The guide for the scroll story: the chapters in order, the one you're in, and how far along you are.
 // It steps aside inside the exhibition room, which has its own bar and dock.
@@ -58,7 +59,7 @@ export default function SiteHeader({ email, resume }: { email: string; resume: s
   const go = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     setMenu(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    document.getElementById(id)?.scrollIntoView({ behavior: scrollMotion() });
     history.replaceState(null, "", id === "about" ? window.location.pathname : `#${id}`);
   };
 

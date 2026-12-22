@@ -21,11 +21,11 @@ sequence, with a fixed header that names the chapter you're in and a gold bar fo
    (Three.js, loaded only when it comes near the screen): six projects, each a monitor on a
    plinth. Hover lifts a monitor, click opens its panel. The dock (Work, What I do, About, Contact) only
    appears inside the room. The URL hash names the open panel, so /#charter opens straight to it.
-6. **Contact.** The question, the address as one large link, copy, résumé and profile buttons.
+6. **Contact.** The question (`contactPitch`), the address as one large link, copy, résumé and profile buttons.
 
 There is no opening curtain: the name and headline settle within a second of the first paint. On mouse and trackpad a gold ring
 trails the pointer and says "Open" over monitors and "View" over project cards. Case-study pages at
-/work/[slug]/ keep the full story for sharing and search.
+/work/[slug]/ keep the full story for sharing and search, and open with a three-column brief: Problem, What I built, Result.
 
 **Projects on display.** Six, in this order: Kith, Charter, SenecaReader, CHRO/MATIC, Stochastic and PACO.
 SenecaReader belongs to Universidad de los Andes, so its page uses a drawing and public facts only. The Uniandes agent platform is parked

@@ -1,0 +1,49 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { COUNTER, track } from "@/lib/analytics";
+import { SITE_URL } from "@/lib/site";
+
+/** The name a link is counted under. */
+function nameOf(a: HTMLAnchorElement) {
+  if (a.protocol === "mailto:") return "email-click";
+  if (a.pathname.endsWith(".pdf")) return "resume-download";
+  if (a.origin !== location.origin) return `out-${a.hostname.replace(/^www\./, "")}${a.pathname.replace(/\/$/, "")}`;
+  return null;
+}
+
+// Counts page views and the clicks that matter: résumé, email and outgoing links.
+// Only on the published site, so local runs and previews never reach the numbers.
+export default function Analytics() {
+  const path = usePathname();
+  const last = useRef(path);
+
+  useEffect(() => {
+    if (location.origin !== SITE_URL) return;
+    // the script counts the first page by itself as it loads
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "/vendor/goatcounter.js";
+    s.dataset.goatcounter = COUNTER;
+    document.head.append(s);
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>("a[href]");
+      const name = a && nameOf(a);
+      if (name) track(name);
+    };
+    document.addEventListener("click", onClick);
+    document.addEventListener("auxclick", onClick);
+    return () => { s.remove(); document.removeEventListener("click", onClick); document.removeEventListener("auxclick", onClick); };
+  }, []);
+
+  // moving between pages doesn't reload the site, so later pages are counted here
+  useEffect(() => {
+    if (last.current === path) return;
+    last.current = path;
+    const t = setTimeout(() => window.goatcounter?.count?.({ path, referrer: "" }), 400); // the title settles first
+    return () => clearTimeout(t);
+  }, [path]);
+
+  return null;
+}

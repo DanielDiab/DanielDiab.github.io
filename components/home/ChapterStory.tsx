@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { scrollMotion } from "@/lib/motion";
 
 // The chapter as a sequence: the steps scroll past a pinned frame, and each one wipes in its photo.
 // Photos keep their natural aspect ratio inside the frame. On a phone the same steps become cards
@@ -35,7 +36,7 @@ export default function ChapterStory({ steps, photos }: { steps: Step[]; photos:
   };
   const goTo = (i: number) => {
     const card = list.current?.querySelectorAll<HTMLElement>("[data-step]")[i];
-    if (card && list.current) list.current.scrollTo({ left: card.offsetLeft - list.current.offsetLeft - parseFloat(getComputedStyle(list.current).paddingLeft), behavior: "smooth" });
+    if (card && list.current) list.current.scrollTo({ left: card.offsetLeft - list.current.offsetLeft - parseFloat(getComputedStyle(list.current).paddingLeft), behavior: scrollMotion() });
   };
 
   const photo = (src: string) => photos.find((p) => p.src === src);

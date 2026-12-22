@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exhibit } from "./Exhibition";
 import { STILLS, STILL_BG } from "./Stills";
 import type { Project } from "@/lib/content";
+import { track } from "@/lib/analytics";
+import { scrollMotion } from "@/lib/motion";
 
 // The home page as one screen: a top bar, the exhibition room, a dock of four sections at the
 // bottom, and panels that slide in over the room. The hash names the open panel, so links like
@@ -108,6 +110,7 @@ export default function Shell({
   const show = useCallback((id: string | null) => {
     if (id && !valid(id)) id = null;
     if (id) lastFocus.current = document.activeElement as HTMLElement;
+    if (id) track(`open-${id}`);
     setOpen(id);
     const url = id ? `#${id}` : window.location.pathname;
     window.history.replaceState(null, "", url);
@@ -116,7 +119,7 @@ export default function Shell({
   useEffect(() => {
     // On load jump straight there; later hash changes glide.
     const fromHash = (e?: Event) => {
-      const behavior: ScrollBehavior = e ? "smooth" : "instant";
+      const behavior: ScrollBehavior = e ? scrollMotion() : "instant";
       const h = window.location.hash.slice(1);
       if (PLACES.includes(h)) { setOpen(null); document.getElementById(h)?.scrollIntoView({ behavior }); return; }
       setOpen(h && valid(h) ? h : null);
@@ -157,9 +160,9 @@ export default function Shell({
   const hoveredIndex = projects.findIndex((p) => p.slug === hover);
   const dockActive = open === "what-i-do" || open === "contact" ? open : pi >= 0 || open === "work" || inRoom ? "work" : "about";
   const onDock = (id: string) => {
-    if (id === "about") { show(null); document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }); return; }
+    if (id === "about") { show(null); document.getElementById("about")?.scrollIntoView({ behavior: scrollMotion() }); return; }
     if (id === "work") {
-      if (!inRoom) { show(null); roomRef.current?.scrollIntoView({ behavior: "smooth" }); return; }
+      if (!inRoom) { show(null); roomRef.current?.scrollIntoView({ behavior: scrollMotion() }); return; }
       show(open === "work" ? null : "work"); return;
     }
     show(open === id ? null : id);

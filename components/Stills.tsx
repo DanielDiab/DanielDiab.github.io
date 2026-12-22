@@ -76,10 +76,10 @@ function Agents() {
 
 function Freelance() {
   return (
-    <svg viewBox="0 0 600 400" {...svg} aria-label="Freelance results: 35 percent more client sales, 25 percent lower LLM cost">
+    <svg viewBox="0 0 600 400" {...svg} aria-label="Freelance results: contributed to a 35 percent increase in client sales, 25 percent lower LLM cost">
       <rect width="600" height="400" fill={C.mustard} />
-      <text x="36" y="200" fontFamily={F} fontWeight="900" fontStretch="150%" fontSize="150" fill={C.ink} letterSpacing="-4">+35%</text>
-      <text x="40" y="246" fontFamily={F} fontWeight="600" fontSize="22" fill={C.ink}>client sales from lead automation</text>
+      <text x="36" y="200" fontFamily={F} fontWeight="900" fontStretch="150%" fontSize="150" fill={C.ink} letterSpacing="-4">35%</text>
+      <text x="40" y="246" fontFamily={F} fontWeight="600" fontSize="22" fill={C.ink}>increase in client sales I contributed to</text>
       <rect x="36" y="282" width="250" height="78" fill={C.ink} />
       <text x="54" y="336" fontFamily={F} fontWeight="900" fontSize="48" fill={C.mustard}>−25%</text>
       <text x="300" y="330" fontFamily={F} fontWeight="600" fontSize="22" fill={C.ink}>LLM operating cost</text>

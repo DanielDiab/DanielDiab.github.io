@@ -206,7 +206,9 @@ export default function Exhibition({ exhibits, onSelect, onHover, paused, shifte
       const tag = document.createElement("div");
       // floating titles only for the rows whose plinth fronts are hidden behind other monitors
       tag.className = i < (portrait ? 4 : 3) ? "room-label" : "room-label hide";
-      tag.innerHTML = `<span>${ex.index}</span>${ex.name}`;
+      const num = document.createElement("span");
+      num.textContent = ex.index;
+      tag.append(num, ex.name);
       labels.appendChild(tag);
       items.push({ slug: ex.slug, group, monitor, screen, baseY, lift: 0, phase: Math.random() * 6, label: tag, order: i, below: false });
 
@@ -236,7 +238,7 @@ export default function Exhibition({ exhibits, onSelect, onHover, paused, shifte
     const onMove = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
       pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-      if (e.pointerType !== "touch") target.copy(pointer);
+      if (e.pointerType !== "touch" && !reduce) target.copy(pointer);
     };
     const onLeave = () => { target.set(0, 0); pointer.set(9, 9); hovered = null; el.style.cursor = ""; delete el.dataset.cursor; hoverCb.current?.(null); };
     const onClick = (e: PointerEvent) => {
@@ -268,7 +270,7 @@ export default function Exhibition({ exhibits, onSelect, onHover, paused, shifte
       const dist = narrow ? 11.6 : 10;
       // on desktop the room sits right of the title; with a panel open it centres in the space left
       const goalX = narrow ? 0 : shiftRef.current ? 2.3 : -1.0;
-      baseX += (goalX - baseX) * 0.06;
+      baseX += (goalX - baseX) * (reduce ? 1 : 0.06);
       look.set(baseX, narrow ? 2.05 : 1.6, 0);
       camera.position.set(baseX + cam.x * 1.6 + sway * (narrow ? 0.4 : 1), (narrow ? 3.1 : 2.4) + cam.y * 0.7, dist);
       camera.lookAt(look);
@@ -284,7 +286,7 @@ export default function Exhibition({ exhibits, onSelect, onHover, paused, shifte
       for (const it of items) {
         // drop in one after another, then power the screen on
         const k = ease((since - it.order * 0.12) / 0.9);
-        const goal = it.slug === hovered ? 0.16 : 0;
+        const goal = it.slug === hovered && !reduce ? 0.16 : 0;
         it.lift += (goal - it.lift) * 0.12;
         const bob = reduce ? 0 : Math.sin(t * 0.9 + it.phase) * 0.012;
         it.monitor.position.y = it.baseY + it.lift + bob + (1 - k) * 2.2;

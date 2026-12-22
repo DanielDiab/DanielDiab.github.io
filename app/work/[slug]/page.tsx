@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import PaletteDemo from "@/components/PaletteDemo";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import { profile, projects } from "@/lib/content";
-import { shareMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { caseImage, caseJsonLd, shareMetadata } from "@/lib/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!p) return {};
   // same text as the <title> (the layout's template adds the name) and the page's own summary
   const title = `${p.name} | ${profile.name}`;
-  return { title: p.name, description: p.summary, ...shareMetadata({ title, description: p.summary, path: `/work/${p.slug}/`, type: "article" }) };
+  return { title: p.name, description: p.summary, ...shareMetadata({ title, description: p.summary, path: `/work/${p.slug}/`, type: "article", image: caseImage(p) }) };
 }
 
 // Size a display title so it fits two lines: limited by total length and by its longest word.
@@ -42,6 +43,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
 
   return (
     <>
+    <JsonLd data={caseJsonLd(p)} />
     <Nav />
     <article>
       <header className="case-hero field-indigo" data-reveal>
@@ -57,7 +59,13 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         </div>
       </header>
 
-      <div className={`case-still${p.image ? " has-img" : ""}`} style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties} data-reveal><div className="open" style={{ position: "absolute", inset: 0 }}>{p.image ? <img src={p.image.src} width={p.image.w} height={p.image.h} alt={p.image.alt} style={p.slug === "paco" || p.image.fit ? { objectFit: "contain", objectPosition: "center", padding: p.image.fit ? "24px var(--m)" : undefined } : undefined} /> : <Still />}</div></div>
+      <section className="brief field-ink" aria-label="In short">
+        {([["Problem", p.brief.problem], ["What I built", p.brief.built], ["Result", p.brief.result]] as const).map(([title, body]) => (
+          <div key={title}><h2>{title}</h2><p>{body}</p></div>
+        ))}
+      </section>
+
+      <div className={`case-still${p.image ? " has-img" : ""}`} style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties} data-reveal><div className="open" style={{ position: "absolute", inset: 0 }}>{p.image ? <img src={p.image.src} width={p.image.w} height={p.image.h} alt={p.image.alt} fetchPriority="high" style={p.slug === "paco" || p.image.fit ? { objectFit: "contain", objectPosition: "center", padding: p.image.fit ? "24px var(--m)" : undefined } : undefined} /> : <Still />}</div></div>
 
       <section className="block field-bone" data-reveal>
         <h2 className="display rise">The problem</h2>
