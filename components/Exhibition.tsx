@@ -206,7 +206,9 @@ export default function Exhibition({ exhibits, onSelect, onHover, paused, shifte
       const tag = document.createElement("div");
       // floating titles only for the rows whose plinth fronts are hidden behind other monitors
       tag.className = i < (portrait ? 4 : 3) ? "room-label" : "room-label hide";
-      tag.innerHTML = `<span>${ex.index}</span>${ex.name}`;
+      const num = document.createElement("span");
+      num.textContent = ex.index;
+      tag.append(num, ex.name);
       labels.appendChild(tag);
       items.push({ slug: ex.slug, group, monitor, screen, baseY, lift: 0, phase: Math.random() * 6, label: tag, order: i, below: false });
 

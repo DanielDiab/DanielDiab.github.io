@@ -33,6 +33,12 @@ Photos and screenshots live in `public/img/`. Projects without screenshots use d
 Everything the site says lives in `lib/content.ts`. The search index is built from the same file.
 Which projects each skill points to is set in `skillGroups`; the Community story is `chapterStory`.
 
+## Security
+
+`npm run build` ends with `scripts/csp.mjs`, which writes a Content-Security-Policy into every page: only the site's own
+files load, and only the inline scripts of that page run. A new external image, font, script or API has to be added there.
+The workflow's actions are pinned to commits, and only the deploy job can publish.
+
 ## Run locally
 
 ```bash
