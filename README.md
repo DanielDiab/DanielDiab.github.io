@@ -15,15 +15,18 @@ Personal portfolio of Daniel Diab, built with Next.js (static export) and deploy
 - **Project list, then the exhibition room:** every project as a plain list with a link to its case study, and below
   it a Three.js room where each project is a monitor on a plinth; click one to open its panel. Three.js loads only
   when the room comes near the screen.
-- **Case studies** at `/work/[slug]/`, generated from `lib/content.ts`, each with its own share tags.
-- **Share preview and search:** `public/og.png` (drawn from `scripts/og-image.html`), favicons in `app/`,
+- **Case studies** at `/work/[slug]/`, generated from `lib/content.ts`. Each opens with a short Problem, What I built
+  and Result block (`brief`) and has its own share tags and image.
+- **Share preview and search:** `public/og.png` for the home page (drawn from `scripts/og-image.html`) and
+  `public/og/<slug>.jpg` for each case study (`node scripts/og-cases.mjs`), favicons in `app/`,
   and `sitemap.xml` and `robots.txt` generated at build time. Site title and description live in `lib/site.ts`.
 - **Résumé:** `public/Daniel_Diab_Resume.pdf`, linked from the hero, the header, the phone menu and Contact.
 - **GitHub section** in the Work panel, fetched from the GitHub API at build time. Coursework repos are hidden by the pattern in `lib/github.ts`.
 
 ## Replace pictures
 
-Photos and screenshots live in `public/img/`. Projects without screenshots use drawings from `components/Stills.tsx`; add an `image` (and optional `gallery`) to the project in `lib/content.ts` to replace one.
+Photos and screenshots live in `public/img/`. Projects without screenshots use drawings from `components/Stills.tsx`; add an `image` (and optional `gallery`) to the project in `lib/content.ts` to replace one. Save screenshots as WebP under 250 KB, then run
+`node scripts/og-cases.mjs` to redraw the share images.
 
 ## Edit content
 

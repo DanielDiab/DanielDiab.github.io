@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import PaletteDemo from "@/components/PaletteDemo";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import { profile, projects } from "@/lib/content";
-import { shareMetadata } from "@/lib/site";
+import { caseImage, shareMetadata } from "@/lib/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!p) return {};
   // same text as the <title> (the layout's template adds the name) and the page's own summary
   const title = `${p.name} | ${profile.name}`;
-  return { title: p.name, description: p.summary, ...shareMetadata({ title, description: p.summary, path: `/work/${p.slug}/`, type: "article" }) };
+  return { title: p.name, description: p.summary, ...shareMetadata({ title, description: p.summary, path: `/work/${p.slug}/`, type: "article", image: caseImage(p) }) };
 }
 
 // Size a display title so it fits two lines: limited by total length and by its longest word.
