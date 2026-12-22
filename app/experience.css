@@ -66,23 +66,26 @@ html:not(.js) .sh { background: var(--ink); }
 
 .h2-foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 40px; align-items: end; opacity: calc(1 - var(--p, 0) * 1.8); }
 .h2-acts { display: none; }
-.h2-lead { font-size: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.015em; }
+.h2-lead { font-size: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
 .h2-role { margin-bottom: 16px; line-height: 1.05; }
 .h2-role b { display: block; font-size: clamp(2rem, 1.4rem + 1.1vw, 2.5rem); font-weight: 800; font-stretch: 125%; color: var(--gold); }
 .h2-role span { display: block; margin-top: 6px; font-weight: 600; color: var(--gold-text); }
 .h2-proof { display: grid; gap: 6px; }
 .h2-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .h2-work a { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 100%; padding: 16px; background: var(--bone); color: var(--ink); font-weight: 600; line-height: 1.25; text-decoration: none; transition: background-color 0.3s ease; }
-.h2-work a:hover { background: var(--gold); }
+.h2-work a:hover, .h2-work a:focus-visible { background: var(--gold); }
+.h2-work a:focus-visible, .h2-stats a:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; position: relative; z-index: 1; }
 .h2-work b { font-weight: 800; font-stretch: 125%; }
 .h2-work svg { flex: none; width: 22px; height: 22px; transition: transform 0.4s var(--ease); }
-.h2-work a:hover svg { transform: translateX(4px); }
+.h2-work a:hover svg, .h2-work a:focus-visible svg { transform: translateX(4px); }
 .h2-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .h2-stats li { container-type: inline-size; }
-.h2-stats a { display: block; height: 100%; padding: 16px 16px 18px; background: rgba(0, 0, 0, 0.2); color: inherit; text-decoration: none; transition: background-color 0.3s ease, transform 0.4s var(--ease); }
-.h2-stats a:hover { background: var(--gold); color: var(--ink); transform: translateY(-4px); }
-.h2-stats b { display: block; font-size: min(clamp(2rem, 3.4vw, 3.5rem), 21cqi); font-weight: 800; font-stretch: 150%; line-height: 0.9; color: var(--gold); }
-.h2-stats a:hover b { color: var(--ink); }
+.h2-stats a { position: relative; display: block; height: 100%; padding: 16px 16px 18px; background: rgba(0, 0, 0, 0.2); color: inherit; text-decoration: none; transition: background-color 0.3s ease, transform 0.4s var(--ease); }
+.h2-stats a:hover, .h2-stats a:focus-visible { background: var(--gold); color: var(--ink); transform: translateY(-4px); }
+.h2-stats b { display: block; font-size: min(clamp(2rem, 3.4vw, 3.5rem), 19cqi); font-weight: 800; font-stretch: 150%; line-height: 0.9; color: var(--gold); }
+.h2-stats a:hover b, .h2-stats a:focus-visible b { color: var(--ink); }
+.h2-stats svg { position: absolute; top: 11px; right: 9px; width: 15px; height: 15px; opacity: 0.75; transition: transform 0.4s var(--ease); }
+.h2-stats a:hover svg, .h2-stats a:focus-visible svg { opacity: 1; transform: translateX(3px); }
 .h2-stats a > span { display: block; margin-top: 10px; font-size: var(--s-small); font-weight: 600; line-height: 1.25; }
 .js:not(.loaded) .hl { opacity: 0; }
 .js.loaded .hl { animation: load 0.6s var(--ease) both; animation-delay: calc(var(--i, 0) * 50ms + 100ms); }

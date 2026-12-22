@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 // The hero's centrepiece: a request running through the kind of agent Daniel builds, step by step,
 // with the skill behind each step. It loops, and it is labelled as an
 // illustration: figures are illustrative per step,
-// modelled on Charter's real budgets (the gate's average was US$0.00064 per conversation).
+// modelled on Charter's real budgets (US$0.0009 per conversation in the documented gate run).
 
 const STEPS = [
   { k: "Input guard", d: "Blocks injection and off-topic questions before the model runs", tech: "Guardrails", ms: 4, tok: 0 },

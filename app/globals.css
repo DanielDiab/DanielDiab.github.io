@@ -294,6 +294,7 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 .brief p { margin-top: 10px; max-width: 44ch; }
 .brief .brief-note { color: var(--gold); font-weight: 600; }
 .case-still { height: clamp(280px, 40vw, 560px); position: relative; background: var(--bg); }
+.case-cap { padding: 14px var(--m) 0; font-size: var(--s-small); color: var(--muted); }
 .case-still svg, .case-still img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .case-still img { object-fit: contain; object-position: center; padding: 24px var(--m); }
 .gallery { grid-template-columns: 1fr; }

@@ -49,7 +49,7 @@ export type Project = {
   tech: string[];
   link?: { label: string; href: string };
   note?: string;
-  image?: { src: string; w: number; h: number; alt: string; fit?: "contain" };
+  image?: { src: string; w: number; h: number; alt: string; /** shown under the picture on the case page and in the room */ caption?: string; fit?: "contain" };
   gallery?: { src: string; w: number; h: number; alt: string }[];
   keywords: string[];
 };
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     brief: {
       problem: "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs.",
       built: "A platform where agents are versioned YAML manifests that must pass an evaluation gate before they can be published, with six MCP servers and one LangGraph runtime.",
-      result: "The billing agent passes its suite, 15/15 cases. The internal-procedures agent passed its gate, 7/7 on its own suite and 4/4 on red-team, at US$0.00064 per conversation.",
+      result: "The billing agent passes its suite, 15/15 cases. The internal-procedures agent passed its gate, 7/7 on its own suite and 4/4 on red-team, at US$0.0009 per conversation. That is a reference price: it runs locally on Ollama.",
     },
     problem:
       "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs. Charter makes the agent a piece of configuration instead of code, so those answers come for free.",
@@ -177,7 +177,7 @@ export const projects: Project[] = [
       "The guard compares values, not units: a correct number in pesos instead of kWh would still pass. That is the next step.",
     results: [
       "Billing agent passes its own suite: 15/15 cases",
-      "Internal-procedures agent passed its gate: own suite 7/7, red-team 4/4, US$0.00064 per conversation against a US$0.02 cap",
+      "Internal-procedures agent passed its gate: own suite 7/7, red-team 4/4, US$0.0009 per conversation against a US$0.02 cap (reference price: it runs locally on Ollama)",
       "Two-step scope check: 17 of 18 test messages right, against 13 with the classifier alone",
       "85 automated tests that run without a model in under 20 seconds",
       "Fully local on Ollama with Qwen models, no API keys",
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     stack: ["Python", "LangGraph", "MCP", "Ollama", "SQLite", "Pytest"],
     tech: ["Python", "LangGraph", "MCP"],
     link: { label: "github.com/DanielDiab/Charter", href: "https://github.com/DanielDiab/Charter" },
-    image: { src: "/img/charter-gate.webp", w: 1390, h: 311, alt: "charter evaluar: the internal-procedures agent passes its own suite 7 of 7, red-team 4 of 4, and its cost and latency budget", fit: "contain" },
+    image: { src: "/img/charter-gate.webp", w: 1390, h: 311, alt: "charter evaluar: the internal-procedures agent passes its own suite 7 of 7, red-team 4 of 4, and its cost and latency budget", caption: "The gate passing the internal-procedures agent. Another run of the same version; cost varies.", fit: "contain" },
     gallery: [
       { src: "/img/charter-inventory.webp", w: 1362, h: 489, alt: "charter inventario: every agent with its version, owner, model, data class, risk, tools and cost, then the models and the tools each one can use" },
       { src: "/img/charter-chat.webp", w: 1391, h: 322, alt: "The billing agent explains a 33.2% higher invoice by calling three tools, then offers to escalate to an advisor" },

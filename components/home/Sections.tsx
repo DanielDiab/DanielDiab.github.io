@@ -86,7 +86,7 @@ export function Hero() {
           </ul>
           <ul className="h2-stats">
             {HERO_STATS.map((s, i) => {
-              const body = <><CountUp value={s.v} className="num" /> <span>{s.s}</span></>;
+              const body = <><CountUp value={s.v} className="num" /> <span>{s.s}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="3" /></svg></>;
               return (
                 <li key={s.s} className="hl" style={css({ "--i": i + 5 })}>
                   {s.href.startsWith("#") ? <a href={s.href}>{body}</a> : <Link href={s.href}>{body}</Link>}
