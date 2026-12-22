@@ -11,7 +11,7 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "5.3.0",
     "@fontsource-variable/tiktok-sans": "5.3.0",
-    "next": "15.5.27",
+    "next": "15.5.31",
     "react": "19.1.10",
     "react-dom": "19.1.10",
     "three": "0.170.0"
