@@ -6,7 +6,6 @@ import CountUp from "@/components/CountUp";
 import CertTabs from "./CertTabs";
 import ChapterStory from "./ChapterStory";
 import KineticName from "./KineticName";
-import Rotator from "./Rotator";
 import SkillMap from "./SkillMap";
 import { BogotaTime } from "./BogotaTime";
 import { chapter, chapterStory, contactPitch, credentials, education, events, headline, photos, profile, projects, roles, skillGroups, toolbox } from "@/lib/content";
@@ -42,11 +41,17 @@ function ChapterHead({ n, label, title, lead, id }: { n: string; label: string; 
 
 /* ---------- 01 intro ---------- */
 
+// Each figure links to what backs it.
 const HERO_STATS = [
-  { v: "1st", s: "in Colombia at IEEEXtreme 19.0" },
-  { v: "6", s: "MCP servers authored" },
-  { v: "−25%", s: "LLM operating cost for a client" },
-  { v: "70+", s: "members in the IEEE chapter I lead" },
+  { v: "1st", s: "in Colombia at IEEEXtreme 19.0", href: "#ieeextreme" },
+  { v: "6", s: "MCP servers authored", href: "/work/charter/" },
+  { v: "−25%", s: "LLM operating cost for a client", href: "#freelance" },
+  { v: "70+", s: "members in the IEEE chapter I lead", href: "#chapter" },
+];
+
+const HERO_WORK = [
+  { name: "Charter", line: "agents must pass a test before they ship", href: "/work/charter/" },
+  { name: "Kith", line: "a private agent for Mac and iPhone", href: "/work/kith/" },
 ];
 
 export function Hero() {
@@ -54,7 +59,6 @@ export function Hero() {
     <section id="about" className="hero2 field-indigo" data-progress="exit" aria-label="Introduction">
       <div className="h2-top hl" style={css({ "--i": 0 })}>
         <p className="h2-avail"><i aria-hidden="true" />{profile.status}</p>
-        <p className="h2-role">{headline}</p>
         <p className="h2-where">Bogotá <BogotaTime /></p>
       </div>
 
@@ -62,22 +66,36 @@ export function Hero() {
 
       <div className="h2-foot">
         <div className="h2-lead-wrap">
-          <p className="h2-lead hl" style={css({ "--i": 1 })}>
-            I build AI agents that <Rotator words={["you can audit.", "check their own answers.", "run on your own devices.", "pass a test before they ship."]} />
-          </p>
-          <p className="h2-acts hl" style={css({ "--i": 2 })}>
+          <p className="h2-role hl" style={css({ "--i": 1 })}><b>{headline.role}</b> <span>{headline.focus}</span></p>
+          <p className="h2-lead hl" style={css({ "--i": 2 })}>{headline.sentence}</p>
+          <p className="h2-acts hl" style={css({ "--i": 3 })}>
             <a className="btn btn-light" href={`mailto:${profile.email}?subject=Hello%20Daniel`}>Email me</a>
             <a className="btn" href={profile.resume} download>Résumé (PDF)</a>
           </p>
         </div>
-        <ul className="h2-stats">
-          {HERO_STATS.map((s, i) => (
-            <li key={s.s} className="hl" style={css({ "--i": i + 3 })}><CountUp value={s.v} className="num" /><span>{s.s}</span></li>
-          ))}
-        </ul>
+        <div className="h2-proof">
+          <ul className="h2-work">
+            {HERO_WORK.map((w, i) => (
+              <li key={w.name} className="hl" style={css({ "--i": i + 3 })}>
+                <Link href={w.href}>
+                  <span><b>{w.name}:</b> {w.line}</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.6" /></svg>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="h2-stats">
+            {HERO_STATS.map((s, i) => {
+              const body = <><CountUp value={s.v} className="num" /> <span>{s.s}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="3" /></svg></>;
+              return (
+                <li key={s.s} className="hl" style={css({ "--i": i + 5 })}>
+                  {s.href.startsWith("#") ? <a href={s.href}>{body}</a> : <Link href={s.href}>{body}</Link>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
-
-      <a href="#skills" className="h2-cue hl" style={css({ "--i": 7 })}><span>Scroll to start the tour</span><i aria-hidden="true" /></a>
     </section>
   );
 }
@@ -169,7 +187,7 @@ export function Path() {
       <div className="pa-grid">
         <ol className="tl" data-progress>
           {roles.map((r, i) => (
-            <li key={r.title + r.org} className="slide" style={css({ "--i": i })}>
+            <li key={r.title + r.org} id={r.id} className="slide" style={css({ "--i": i })}>
               <time className="num">{r.when}</time>
               <div>
                 <b>{r.title}</b>
@@ -192,6 +210,7 @@ export function Path() {
       </div>
       <div className="pa-certs">
         <span id="certifications" className="anchor" />
+        <span id="ieeextreme" className="anchor" />
         <h3 className="lab-h rise">Certifications</h3>
         <div className="rise" style={css({ "--i": 1 })}><CertTabs groups={credentials} /></div>
       </div>

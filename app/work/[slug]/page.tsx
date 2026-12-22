@@ -61,12 +61,13 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
       </header>
 
       <section className="brief field-ink" aria-label="In short">
-        {([["Problem", p.brief.problem], ["What I built", p.brief.built], ["Result", p.brief.result]] as const).map(([title, body]) => (
-          <div key={title}><h2>{title}</h2><p>{body}</p></div>
+        {([["Problem", p.brief.problem], ["What I built", p.brief.built], ["Result", p.brief.result, p.brief.note]] as const).map(([title, body, note]) => (
+          <div key={title}><h2>{title}</h2><p>{body}</p>{note && <p className="brief-note">{note}</p>}</div>
         ))}
       </section>
 
       <div className={`case-still${p.image ? " has-img" : ""}`} style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties} data-reveal><div className="open" style={{ position: "absolute", inset: 0 }}>{p.image ? <img src={p.image.src} width={p.image.w} height={p.image.h} alt={p.image.alt} fetchPriority="high" style={p.slug === "paco" || p.image.fit ? { objectFit: "contain", objectPosition: "center", padding: p.image.fit ? "24px var(--m)" : undefined } : undefined} /> : <Still />}</div></div>
+      {p.image?.caption && <p className="case-cap field-bone">{p.image.caption}</p>}
 
       <section className="block field-bone" data-reveal>
         <h2 className="display rise">The problem</h2>

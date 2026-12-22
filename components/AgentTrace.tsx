@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 
 // The hero's centrepiece: a request running through the kind of agent Daniel builds, step by step,
-// with the skill behind each step. It loops like a live trace. Figures are illustrative per step,
-// modelled on Charter's real budgets (the gate's average was US$0.00064 per conversation).
+// with the skill behind each step. It loops, and it is labelled as an
+// illustration: figures are illustrative per step,
+// modelled on Charter's real budgets (US$0.0009 per conversation in the documented gate run).
 
 const STEPS = [
   { k: "Input guard", d: "Blocks injection and off-topic questions before the model runs", tech: "Guardrails", ms: 4, tok: 0 },
@@ -48,7 +49,7 @@ export default function AgentTrace() {
       <div className="tc-head">
         <span className="tc-dot" aria-hidden="true" />
         <span className="tc-title">How I build an agent</span>
-        <span className="tc-live">live trace</span>
+        <span className="tc-live">illustrative run</span>
       </div>
       <p className="tc-q" key={q}><span>user</span>{QUESTIONS[q]}</p>
       <ol className="tc-steps">

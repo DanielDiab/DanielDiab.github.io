@@ -27,7 +27,7 @@ const DOCK: { id: "about" | PanelId; label: string }[] = [
   { id: "contact", label: "Contact" },
 ];
 const PANELS: PanelId[] = ["work", "what-i-do", "contact"];
-const PLACES = ["about", "skills", "chapter", "path", "certifications", "exhibition", "selected-work", "hello"];
+const PLACES = ["about", "skills", "chapter", "path", "freelance", "certifications", "ieeextreme", "exhibition", "selected-work", "hello"];
 // Where the room's links lead when it can't run: the same content exists on the page.
 const WITHOUT_ROOM = (h: string) => h === "contact" ? "hello" : h === "what-i-do" ? "skills" : "selected-work";
 
@@ -44,7 +44,7 @@ function BogotaClock() {
 
 function ProjectPanel({ p, i, total, go }: { p: Project; i: number; total: number; go: (d: number) => void }) {
   const Still = STILLS[p.slug];
-  const shots = [...(p.image ? [p.image] : []), ...(p.gallery ?? [])];
+  const shots: NonNullable<Project["image"]>[] = [...(p.image ? [p.image] : []), ...(p.gallery ?? [])];
   return (
     <article className="pp">
       <p className="pp-count num">{String(i + 1).padStart(2, "0")} of {String(total).padStart(2, "0")}</p>
@@ -62,7 +62,7 @@ function ProjectPanel({ p, i, total, go }: { p: Project; i: number; total: numbe
           ? shots.map((s) => (
               <figure key={s.src}>
                 <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
-                <figcaption>{s.alt}</figcaption>
+                <figcaption>{s.caption ?? s.alt}</figcaption>
               </figure>
             ))
           : Still && <figure className="pp-still" style={{ background: STILL_BG[p.slug] }}><Still /></figure>}
