@@ -284,6 +284,8 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 /* addresses wrap after a slash (PathLabel), not inside a word */
 .path-label { overflow-wrap: normal; }
 .case-facts a { color: var(--white); text-decoration: underline; }
+/* app/error.tsx and app/global-error.tsx */
+.error-acts { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 /* lines that point at the 3D room go with it when it can't run */
 .no-room .room-only { display: none; }
 /* the 30-second version: three columns under the hero, one under the other on phones */
