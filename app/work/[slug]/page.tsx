@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import PaletteDemo from "@/components/PaletteDemo";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import { profile, projects } from "@/lib/content";
+import PathLabel from "@/components/PathLabel";
 import JsonLd from "@/components/JsonLd";
 import { caseImage, caseJsonLd, shareMetadata } from "@/lib/site";
 import Nav from "@/components/Nav";
@@ -54,7 +55,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
             <div><dt>What</dt><dd>{p.kind}</dd></div>
             <div><dt>When</dt><dd className="num">{p.period}</dd></div>
             <div><dt>Where</dt><dd>{p.context}</dd></div>
-            <div><dt>{p.link ? (p.link.href.includes("github.com") ? "Code" : p.link.href.includes("behance") ? "Gallery" : "Live site") : "Status"}</dt><dd>{p.link ? <a href={p.link.href}>{p.link.label}</a> : p.status}</dd></div>
+            <div><dt>{p.link ? (p.link.href.includes("github.com") ? "Code" : p.link.href.includes("behance") ? "Gallery" : "Live site") : "Status"}</dt><dd>{p.link ? <a href={p.link.href}><PathLabel text={p.link.label} /></a> : p.status}</dd></div>
           </dl>
         </div>
       </header>

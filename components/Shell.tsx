@@ -4,6 +4,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exhibit } from "./Exhibition";
+import PathLabel from "./PathLabel";
 import { STILLS, STILL_BG } from "./Stills";
 import type { Project } from "@/lib/content";
 import { track } from "@/lib/analytics";
@@ -51,7 +52,7 @@ function ProjectPanel({ p, i, total, go }: { p: Project; i: number; total: numbe
         <div><dt>Where</dt><dd>{p.context}</dd></div>
         <div><dt>When</dt><dd className="num">{p.period}</dd></div>
         <div><dt>Status</dt><dd>{p.status}</dd></div>
-        {p.link && <div><dt>Link</dt><dd><a href={p.link.href}>{p.link.label}</a></dd></div>}
+        {p.link && <div><dt>Link</dt><dd><a href={p.link.href}><PathLabel text={p.link.label} /></a></dd></div>}
       </dl>
       <div className="pp-shots">
         {shots.length > 0
