@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { capabilities } from "@/lib/content";
 import { buildCapabilityDocs, createIndex, type Trace } from "@/lib/search";
+import { scrollMotion } from "@/lib/motion";
 
 // What I do, set as a command menu. Typing runs a small hybrid retriever:
 // input guardrail, BM25 keyword search, concept search, reciprocal rank fusion. No API.
@@ -22,7 +23,7 @@ export default function CommandList({ uid = "cmd", hotkey = true }: { uid?: stri
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        input.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        input.current?.scrollIntoView({ behavior: scrollMotion(), block: "center" });
         input.current?.focus({ preventScroll: true });
       }
     };
