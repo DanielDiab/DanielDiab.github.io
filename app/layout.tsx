@@ -20,12 +20,16 @@ export const metadata: Metadata = {
   alternates: undefined,
 };
 
+// The headline waits for this file, so the browser hears about it before it reads the stylesheet.
+const displayFont = new URL("@fontsource-variable/tiktok-sans/files/tiktok-sans-latin-standard-normal.woff2", import.meta.url).pathname;
+
 export const viewport: Viewport = { themeColor: "#2d4351" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preload" href={displayFont} as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>

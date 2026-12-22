@@ -17,7 +17,7 @@ const ROOM = ["senecareader", "kith", "charter", "chromatic", "stochastic", "pac
 // Terminal screenshots read as blank at monitor size, so Charter shows its drawing on the screen.
 const DRAWN = new Set(["charter"]);
 // A 4:3 picture fills a monitor; Kith's confirmation screen is exactly that shape.
-const SCREEN: Record<string, string> = { kith: "/img/kith-held.png" };
+const SCREEN: Record<string, string> = { kith: "/img/kith-held.webp" };
 
 const month = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric" });
 
