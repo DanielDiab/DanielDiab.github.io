@@ -7,7 +7,8 @@ import { STILLS, STILL_BG } from "@/components/Stills";
 import type { Exhibit } from "@/components/Exhibition";
 import { contactPitch, profile, projects } from "@/lib/content";
 import { getRepos } from "@/lib/github";
-import { SITE_URL } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { profileJsonLd, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { alternates: { canonical: `${SITE_URL}/` } };
@@ -76,6 +77,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={profileJsonLd} />
       <SiteHeader email={profile.email} resume={profile.resume} />
       <Hero />
       <Skills />

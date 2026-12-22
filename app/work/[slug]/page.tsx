@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import PaletteDemo from "@/components/PaletteDemo";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import { profile, projects } from "@/lib/content";
-import { caseImage, shareMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { caseImage, caseJsonLd, shareMetadata } from "@/lib/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
@@ -42,6 +43,7 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
 
   return (
     <>
+    <JsonLd data={caseJsonLd(p)} />
     <Nav />
     <article>
       <header className="case-hero field-indigo" data-reveal>
@@ -57,9 +59,9 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         </div>
       </header>
 
-      <section className="brief field-ink" aria-label="In short" data-reveal>
-        {([["Problem", p.brief.problem], ["What I built", p.brief.built], ["Result", p.brief.result]] as const).map(([title, body], k) => (
-          <div key={title} className="rise" style={{ "--i": k } as React.CSSProperties}><h2>{title}</h2><p>{body}</p></div>
+      <section className="brief field-ink" aria-label="In short">
+        {([["Problem", p.brief.problem], ["What I built", p.brief.built], ["Result", p.brief.result]] as const).map(([title, body]) => (
+          <div key={title}><h2>{title}</h2><p>{body}</p></div>
         ))}
       </section>
 

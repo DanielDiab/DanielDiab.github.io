@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   // the canonical link is set per page (app/page.tsx, app/work/[slug]/page.tsx), not inherited
   ...shareMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/" }),
   alternates: undefined,
+  referrer: "strict-origin-when-cross-origin",
 };
 
 // The headline waits for this file, so the browser hears about it before it reads the stylesheet.
