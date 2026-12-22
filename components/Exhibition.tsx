@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
@@ -103,6 +103,9 @@ function svgToImage(id: string): Promise<HTMLImageElement> | null {
 export default function Exhibition({ exhibits, onSelect, onHover, paused, shifted }: { exhibits: Exhibit[]; onSelect: (slug: string) => void; onHover?: (slug: string | null) => void; paused: boolean; shifted: boolean }) {
   const shiftRef = useRef(shifted);
   shiftRef.current = shifted;
+  // setup runs after the fonts load, outside React; rethrowing here hands its errors to RoomBoundary
+  const [error, setError] = useState<unknown>(null);
+  if (error) throw error;
   const host = useRef<HTMLDivElement>(null);
   const select = useRef(onSelect);
   const hoverCb = useRef(onHover);
@@ -115,7 +118,7 @@ export default function Exhibition({ exhibits, onSelect, onHover, paused, shifte
     let dead = false;
     let cleanup = () => {};
     const fonts = document.fonts ? Promise.all([document.fonts.load('800 40px "TikTok Sans Variable"'), document.fonts.load('600 30px "TikTok Sans Variable"')]) : Promise.resolve();
-    fonts.catch(() => {}).finally(() => { if (!dead) cleanup = setup(); });
+    fonts.catch(() => {}).finally(() => { if (dead) return; try { cleanup = setup(); } catch (e) { setError(e); } });
     return () => { dead = true; cleanup(); };
   }, [exhibits]);
 
