@@ -3,6 +3,7 @@ import AgentTrace from "@/components/AgentTrace";
 import CommandList from "@/components/CommandList";
 import CopyEmail from "@/components/CopyEmail";
 import CountUp from "@/components/CountUp";
+import { STILLS } from "@/components/Stills";
 import CertTabs from "./CertTabs";
 import ChapterStats from "./ChapterStats";
 import KineticName from "./KineticName";
@@ -106,9 +107,9 @@ export function Hero() {
 
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 
-// The projects shown large. Charter's cover is its inventory: its main picture is a short terminal strip.
+// The projects shown large. Charter shows its drawing, as in the skill map and the room: a terminal can't be read at this size.
 const LARGE = ["kith", "charter"];
-const COVER: Record<string, string> = { charter: "/img/charter-inventory.webp" };
+const DRAWN = new Set(["charter"]);
 
 export function Work() {
   const large = projects.filter((p) => LARGE.includes(p.slug));
@@ -119,12 +120,12 @@ export function Work() {
       <ChapterHead id="work-title" n="02" label="Work" title="Selected work" lead="Six projects, each with a case study." />
       <ul className="wk">
         {large.map((p, i) => {
-          const shot = [p.image, ...(p.gallery ?? [])].find((s) => s?.src === (COVER[p.slug] ?? p.image?.src));
+          const Still = DRAWN.has(p.slug) ? STILLS[p.slug] : undefined;
           return (
             <li key={p.slug} className="rise" style={css({ "--i": i + 1 })}>
               <Link className="wk-card" href={`/work/${p.slug}/`} data-cursor="View">
-                {/* decorative: the case study shows the same picture with its description */}
-                {shot && <span className={`wk-shot wk-${p.slug}`}><img src={shot.src} width={shot.w} height={shot.h} alt="" loading="lazy" /></span>}
+                {/* decorative: the card already names the project and says what it is */}
+                <span className={`wk-shot wk-${p.slug}`} aria-hidden="true">{Still ? <Still /> : p.image && <img src={p.image.src} width={p.image.w} height={p.image.h} alt="" loading="lazy" />}</span>
                 <span className="wk-top"><span className="num wk-n">{pad(projects.indexOf(p))}</span><b className="wk-name">{p.name}</b><span className="wk-kind">{p.kind}</span></span>
                 <span className="wk-res">
                   <b className="num">{p.highlight.figure}</b>
@@ -200,7 +201,7 @@ export function Path() {
     <section className="ch ch-path field-bone" aria-labelledby="path-title" data-reveal>
       <span id="path" className="anchor" />
       <span id="experience" className="anchor" />
-      <ChapterHead id="path-title" n="05" label="Path" title="Experience" lead="Where I've worked, what I studied, and every certification with its ID and a link to verify it." />
+      <ChapterHead id="path-title" n="05" label="Experience" title="Experience" lead="Where I've worked, what I studied, and every certification with its ID and a link to verify it." />
       <div className="pa-grid">
         <ol className="tl" data-progress>
           {roles.map((r, i) => (
