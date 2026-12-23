@@ -159,13 +159,17 @@ html:not(.js) .sh { background: var(--ink); }
 .sm-status b { color: var(--gold); }
 .sm-cards { grid-column: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .sm-card { display: block; height: 100%; color: inherit; text-decoration: none; background: rgba(255, 255, 255, 0.05); transition: background-color 0.3s ease, color 0.3s ease; }
-.sm-thumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.sm-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
 .sm-thumb img, .sm-thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform 1s var(--ease); }
 .sm-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; padding: 10px 12px 12px; }
 .sm-meta .num { color: var(--gold); font-size: 0.875rem; font-weight: 700; padding-top: 0.15em; }
 .sm-meta b { font-weight: 800; font-stretch: 112%; line-height: 1.25; }
 .sm-meta em { grid-column: 1 / -1; margin-top: 3px; font-style: normal; font-size: 0.875rem; line-height: 1.3; opacity: 0.8; }
 .sm-card:hover .sm-thumb img, .sm-card:hover .sm-thumb svg { transform: scale(1.05); }
+.sm-more { grid-column: 1 / -1; }
+.sm-more .sm-card { padding: 8px 12px; line-height: 1.25; }
+.sm-more b { font-weight: 800; font-stretch: 112%; margin-right: 8px; }
+.sm-more em { font-style: normal; font-size: 0.875rem; opacity: 0.8; }
 .sm-cards li.lit .sm-card { background: var(--gold); color: var(--ink); }
 .sm-cards li.lit .sm-meta .num { color: var(--ink); }
 .sm-toolbox { margin-top: 24px; opacity: 0.9; }

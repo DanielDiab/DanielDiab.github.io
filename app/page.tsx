@@ -3,7 +3,7 @@ import { Ask, Closing, Community, Hero, Path, Skills, Work } from "@/components/
 import SiteHeader from "@/components/fx/SiteHeader";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import type { Exhibit } from "@/components/Exhibition";
-import { profile, projects } from "@/lib/content";
+import { onDisplay, profile, projects } from "@/lib/content";
 import { getRepos } from "@/lib/github";
 import JsonLd from "@/components/JsonLd";
 import { profileJsonLd, SITE_URL } from "@/lib/site";
@@ -12,10 +12,10 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { alternates: { canonical: `${SITE_URL}/` } };
 
 // Which plinth each project stands on: three tall ones at the back, three in front.
-const ROOM = ["senecareader", "kith", "charter", "chromatic", "stochastic", "paco"];
+const ROOM = ["botville", "kith", "charter", "senecareader", "chromatic", "stochastic"];
 // Terminal screenshots read as blank at monitor size, so Charter shows its drawing on the screen.
 const DRAWN = new Set(["charter"]);
-// A 4:3 picture fills a monitor; Kith's confirmation screen is exactly that shape.
+// A 4:3 picture fills a monitor: Kith's confirmation screen has that shape; others bring a `closeup`.
 const SCREEN: Record<string, string> = { kith: "/img/kith-held.webp" };
 
 const month = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric" });
@@ -26,7 +26,7 @@ export default async function Home() {
   const exhibits: Exhibit[] = ROOM.map((slug) => {
     const i = projects.findIndex((p) => p.slug === slug);
     const p = projects[i];
-    return { slug, name: p.name, index: String(i + 1).padStart(2, "0"), src: DRAWN.has(slug) ? undefined : SCREEN[slug] ?? p.image?.src, svgId: p.image && !DRAWN.has(slug) ? undefined : `still-${slug}`, bg: STILL_BG[slug] ?? "#1b1b1b" };
+    return { slug, name: p.name, index: String(i + 1).padStart(2, "0"), src: DRAWN.has(slug) ? undefined : SCREEN[slug] ?? p.closeup?.src ?? p.image?.src, svgId: p.image && !DRAWN.has(slug) ? undefined : `still-${slug}`, bg: STILL_BG[slug] ?? "#1b1b1b" };
   }).filter((e) => e.name);
 
   // the room's list panel ends with the latest repositories
@@ -63,6 +63,7 @@ export default async function Home() {
       <Community />
       <Shell
         projects={projects}
+        shown={onDisplay.length}
         exhibits={exhibits}
         intro={{
           title: "The work, on display",

@@ -52,7 +52,13 @@ export type Project = {
   link?: { label: string; href: string };
   note?: string;
   image?: { src: string; w: number; h: number; alt: string; /** shown under the picture on the case page and in the room */ caption?: string; fit?: "contain" };
+  /** a 4:3 detail for small sizes: the monitor in the room and the card in the skill map */
+  closeup?: { src: string; w: number; h: number };
+  /** a short recording the lead picture can play on the case page: an animated WebP */
+  tour?: { src: string; alt: string; label: string };
   gallery?: { src: string; w: number; h: number; alt: string }[];
+  /** keeps its case study and its skills, but isn't among the six on display */
+  offDisplay?: true;
   keywords: string[];
 };
 
@@ -196,6 +202,70 @@ export const projects: Project[] = [
       { src: "/img/charter-architect.webp", w: 1388, h: 422, alt: "The Architect agent explains how agents are created on the platform, answering from the platform's own docs" },
     ],
     keywords: ["agents", "platform", "governance", "evaluation", "evals", "gate", "mcp", "langgraph", "ollama", "guardrails", "yaml", "manifest", "enterprise", "llm", "testing", "rag", "llm judge", "rubric"],
+  },
+  {
+    slug: "botville",
+    name: "Botville",
+    kind: "Pixel-art office for your coding agents",
+    context: "Personal project, a Claude Code plugin for Mac",
+    period: "Dec 2026",
+    status: "Open source",
+    summary:
+      "A local page that shows every Claude Code session you have open as a robot in a pixel-art office. You see who is working, who is free and who is waiting for you, and you message, stop or hire agents without changing windows.",
+    brief: {
+      problem: "With several coding agents open at once, it's hard to tell which one is working, which one finished and which one has been waiting for an answer.",
+      built: "A Claude Code plugin: a reader that follows the sessions on your Mac, and a pixel-art office where each agent is a robot you can message, stop or give a task to.",
+      result: "Open source under the MIT license. It installs with one command, runs on your computer and works in English and Spanish.",
+    },
+    problem:
+      "When you work with one coding agent, the terminal is enough. With six, the work becomes finding out who is stuck. An agent that asked a question ten minutes ago looks the same as one that is still thinking, and two agents can edit the same folder without either of them knowing.",
+    built: [
+      {
+        title: "A reader that follows every session",
+        body: "A Python process reads the files Claude Code already keeps and picks up only what is new since the last read. From them it works out each agent's task, progress, last action and how full its context is. It never writes to those files.",
+      },
+      {
+        title: "An office you read at a glance",
+        body: "Agents that work sit at a desk, free ones wander around, and the ones that need you raise a “!”. The whole interface is one page drawn on a canvas, with five maps and a wardrobe for every robot.",
+      },
+      {
+        title: "Messages with a queue",
+        body: "Pick an agent, write and press Enter. If it's busy, the message waits its turn, up to 20 per agent. In Ghostty the message is sent for you; in VS Code it's left written for you to send.",
+      },
+      {
+        title: "A radar for what needs attention",
+        body: "It lists who is waiting for you, who is running out of context, who seems stuck and which agents are working in the same folder and could overwrite each other.",
+      },
+      {
+        title: "A local server closed to other sites",
+        body: "It listens only on your own machine, checks the address each request was made to, and accepts actions only with a header that another website can't add. The page runs under a strict content policy, and conversations are asked for by session, never by file path.",
+      },
+    ],
+    decision: {
+      title: "Enter can answer the wrong question",
+      body: "To message an agent, Botville types into its terminal. If that agent is showing a permission prompt, the same Enter would approve it. So a message is only typed while the agent is free, its state is read again before Enter is pressed, and the stop button does nothing while a question is on screen.",
+    },
+    lesson:
+      "The page trusts the computer it runs on: another program there could write to an agent as if it were me. It also depends on Claude Code's internal files, whose format can change, so an update can break it until I fix it.",
+    results: [
+      "Open source under the MIT license, installed with one command from Claude Code",
+      "The reader, the server and the page use no third-party packages",
+      "Everything stays on your computer: it reads the session files, doesn't write to them and sends nothing out",
+      "Works with Ghostty and with the VS Code extension on macOS; Windows and Linux are untested",
+    ],
+    stack: ["Python", "TypeScript", "JavaScript", "Canvas", "Server-sent events", "AppleScript", "Claude Code plugins"],
+    tech: ["Python", "TypeScript", "Claude Code"],
+    highlight: { text: "Open source, and installs in Claude Code with one command" },
+    link: { label: "github.com/DanielDiab/botville", href: "https://github.com/DanielDiab/botville" },
+    note: "An independent project, not affiliated with Anthropic. Claude is a trademark of Anthropic.",
+    image: { src: "/img/botville-office.webp", w: 2000, h: 1250, alt: "Botville's office at sunset: Backend, Tests and Research work at their desks, Deploy raises an exclamation mark because it needs an answer, and the free agents walk around", caption: "A 16-second recording of the real interface, running with sample agents." },
+    closeup: { src: "/img/botville-closeup.webp", w: 760, h: 570 },
+    tour: { src: "/img/botville-tour.webp", label: "Play the tour", alt: "A recording of Botville: a message is sent to the Design agent, which walks to a desk and starts working; the radar opens, and the office changes into a spaceship" },
+    gallery: [
+      { src: "/img/botville-radar.webp", w: 1600, h: 1000, alt: "The radar: Deploy has been waiting for an answer for two minutes, and Backend and Tests are working in the same folder" },
+      { src: "/img/botville-agent.webp", w: 2000, h: 1250, alt: "One agent up close: its task, its progress and how much context it has left, shown as a cup of coffee" },
+    ],
+    keywords: ["agents", "claude code", "plugin", "developer tools", "pixel art", "canvas", "orchestration", "multi-agent", "monitoring", "python", "typescript", "macos", "ghostty", "vs code", "local", "agentes", "oficina"],
   },
   {
     slug: "senecareader",
@@ -352,6 +422,7 @@ export const projects: Project[] = [
   },
   {
     slug: "paco",
+    offDisplay: true,
     name: "PACO",
     kind: "Interactive installation, 3D art",
     context: "Personal project",
@@ -406,6 +477,9 @@ export const projects: Project[] = [
     keywords: ["touchdesigner", "arduino", "photogrammetry", "3d", "scan", "interactive", "installation", "audio", "music", "visual", "creative coding", "art", "hardware"],
   },
 ];
+
+// The six on the Work chapter and in the room, in order. The rest of `projects` keep their page.
+export const onDisplay = projects.filter((p) => !p.offDisplay);
 
 // Off the wall until the contract allows sharing screenshots and figures (late 2026).
 // To bring it back, move it into `projects` and add it to ROOM in app/page.tsx and to skillGroups.
@@ -593,13 +667,14 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
   {
     group: "Code",
     skills: [
-      { name: "Python", projects: ["charter", "stochastic"] },
+      { name: "Python", projects: ["charter", "botville", "stochastic"] },
       { name: "Swift and SwiftUI", projects: ["kith"] },
-      { name: "TypeScript", projects: ["chromatic"] },
+      { name: "TypeScript", projects: ["botville", "chromatic"] },
       { name: "React", projects: ["chromatic"] },
       { name: "Tailwind", projects: ["chromatic"] },
       { name: "Flask", projects: ["stochastic"] },
       { name: "Pytest", projects: ["charter"] },
+      { name: "Claude Code plugins", projects: ["botville"] },
     ],
   },
   {

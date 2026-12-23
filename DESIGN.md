@@ -31,7 +31,10 @@ There is no opening curtain: the name and headline settle within a second of the
 trails the pointer and says "Open" over monitors and "View" over project cards. Case-study pages at
 /work/[slug]/ keep the full story for sharing and search, and open with a three-column brief: Problem, What I built, Result.
 
-**Projects on display.** Six, in this order: Kith, Charter, SenecaReader, CHRO/MATIC, Stochastic and PACO.
+**Projects on display.** Six, in this order: Kith, Charter, Botville, SenecaReader, CHRO/MATIC and Stochastic.
+PACO is off display (`offDisplay` in `lib/content.ts`): it keeps its case study, its line in the skill map and its /#paco link.
+Botville's pictures and its 16-second tour are its real page fed with made-up agents. The tour is an animated WebP behind a button
+(`tour`, `components/Tour.tsx`): it needs no change to the content policy, never starts by itself and only downloads when asked for.
 SenecaReader belongs to Universidad de los Andes, so its page uses a drawing and public facts only. The Uniandes agent platform is parked
 (`parkedProjects` in `lib/content.ts`) until its contract allows screenshots and figures; the role stays in the timeline.
 OptiCloud (a course project) and the freelance work (a job, not a project) were taken off the wall; the

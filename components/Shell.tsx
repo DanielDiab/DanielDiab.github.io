@@ -39,7 +39,7 @@ function ProjectPanel({ p, i, total, go }: { p: Project; i: number; total: numbe
   const shots: NonNullable<Project["image"]>[] = [...(p.image ? [p.image] : []), ...(p.gallery ?? [])];
   return (
     <article className="pp">
-      <p className="pp-count num">{String(i + 1).padStart(2, "0")} of {String(total).padStart(2, "0")}</p>
+      {i < total && <p className="pp-count num">{String(i + 1).padStart(2, "0")} of {String(total).padStart(2, "0")}</p>}
       <h2 className="display pp-name">{p.name}</h2>
       <p className="pp-kind">{p.kind}</p>
       <p className="pp-sum">{p.summary}</p>
@@ -85,9 +85,11 @@ function ProjectPanel({ p, i, total, go }: { p: Project; i: number; total: numbe
 }
 
 export default function Shell({
-  projects, exhibits, github, intro,
+  projects, shown, exhibits, github, intro,
 }: {
   projects: Project[];
+  /** how many of them, from the first, are on display; the rest only open by their own link */
+  shown: number;
   exhibits: Exhibit[];
   github: React.ReactNode;
   intro: { title: string; lead: string; where: string };
@@ -166,7 +168,7 @@ export default function Shell({
   }, [open]);
 
   const pi = projects.findIndex((p) => p.slug === open);
-  const go = (d: number) => show(projects[(pi + d + projects.length) % projects.length].slug);
+  const go = (d: number) => show(projects[pi < shown ? (pi + d + shown) % shown : d > 0 ? 0 : shown - 1].slug);
   const hovered = projects.find((p) => p.slug === hover);
   const hoveredIndex = projects.findIndex((p) => p.slug === hover);
   if (gone) return null;
@@ -193,12 +195,12 @@ export default function Shell({
 
       <aside ref={panelRef} className="panel" role="dialog" aria-modal="false" aria-label={pi >= 0 ? projects[pi].name : "Work"} tabIndex={-1} hidden={!open}>
         <button type="button" className="panel-close" onClick={() => show(null)}>Close</button>
-        {pi >= 0 && <ProjectPanel p={projects[pi]} i={pi} total={projects.length} go={go} />}
+        {pi >= 0 && <ProjectPanel p={projects[pi]} i={pi} total={shown} go={go} />}
         {open === "work" && (
           <div className="pp">
             <h2 className="display pp-name">Work</h2>
             <ol className="index">
-              {projects.map((p, k) => (
+              {projects.slice(0, shown).map((p, k) => (
                 <li key={p.slug}>
                   <button type="button" onClick={() => show(p.slug)}>
                     <span className="num">{String(k + 1).padStart(2, "0")}</span>

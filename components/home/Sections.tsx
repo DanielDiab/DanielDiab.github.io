@@ -9,7 +9,7 @@ import ChapterStats from "./ChapterStats";
 import KineticName from "./KineticName";
 import SkillMap from "./SkillMap";
 import { BogotaTime } from "./BogotaTime";
-import { chapter, contactPitch, credentials, education, events, headline, photos, profile, projects, roles, skillGroups, toolbox } from "@/lib/content";
+import { chapter, contactPitch, credentials, education, events, headline, onDisplay, photos, profile, projects, roles, skillGroups, toolbox } from "@/lib/content";
 
 // The home page's chapters, in reading order. Each one is a flat field of one colour.
 
@@ -112,8 +112,8 @@ const LARGE = ["kith", "charter"];
 const DRAWN = new Set(["charter"]);
 
 export function Work() {
-  const large = projects.filter((p) => LARGE.includes(p.slug));
-  const rest = projects.filter((p) => !LARGE.includes(p.slug));
+  const large = onDisplay.filter((p) => LARGE.includes(p.slug));
+  const rest = onDisplay.filter((p) => !LARGE.includes(p.slug));
   return (
     <section className="ch ch-work field-gold" aria-labelledby="work-title" data-reveal>
       <span id="selected-work" className="anchor" />
@@ -183,7 +183,7 @@ export function Ask() {
 /* ---------- 04 skills ---------- */
 
 export function Skills() {
-  const cards = projects.map((p) => ({ slug: p.slug, name: p.name, kind: p.kind, image: p.image && !p.image.fit ? { src: p.image.src, w: p.image.w, h: p.image.h } : undefined }));
+  const cards = projects.map((p) => ({ slug: p.slug, off: p.offDisplay, name: p.name, kind: p.kind, image: p.closeup ?? (p.image && !p.image.fit ? { src: p.image.src, w: p.image.w, h: p.image.h } : undefined) }));
   return (
     <section className="ch ch-skills field-ink" aria-labelledby="skills-title" data-reveal>
       <span id="skills" className="anchor" />
