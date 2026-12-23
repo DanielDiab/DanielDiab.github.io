@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PaletteDemo from "@/components/PaletteDemo";
+import Tour from "@/components/Tour";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import { profile, projects } from "@/lib/content";
 import PathLabel from "@/components/PathLabel";
@@ -66,8 +67,14 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         ))}
       </section>
 
-      <div className={`case-still${p.image ? " has-img" : ""}`} style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties} data-reveal><div className="open" style={{ position: "absolute", inset: 0 }}>{p.image ? <img src={p.image.src} width={p.image.w} height={p.image.h} alt={p.image.alt} fetchPriority="high" style={p.slug === "paco" || p.image.fit ? { objectFit: "contain", objectPosition: "center", padding: p.image.fit ? "24px var(--m)" : undefined } : undefined} /> : <Still />}</div></div>
-      {p.image?.caption && <p className="case-cap field-bone">{p.image.caption}</p>}
+      {p.tour && p.image ? (
+        <div className="tour" style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties}><Tour image={p.image} tour={p.tour} caption={p.image.caption} /></div>
+      ) : (
+        <>
+          <div className={`case-still${p.image ? " has-img" : ""}`} style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties} data-reveal><div className="open" style={{ position: "absolute", inset: 0 }}>{p.image ? <img src={p.image.src} width={p.image.w} height={p.image.h} alt={p.image.alt} fetchPriority="high" style={p.slug === "paco" || p.image.fit ? { objectFit: "contain", objectPosition: "center", padding: p.image.fit ? "24px var(--m)" : undefined } : undefined} /> : <Still />}</div></div>
+          {p.image?.caption && <p className="case-cap field-bone">{p.image.caption}</p>}
+        </>
+      )}
 
       <section className="block field-bone" data-reveal>
         <h2 className="display rise">The problem</h2>

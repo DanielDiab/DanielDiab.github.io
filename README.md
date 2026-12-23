@@ -25,7 +25,7 @@ Personal portfolio of Daniel Diab, built with Next.js (static export) and deploy
 
 ## Replace pictures
 
-Photos and screenshots live in `public/img/`. Projects without screenshots use drawings from `components/Stills.tsx`; add an `image` (and optional `gallery`) to the project in `lib/content.ts` to replace one. Save screenshots as WebP under 250 KB, then run
+Photos and screenshots live in `public/img/`. Projects without screenshots use drawings from `components/Stills.tsx`; add an `image` (and optional `gallery`, `closeup` and `tour`) to the project in `lib/content.ts` to replace one. Save screenshots as WebP under 250 KB, then run
 `node scripts/og-cases.mjs` to redraw the share images.
 
 ## Edit content

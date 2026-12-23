@@ -23,6 +23,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const FRAME = {
   kith: { src: "/img/kith-held.webp", position: "50% 7%" },
   charter: { bg: "#fbf4e4" },
+  botville: { position: "50% 34%" },
   paco: { bg: "#000", fit: "contain", position: "50% 50%" },
 };
 
