@@ -4,11 +4,11 @@ import CommandList from "@/components/CommandList";
 import CopyEmail from "@/components/CopyEmail";
 import CountUp from "@/components/CountUp";
 import CertTabs from "./CertTabs";
-import ChapterStory from "./ChapterStory";
+import ChapterStats from "./ChapterStats";
 import KineticName from "./KineticName";
 import SkillMap from "./SkillMap";
 import { BogotaTime } from "./BogotaTime";
-import { chapter, chapterStory, contactPitch, credentials, education, events, headline, photos, profile, projects, roles, skillGroups, toolbox } from "@/lib/content";
+import { chapter, contactPitch, credentials, education, events, headline, photos, profile, projects, roles, skillGroups, toolbox } from "@/lib/content";
 
 // The home page's chapters, in reading order. Each one is a flat field of one colour.
 
@@ -29,7 +29,9 @@ function Split({ text, delay = 0 }: { text: string; delay?: number }) {
   );
 }
 
-function ChapterHead({ n, label, title, lead, id }: { n: string; label: string; title: string; lead?: React.ReactNode; id: string }) {
+const Arrow = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.6" /></svg>;
+
+export function ChapterHead({ n, label, title, lead, id }: { n: string; label: string; title: string; lead?: React.ReactNode; id: string }) {
   return (
     <header className="chh">
       <p className="chh-n rise"><span className="num">{n}</span><span>{label}</span></p>
@@ -79,7 +81,7 @@ export function Hero() {
               <li key={w.name} className="hl" style={css({ "--i": i + 3 })}>
                 <Link href={w.href}>
                   <span><b>{w.name}:</b> {w.line}</span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.6" /></svg>
+                  <Arrow />
                 </Link>
               </li>
             ))}
@@ -100,34 +102,72 @@ export function Hero() {
   );
 }
 
-/* ---------- 02 skills ---------- */
+/* ---------- 02 work ---------- */
 
-export function Skills() {
-  const cards = projects.map((p) => ({ slug: p.slug, name: p.name, kind: p.kind, period: p.period, image: p.image && !p.image.fit ? { src: p.image.src, w: p.image.w, h: p.image.h } : undefined }));
-  const names = skillGroups.flatMap((g) => g.skills.map((s) => s.name));
-  const rowA = [...names.slice(0, 15)];
-  const rowB = [...names.slice(15), ...toolbox];
-  const row = (items: string[]) => [...items, ...items].map((t, i) => <span key={i}>{t}<i aria-hidden="true" /></span>);
+const pad = (i: number) => String(i + 1).padStart(2, "0");
 
+// The projects shown large. Charter's cover is its inventory: its main picture is a short terminal strip.
+const LARGE = ["kith", "charter"];
+const COVER: Record<string, string> = { charter: "/img/charter-inventory.webp" };
+
+export function Work() {
+  const large = projects.filter((p) => LARGE.includes(p.slug));
+  const rest = projects.filter((p) => !LARGE.includes(p.slug));
   return (
-    <section className="ch ch-skills field-ink" aria-labelledby="skills-title" data-reveal>
-      <span id="skills" className="anchor" />
-      <ChapterHead
-        id="skills-title" n="02" label="Skills" title="What I build with"
-        lead="Every skill here points to a project you can open. Point at one and watch which projects light up, or point at a project to see what it took."
-      />
-      <div className="mq" data-progress aria-hidden="true">
-        <div className="mq-row mq-a display">{row(rowA)}</div>
-        <div className="mq-row mq-b display">{row(rowB)}</div>
-      </div>
-      <div className="rise"><SkillMap groups={skillGroups} cards={cards} /></div>
-      <p className="sm-toolbox rise"><b>Also in the toolbox:</b> {toolbox.join(", ")}.</p>
+    <section className="ch ch-work field-gold" aria-labelledby="work-title" data-reveal>
+      <span id="selected-work" className="anchor" />
+      <ChapterHead id="work-title" n="02" label="Work" title="Selected work" lead="Six projects, each with a case study." />
+      <ul className="wk">
+        {large.map((p, i) => {
+          const shot = [p.image, ...(p.gallery ?? [])].find((s) => s?.src === (COVER[p.slug] ?? p.image?.src));
+          return (
+            <li key={p.slug} className="rise" style={css({ "--i": i + 1 })}>
+              <Link className="wk-card" href={`/work/${p.slug}/`} data-cursor="View">
+                {/* decorative: the case study shows the same picture with its description */}
+                {shot && <span className={`wk-shot wk-${p.slug}`}><img src={shot.src} width={shot.w} height={shot.h} alt="" loading="lazy" /></span>}
+                <span className="wk-top"><span className="num wk-n">{pad(projects.indexOf(p))}</span><b className="wk-name">{p.name}</b><span className="wk-kind">{p.kind}</span></span>
+                <span className="wk-res">
+                  <b className="num">{p.highlight.figure}</b>
+                  <span>{p.highlight.text}{p.highlight.note && <em>{p.highlight.note}</em>}</span>
+                </span>
+                <span className="wk-foot"><span className="wk-tech">{p.tech.join(" · ")}</span><span className="pl-go"><span>Case study</span><Arrow /></span></span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <ul className="pl-list">
+        {rest.map((p, i) => (
+          <li key={p.slug} className="rise" style={css({ "--i": i })}>
+            <Link className="pl-row" href={`/work/${p.slug}/`} data-cursor="View">
+              <span className="num pl-n">{pad(projects.indexOf(p))}</span>
+              <b className="pl-name">{p.name}</b>
+              <span className="pl-kind">{p.kind}<span className="pl-tech">{p.tech.join(" · ")}</span></span>
+              <span className="pl-res">{p.highlight.text}</span>
+              <span className="pl-go"><span className="pl-go-t">Case study</span><Arrow /></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="pl-note room-only"><a href="#exhibition">Or step into the room and pick a monitor</a></p>
+    </section>
+  );
+}
 
+/* ---------- 03 ask ---------- */
+
+export function Ask() {
+  return (
+    <section className="ch ch-ask field-bone" aria-labelledby="ask-title" data-reveal>
+      <span id="ask" className="anchor" />
+      <ChapterHead
+        id="ask-title" n="03" label="What I do" title="Ask what I do"
+        lead="Type a problem in English or Spanish. The list ranks itself with the same hybrid retrieval I build for clients, right in your browser."
+      />
       <div className="lab">
         <div className="lab-ask rise">
-          <h3 className="lab-h">Ask what I do</h3>
-          <p className="lab-p">Type a problem in English or Spanish. The list ranks itself with the same hybrid retrieval I build for clients, right in your browser.</p>
           <CommandList />
+          <p className="lab-terms">Projects are fixed in scope and quoted after a 30-minute call, in English or Spanish.</p>
         </div>
         <div className="lab-trace rise" style={css({ "--i": 1 })}>
           <h3 className="lab-h">Watch an agent run</h3>
@@ -139,51 +179,28 @@ export function Skills() {
   );
 }
 
-/* ---------- 03 community ---------- */
+/* ---------- 04 skills ---------- */
 
-const TEACHING = { src: "/img/teaching.jpg", w: 880, h: 1100, alt: "Daniel teaching an AI workshop in front of a projected Gemini notebook", caption: "Teaching students to work with AI tools in class" };
-
-export function Community() {
-  const all = [...photos, TEACHING];
+export function Skills() {
+  const cards = projects.map((p) => ({ slug: p.slug, name: p.name, kind: p.kind, image: p.image && !p.image.fit ? { src: p.image.src, w: p.image.w, h: p.image.h } : undefined }));
   return (
-    <section className="ch ch-community field-brown" aria-labelledby="chapter-title" data-reveal>
-      <span id="chapter" className="anchor" />
-      <span id="talks" className="anchor" />
-      <ChapterHead
-        id="chapter-title" n="03" label="Community" title={chapter.name}
-        lead={<>{chapter.role}. I lead the student chapter at Universidad de los Andes, where I teach what I build.</>}
-      />
-      <ul className="cm-stats">
-        {chapter.stats.map((s, i) => (
-          <li key={s.small} className="rise" style={css({ "--i": i + 2 })}><CountUp value={s.big} className="display num" /><span>{s.small}</span></li>
-        ))}
-      </ul>
-      <ChapterStory steps={chapterStory} photos={all} />
-      <div className="cm-events">
-        <h3 className="lab-h rise">Talks and events I organized</h3>
-        <ol>
-          {events.map((e, i) => (
-            <li key={e.what} className="rise" style={css({ "--i": i })}>
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <b>{e.what}</b>
-              <em>{e.where}</em>
-              <p>{e.detail}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section className="ch ch-skills field-ink" aria-labelledby="skills-title" data-reveal>
+      <span id="skills" className="anchor" />
+      <ChapterHead id="skills-title" n="04" label="Skills" title="What I build with" lead="Every skill here points to a project you can open." />
+      <div className="rise"><SkillMap groups={skillGroups} cards={cards} /></div>
+      <p className="sm-toolbox rise"><b>Also in the toolbox:</b> {toolbox.join(", ")}.</p>
     </section>
   );
 }
 
-/* ---------- 04 path ---------- */
+/* ---------- 05 experience ---------- */
 
 export function Path() {
   return (
     <section className="ch ch-path field-bone" aria-labelledby="path-title" data-reveal>
       <span id="path" className="anchor" />
       <span id="experience" className="anchor" />
-      <ChapterHead id="path-title" n="04" label="Path" title="Experience" lead="Where I've worked, what I studied, and every certification with its ID and a link to verify it." />
+      <ChapterHead id="path-title" n="05" label="Path" title="Experience" lead="Where I've worked, what I studied, and every certification with its ID and a link to verify it." />
       <div className="pa-grid">
         <ol className="tl" data-progress>
           {roles.map((r, i) => (
@@ -197,71 +214,70 @@ export function Path() {
             </li>
           ))}
         </ol>
-        <aside className="pa-edu rise" style={css({ "--i": 2 })} aria-label="Education">
-          <p className="pa-edu-k">Education</p>
-          <h3>{education.degree}</h3>
-          <p>{education.school}</p>
-          <dl>
-            <div><dt>When</dt><dd>{education.when}</dd></div>
-            <div><dt>Minor</dt><dd>{education.detail}</dd></div>
-            <div><dt>Languages</dt><dd>{profile.languages}</dd></div>
-          </dl>
-        </aside>
+        <div className="pa-side">
+          <aside className="pa-edu rise" style={css({ "--i": 2 })} aria-label="Education">
+            <p className="pa-edu-k">Education</p>
+            <h3>{education.degree}</h3>
+            <p>{education.school}</p>
+            <dl>
+              <div><dt>When</dt><dd>{education.when}</dd></div>
+              <div><dt>Minor</dt><dd>{education.detail}</dd></div>
+              <div><dt>Languages</dt><dd>{profile.languages}</dd></div>
+            </dl>
+          </aside>
+          <div className="pa-certs">
+            <span id="certifications" className="anchor" />
+            <span id="ieeextreme" className="anchor" />
+            <h3 className="lab-h rise">Certifications</h3>
+            <div className="rise" style={css({ "--i": 1 })}><CertTabs groups={credentials} /></div>
+          </div>
+        </div>
       </div>
-      <div className="pa-certs">
-        <span id="certifications" className="anchor" />
-        <span id="ieeextreme" className="anchor" />
-        <h3 className="lab-h rise">Certifications</h3>
-        <div className="rise" style={css({ "--i": 1 })}><CertTabs groups={credentials} /></div>
+    </section>
+  );
+}
+
+/* ---------- 06 community ---------- */
+
+// One screen: the figures, one photo and three events. The whole story lives on /ieee/.
+const BOARD = photos.find((p) => p.src === "/img/board.jpg")!;
+
+export function Community() {
+  return (
+    <section className="ch ch-community field-brown" aria-labelledby="chapter-title" data-reveal>
+      <span id="chapter" className="anchor" />
+      <span id="talks" className="anchor" />
+      <ChapterHead
+        id="chapter-title" n="06" label="Community" title={chapter.name}
+        lead={<>{chapter.role}. I lead the student chapter at Universidad de los Andes, where I teach what I build.</>}
+      />
+      <div className="cm">
+        <figure className="cm-photo rise" style={css({ "--i": 1 })}>
+          <img src={BOARD.src} width={BOARD.w} height={BOARD.h} alt={BOARD.alt} loading="lazy" />
+          <figcaption>{BOARD.caption}</figcaption>
+        </figure>
+        <div className="cm-side">
+          <ChapterStats />
+          <h3 id="talks-title" className="lab-h cm-h rise" style={css({ "--i": 3 })}>Talks and events I organized</h3>
+          <ul className="cm-top" aria-labelledby="talks-title">
+            {events.slice(0, 3).map((e, i) => (
+              <li key={e.what} className="rise" style={css({ "--i": i + 3 })}><b>{e.what}</b><em>{e.where}</em></li>
+            ))}
+          </ul>
+          <Link className="btn cm-more rise" style={css({ "--i": 6 })} href="/ieee/">Chapter story and all events<Arrow /></Link>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------- 05 work, the way into the room ---------- */
-
-export function WorkBand() {
-  const words = Array.from({ length: 6 }, (_, i) => <span key={i}>Selected work<i aria-hidden="true" /></span>);
-  return (
-    <section className="wb field-gold" data-progress aria-labelledby="wb-title">
-      <span id="selected-work" className="anchor" />
-      <p className="chh-n"><span className="num">05</span><span>Work</span></p>
-      <div className="wb-track display" aria-hidden="true">{words}</div>
-      <h2 id="wb-title" className="wb-p">Six projects, each with a case study. <span className="room-only">The list comes first; the room below shows them on monitors.</span></h2>
-    </section>
-  );
-}
-
-/** The projects as a plain list before the 3D room: readable at a glance, with or without script. */
-export function ProjectList() {
-  return (
-    <section className="pl field-ink" aria-labelledby="pl-title">
-      <h3 id="pl-title" className="lab-h">Case studies</h3>
-      <ol className="pl-list">
-        {projects.map((p, i) => (
-          <li key={p.slug}>
-            <Link className="pl-row" href={`/work/${p.slug}/`} data-cursor="View">
-              <span className="num pl-n">{String(i + 1).padStart(2, "0")}</span>
-              <b className="pl-name">{p.name}</b>
-              <span className="pl-kind">{p.kind}</span>
-              <span className="pl-tech">{p.tech.join(" · ")}</span>
-              <span className="pl-go"><span className="pl-go-t">Case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.6" /></svg></span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-      <p className="pl-note room-only">Or step into the room below and pick a monitor.</p>
-    </section>
-  );
-}
-
-/* ---------- 06 contact ---------- */
+/* ---------- 07 contact ---------- */
 
 export function Closing() {
   return (
     <section className="cl field-indigo" aria-labelledby="hello-title" data-reveal>
       <span id="hello" className="anchor" />
-      <p className="chh-n rise"><span className="num">06</span><span>Contact</span></p>
+      <p className="chh-n rise"><span className="num">07</span><span>Contact</span></p>
       <h2 id="hello-title" className="display cl-title"><span className="cl-l"><Split text={contactPitch.title[0]} /></span> <span className="cl-l"><Split text={contactPitch.title[1]} delay={5} /></span></h2>
       <p className="cl-lead rise" style={css({ "--i": 4 })}>{contactPitch.lead}</p>
       <a className="cl-mail rise" style={css({ "--i": 5 })} href={`mailto:${profile.email}?subject=Hello%20Daniel`} data-cursor="Write">

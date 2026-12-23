@@ -4,15 +4,16 @@ import { useEffect, useState } from "react";
 import { scrollMotion } from "@/lib/motion";
 
 // The guide for the scroll story: the chapters in order, the one you're in, and how far along you are.
-// It steps aside inside the exhibition room, which has its own bar and dock.
+// The 3D room sits between Community and Contact as an extra: it has no number, and this bar steps aside in it.
 
 export const CHAPTERS = [
   { id: "about", n: "01", label: "Intro" },
-  { id: "skills", n: "02", label: "Skills" },
-  { id: "chapter", n: "03", label: "Community" },
-  { id: "path", n: "04", label: "Path" },
-  { id: "selected-work", n: "05", label: "Work" },
-  { id: "hello", n: "06", label: "Contact" },
+  { id: "selected-work", n: "02", label: "Work" },
+  { id: "ask", n: "03", label: "What I do" },
+  { id: "skills", n: "04", label: "Skills" },
+  { id: "path", n: "05", label: "Experience" },
+  { id: "chapter", n: "06", label: "Community" },
+  { id: "hello", n: "07", label: "Contact" },
 ];
 
 export default function SiteHeader({ email, resume }: { email: string; resume: string }) {
@@ -76,7 +77,7 @@ export default function SiteHeader({ email, resume }: { email: string; resume: s
         ))}
       </nav>
       <button type="button" className="sh-now num" aria-expanded={menu} aria-controls="sh-menu" onClick={() => setMenu((m) => !m)}>
-        <span>{CHAPTERS[idx]?.n}</span> / 06 <b>{CHAPTERS[idx]?.label}</b>
+        <span>{CHAPTERS[idx]?.n}</span> / {CHAPTERS[CHAPTERS.length - 1].n} <b>{CHAPTERS[idx]?.label}</b>
         <i aria-hidden="true" className={menu ? "x" : ""} />
         <em className="sr">{menu ? "Close the chapter menu" : "Open the chapter menu"}</em>
       </button>

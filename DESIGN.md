@@ -2,27 +2,30 @@
 
 Direction: **Loud and flat** (tasteskill v2, seed 291383188), set for a brutalist, industrial brief.
 
-**The idea.** The home page is a guided tour in six chapters, numbered because they are a real
+**The idea.** The home page is a guided tour in seven chapters, numbered because they are a real
 sequence, with a fixed header that names the chapter you're in and a gold bar for how far along you are.
 
 1. **Intro.** The name is the signature, set in TikTok Sans with its width and weight axes live: letters near the
    pointer condense and darken, and without a pointer a slow wave runs through them. The portrait sits
    inside the second line. Under it, the role at 32 to 40px (24px on a phone), one fixed sentence, direct links to
    Charter and Kith, and four figures that each link to what backs them. On a phone, Email me and Résumé show without scrolling.
-2. **Skills.** A scroll-driven marquee of every skill, then the skill map: each skill points to the projects
-   that prove it. Point at a skill and those projects light up; point at a project and its skills light up.
-   Until someone touches it, the map walks through a few skills by itself. Below it, the searchable
-   "What I do" list and the agent trace, labelled as an illustrative run.
-3. **Community.** IEEE Computer Society Uniandes: the figures, then the story as a sequence. Steps scroll past
-   a pinned frame and each one wipes in its photo. Then the talks and events.
-4. **Path.** Experience as a timeline whose bar fills as you scroll, education beside it, and every
-   certification in tabs by issuer, with IDs and verification links.
-5. **Work.** A gold band, then every project as a plain list (name, one line, two or three technologies,
-   a link to the case study) so the work reads in seconds and without script. Below it the exhibition room
-   (Three.js, loaded only when it comes near the screen): six projects, each a monitor on a
-   plinth. Hover lifts a monitor, click opens its panel. The dock (Work, What I do, About, Contact) only
-   appears inside the room. The URL hash names the open panel, so /#charter opens straight to it.
-6. **Contact.** The question (`contactPitch`), the address as one large link, copy, résumé and profile buttons.
+2. **Work.** Kith and Charter as two large cards, each with a picture and one result; the other four as rows with
+   theirs (`highlight` in `lib/content.ts`). Every card is a plain link to its case study, so it works without script.
+3. **What I do.** The searchable list beside the agent trace, labelled as an illustrative run.
+4. **Skills.** One screen. Each skill points to the projects that prove it: point at one and they light up; point at a project
+   and its skills light up. Nothing moves or dims by itself. On a phone the line above the skills names the projects, as links.
+5. **Experience.** A timeline whose bar fills as you scroll; beside it, education and every certification in tabs by
+   issuer, with IDs and verification links.
+6. **Community.** One screen of IEEE Computer Society Uniandes: four figures, one photo and three events. The whole story,
+   told as steps past a pinned photo frame, and every event live on `/ieee/`.
+7. **Contact.** The question (`contactPitch`), the address as one large link, copy, résumé and profile buttons.
+
+Between Community and Contact sits the **exhibition room**, an extra without a number (Three.js, loaded only when it comes near
+the screen): six projects, each a monitor on a plinth. Hover lifts a monitor, click opens its panel, and "Open the list" opens the
+six by name with the latest GitHub repositories. The URL hash names the open panel, so /#charter opens straight to it.
+Older links to /#what-i-do and /#contact go to those chapters.
+
+The page runs about eight and a half screens at 1440 by 900. Skills and Community fit one screen there and at 390 by 844.
 
 There is no opening curtain: the name and headline settle within a second of the first paint. On mouse and trackpad a gold ring
 trails the pointer and says "Open" over monitors and "View" over project cards. Case-study pages at
@@ -41,11 +44,11 @@ A Japandi / Edo palette chosen by Daniel: named Japanese colours, flat fields ed
 | Token  | Hex       | Name                 | Where                                        |
 |--------|-----------|----------------------|----------------------------------------------|
 | indigo | `#2d4351` | ai-iro               | hero, contact, footer; selected command row  |
-| ink    | `#1b1b1b` | sumi-iro             | work; text                                   |
-| gold   | `#cda247` | yamabuki             | the button, proof band, letters over the photo |
+| ink    | `#1b1b1b` | sumi-iro             | skills, project cards; text                  |
+| gold   | `#cda247` | yamabuki             | the button, the work chapter, figures on dark fields |
 | gold-text | `#d0a853` | yamabuki, a step lighter | small gold text on indigo, where `#cda247` falls under 4.5:1 |
-| brown  | `#362a20` | kogecha              | about                                        |
-| bone   | `#e1d8c9` | kinari               | what I do, case-study body                   |
+| brown  | `#362a20` | kogecha              | community, /ieee/                            |
+| bone   | `#e1d8c9` | kinari               | what I do, experience, case-study body       |
 | white  | `#f6f3ec` | gofun                | text on dark fields                          |
 
 ## Type
@@ -57,7 +60,7 @@ Six sizes: 16 / 19 / 26 / 76 / 130 px, plus the 216px hero line.
 ## Motion
 
 - Signatures: the breathing name, and the room that leans toward the cursor while hovered monitors lift.
-- Scroll drives the name apart as you leave the intro, the marquee rows, the timeline bar and the Work band
+- Scroll drives the name apart as you leave the intro and the timeline bar
   (`components/fx/ScrollFX.tsx` writes each `[data-progress]` element's progress into `--p`).
 - Headings rise word by word out of a mask; blocks rise or slide in once.
 - Panels slide in from the right; with a panel open the room recentres in the space left.

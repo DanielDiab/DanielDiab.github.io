@@ -45,8 +45,10 @@ export type Project = {
   lesson?: string;
   results: string[];
   stack: string[];
-  /** two or three technologies for the project list on the home page */
+  /** two or three technologies for the Work chapter on the home page */
   tech: string[];
+  /** the one result the Work chapter shows; `figure` is set large on the two big cards */
+  highlight: { figure?: string; text: string; note?: string };
   link?: { label: string; href: string };
   note?: string;
   image?: { src: string; w: number; h: number; alt: string; /** shown under the picture on the case page and in the room */ caption?: string; fit?: "contain" };
@@ -119,6 +121,7 @@ export const projects: Project[] = [
     ],
     stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Design system"],
     tech: ["Swift", "Foundation Models", "MCP"],
+    highlight: { figure: "6/10 → 11/11", text: "Quality suite, on real models with nothing leaving the Mac.", note: KITH_SAMPLE },
     link: { label: "github.com/DanielDiab/Kith", href: "https://github.com/DanielDiab/Kith" },
     image: { src: "/img/kith-today.webp", w: 2000, h: 880, alt: "“¿Qué tengo hoy?” answered on the device in 7.3 s for $0, with 10 facts checked and its timeline open; on the right, in dark mode, the same question with a poisoned invite planted, its title withheld by the data guard" },
     gallery: [
@@ -184,6 +187,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "LangGraph", "MCP", "Ollama", "SQLite", "Pytest"],
     tech: ["Python", "LangGraph", "MCP"],
+    highlight: { figure: "15/15", text: "The billing agent passes every case in its own suite." },
     link: { label: "github.com/DanielDiab/Charter", href: "https://github.com/DanielDiab/Charter" },
     image: { src: "/img/charter-gate.webp", w: 1390, h: 311, alt: "charter evaluar: the internal-procedures agent passes its own suite 7 of 7, red-team 4 of 4, and its cost and latency budget", caption: "The gate passing the internal-procedures agent. Another run of the same version; cost varies.", fit: "contain" },
     gallery: [
@@ -238,6 +242,7 @@ export const projects: Project[] = [
     results: ["Usage figures are pending the university's approval."],
     stack: ["LangGraph", "OCR", "JWT", "Google Cloud"],
     tech: ["LangGraph", "OCR", "Google Cloud"],
+    highlight: { text: "In production at the Faculty of Engineering of Universidad de los Andes" },
     note: "The system belongs to Universidad de los Andes, so this page shows no screenshots, code or university data.",
     keywords: ["rag", "retrieval", "documents", "pdf", "ocr", "docx", "scan", "langgraph", "agents", "search", "keyword", "semantic", "guardrails", "prompt injection", "jwt", "auth", "google cloud", "gcp", "university", "minutes", "actas", "documentos"],
   },
@@ -278,6 +283,7 @@ export const projects: Project[] = [
     results: ["Live and free to use", "The hue dial on this site runs on the same OKLCH idea"],
     stack: ["React", "TypeScript", "Tailwind", "OKLCH"],
     tech: ["React", "TypeScript", "OKLCH"],
+    highlight: { text: "Live and free to use, with export to six formats" },
     link: { label: "chro-matic.vercel.app", href: "https://chro-matic.vercel.app" },
     image: { src: "/img/chromatic.jpg", w: 1600, h: 940, alt: "CHRO/MATIC landing page: the wordmark set huge in cream and gold on black" },
     gallery: [{ src: "/img/chromatic-studio.jpg", w: 1800, h: 1002, alt: "The CHRO/MATIC studio: brand presets on the left, a live preview of the generated system on the right" }],
@@ -335,6 +341,7 @@ export const projects: Project[] = [
     ],
     stack: ["Python", "Flask", "Statsmodels", "Scikit-learn", "Pandas", "Matplotlib", "CryptoCompare API", "Vercel"],
     tech: ["Python", "Scikit-learn", "Statsmodels"],
+    highlight: { text: "One-year backtest on BTC and ETH: forecast blow-ups from 3 to 0" },
     link: { label: "stochastic-beta.vercel.app", href: "https://stochastic-beta.vercel.app" },
     image: { src: "/img/stochastic.jpg", w: 1600, h: 924, alt: "Stochastic dashboard: a grid of coins to analyse and a written hold signal for Bitcoin" },
     gallery: [
@@ -388,6 +395,7 @@ export const projects: Project[] = [
     results: ["Published on Behance with a real-time demo video and an interactive 3D model", "Four live states driven by hardware and audio"],
     stack: ["TouchDesigner", "Arduino", "Photogrammetry", "3D modelling", "Real-time audio"],
     tech: ["TouchDesigner", "Arduino", "Photogrammetry"],
+    highlight: { text: "Published on Behance with a real-time demo video and an interactive 3D model" },
     link: { label: "PACO on Behance", href: "https://www.behance.net/gallery/245644523/PACO-Metamorfosis-de-Frecuencia" },
     image: { src: "/img/paco-particles.jpg", w: 810, h: 670, alt: "PACO: the scanned penguin figurine rendered as a cloud of blue particles" },
     gallery: [
@@ -442,6 +450,7 @@ export const parkedProjects: Project[] = [
     ],
     stack: ["LangGraph", "LangChain", "n8n", "Open WebUI", "Azure Cosmos DB", "Python"],
     tech: ["LangGraph", "n8n", "Azure Cosmos DB"],
+    highlight: { text: "Voice agents and class agents in development for the university" },
     keywords: ["agents", "multi-agent", "langgraph", "langchain", "n8n", "open webui", "architecture", "memory", "cosmos", "cost", "university", "voice", "rag"],
   },
 ];
@@ -620,7 +629,7 @@ export const skillGroups: { group: string; skills: Skill[] }[] = [
 // the line is there to back the positioning, not to list everything (design and hardware live in their projects).
 export const toolbox = ["LangChain", "LangSmith", "Voice agents", "n8n", "Open WebUI", "Azure Cosmos DB", "PostgreSQL", "Redis", "Node.js", "Docker", "AWS", "Google Cloud"];
 
-// The chapter told as a sequence on the home page: each step swaps the photo beside it.
+// The chapter told as a sequence on /ieee/: each step swaps the photo beside it.
 export const chapterStory = [
   { when: "Aug 2024", title: "Joined as community manager", body: "Ran the chapter's community and web presence: the people, the channels and the site, for over a year before leading it.", photo: "/img/chapter-event.jpg" },
   { when: "2025", title: "First in Colombia at IEEEXtreme 19.0", body: "With Overflowsquad, 24 hours of competitive programming against teams worldwide, finishing first nationwide.", photo: "/img/ieeextreme.jpg" },
@@ -629,7 +638,7 @@ export const chapterStory = [
   { when: "2026", title: "Bringing the industry to campus", body: "Nearly 20 technical events and the 6th Foro Tech, a 100+ participant hackathon with 8+ companies, the AI Incident Response Sprint with AI Safety Colombia, and TechX ambassador for IEEE CS.", photo: "/img/talk.jpg" },
 ];
 
-// The question that opens the Contact chapter and the room's contact panel.
+// The question that opens the Contact chapter.
 export const contactPitch = {
   title: ["Have a workflow AI could", "take off your plate? Let’s talk."],
   lead: "I also consider remote AI engineering roles. I answer in English or Spanish.",
@@ -650,9 +659,9 @@ export const capabilities: Capability[] = [
   { key: "A", name: "LangChain and LangGraph agents", body: "Agents with tools, memory and retrieval, wired into your systems through MCP, with guardrails so they refuse prompt injection and questions outside their material.", href: "/work/charter/", proof: "Charter and the Uniandes agent platform", keywords: ["agent", "langgraph", "langchain", "guardrails", "llm", "ai", "mcp", "chatbot", "assistant", "agente", "prompt injection", "tools", "memory"] },
   { key: "V", name: "Voice and class agents", body: "Agents people talk to, and agents that sit inside a class or a process and answer for it.", href: "/#path", proof: "In development at Uniandes, as research assistant", keywords: ["voice", "voz", "call", "speech", "class", "teaching", "education", "students", "assistant", "llamadas"] },
   { key: "D", name: "Search your documents", body: "PDFs, scans and Word files turned into structured data your team can question in plain language, with keyword and semantic search side by side.", href: "/work/senecareader/", proof: "SenecaReader, in production at Uniandes", keywords: ["documents", "pdf", "ocr", "rag", "retrieval", "search", "knowledge", "documentos", "buscar", "scan"] },
-  { key: "L", name: "Lead and sales automation", body: "Workflows in n8n or Make that capture, qualify and follow up on leads without someone watching.", href: "/#path", proof: "Contributed to a 35% increase in client sales as a freelancer", keywords: ["leads", "sales", "crm", "n8n", "make", "automation", "workflow", "ventas", "automatizar", "follow up", "marketing"] },
+  { key: "L", name: "Lead and sales automation", body: "Workflows in n8n or Make that capture, qualify and follow up on leads without someone watching.", href: "/#freelance", proof: "Contributed to a 35% increase in client sales as a freelancer", keywords: ["leads", "sales", "crm", "n8n", "make", "automation", "workflow", "ventas", "automatizar", "follow up", "marketing"] },
   { key: "G", name: "Agent evaluation and governance", body: "Eval suites, red-team tests and a gate that keeps an agent unpublished until it passes, plus an inventory of every agent, model and cost.", href: "/work/charter/", proof: "Charter and Kith", keywords: ["evaluation", "evals", "testing", "governance", "compliance", "red team", "security", "inventory", "audit", "quality", "gate"] },
-  { key: "C", name: "LLM cost review", body: "I go through how your product calls models and cut the waste in prompts, model choice and caching without hurting answers.", href: "/#path", proof: "−25% operating cost for a freelance client", keywords: ["cost", "tokens", "price", "budget", "optimization", "api", "claude", "openai", "costos", "ahorro", "cheap"] },
+  { key: "C", name: "LLM cost review", body: "I go through how your product calls models and cut the waste in prompts, model choice and caching without hurting answers.", href: "/#freelance", proof: "−25% operating cost for a freelance client", keywords: ["cost", "tokens", "price", "budget", "optimization", "api", "claude", "openai", "costos", "ahorro", "cheap"] },
   { key: "P", name: "Private agents on Mac and iPhone", body: "Native Swift agents over Calendar, Reminders and Contacts that run on the device when they can, route harder requests to a local or cloud model, and hold every change for the person to confirm.", href: "/work/kith/", proof: "Kith", keywords: ["swift", "swiftui", "ios", "macos", "iphone", "mac", "apple", "on-device", "siri", "calendar", "privacy", "local", "native", "mobile", "movil", "privacidad", "calendario"] },
   { key: "S", name: "Design systems in OKLCH", body: "One brand color in, a full system out: palette, type, spacing and accessible React components, exported as tokens.", href: "/work/chromatic/", proof: "CHRO/MATIC", keywords: ["design", "color", "oklch", "tokens", "ui", "figma", "tailwind", "frontend", "accessibility", "diseno"] },
   { key: "W", name: "Web apps in Next.js", body: "Full-stack products in Next.js, React and Node, from scoping to deployment. This site is one.", href: "/work/chromatic/", proof: "CHRO/MATIC and this site", keywords: ["web", "next", "react", "node", "typescript", "frontend", "fullstack", "app", "site", "angular"] },
@@ -661,7 +670,7 @@ export const capabilities: Capability[] = [
   { key: "F", name: "Data pipelines with ML and backtesting", body: "Live data cleaned and cached, time-series and machine-learning models on top, and a walk-forward backtest against a naive baseline before anyone trusts the output.", href: "/work/stochastic/", proof: "Stochastic", keywords: ["ml", "machine learning", "forecast", "prediction", "data", "arima", "random forest", "crypto", "finance", "python", "model", "backtest", "evaluation"] },
 ];
 
-// Talks and events, from LinkedIn.
+// Talks and events, from LinkedIn. The home page shows the first three; /ieee/ shows them all.
 export const events = [
   { what: "Workshop: build your own AI agent", where: "Universidad de los Andes", detail: "Taught students from every program to build an AI agent from scratch and use it in real projects." },
   { what: "Defensive Acceleration Hackathon", where: "Nov 2026, with AI Safety Colombia", detail: "220+ applications and 80+ participants, building AI-based defenses in one day." },
@@ -688,10 +697,11 @@ export const proofNames = [
   "AWS",
 ];
 
-// Photos for the About section. Captions say what each one shows.
+// Photos of the chapter, for /ieee/ and the Community chapter. Captions say what each one shows.
 export const photos = [
   { src: "/img/talk.jpg", w: 1100, h: 1298, alt: "Daniel presenting a workshop slide on setting up Google Cloud for an AI agent", caption: "Teaching a workshop on building AI agents" },
   { src: "/img/ieeextreme.jpg", w: 920, h: 515, alt: "Three team members of Overflowsquad outdoors on campus", caption: "Overflowsquad, first in Colombia at IEEEXtreme 19.0" },
   { src: "/img/board.jpg", w: 770, h: 595, alt: "Five members of the IEEE Computer Society Uniandes board on a campus rooftop", caption: "The IEEE Computer Society Uniandes board I lead" },
   { src: "/img/chapter-event.jpg", w: 900, h: 861, alt: "Four IEEE Uniandes members in front of a projected chapter website", caption: "At an IEEE Uniandes chapter event" },
+  { src: "/img/teaching.jpg", w: 880, h: 1100, alt: "Daniel teaching an AI workshop in front of a projected Gemini notebook", caption: "Teaching students to work with AI tools in class" },
 ];
