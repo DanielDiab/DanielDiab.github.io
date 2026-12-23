@@ -131,7 +131,7 @@ html:not(.js) .sh { background: var(--ink); }
 
 .pl-list { margin-top: 10px; }
 .pl-list li + li { margin-top: 4px; }
-.pl-row { display: grid; grid-template-columns: 1.6em minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr) auto; gap: 6px 24px; align-items: center; padding: 14px 22px; background: var(--ink); color: var(--bone); text-decoration: none; transition: background-color 0.25s ease, color 0.25s ease, padding-left 0.35s var(--ease); }
+.pl-row { display: grid; grid-template-columns: 1.6em minmax(16.5rem, 3fr) minmax(0, 4fr) minmax(0, 5fr) auto; gap: 6px 24px; align-items: center; padding: 14px 22px; background: var(--ink); color: var(--bone); text-decoration: none; transition: background-color 0.25s ease, color 0.25s ease, padding-left 0.35s var(--ease); }
 .pl-row:hover, .pl-row:focus-visible { background: var(--indigo); color: var(--white); padding-left: 30px; }
 .pl-n { color: var(--gold); font-weight: 700; font-size: var(--s-small); }
 .pl-name { font-size: var(--s-lead); font-weight: 800; font-stretch: 130%; text-transform: uppercase; line-height: 1.05; letter-spacing: -0.01em; }
