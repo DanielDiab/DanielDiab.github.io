@@ -6,22 +6,22 @@ Personal portfolio of Daniel Diab, built with Next.js (static export) and deploy
 
 ## What's in it
 
-- **A guided home page in six chapters:** Intro, Skills, Community, Path, Work, Contact, with a header that
+- **A guided home page in seven chapters:** Intro, Work, What I do, Skills, Experience, Community, Contact, with a header that
   shows where you are and how far along. See `DESIGN.md`.
 - **A kinetic name:** TikTok Sans with its width and weight axes reacting to the pointer.
 - **Skill map:** every skill points to the projects that prove it, in both directions.
-- **IEEE Computer Society Uniandes, told as a sequence:** steps scroll past a pinned photo frame.
+- **IEEE Computer Society Uniandes:** one screen on the home page, and the whole story and every event at `/ieee/`.
 - **What I do:** a working command list. Typing filters it with an in-browser hybrid retriever (input guardrail, BM25, concept vectors, reciprocal rank fusion). `⌘K` jumps to it.
-- **Project list, then the exhibition room:** every project as a plain list with a link to its case study, and below
-  it a Three.js room where each project is a monitor on a plinth; click one to open its panel. Three.js loads only
-  when the room comes near the screen.
+- **Work, and the exhibition room as an extra:** Kith and Charter large, the other four in rows, each with one result
+  (`highlight`) and a link to its case study. Near the end, a Three.js room where each project is a monitor on a plinth; click one
+  to open its panel. Three.js loads only when the room comes near the screen.
 - **Case studies** at `/work/[slug]/`, generated from `lib/content.ts`. Each opens with a short Problem, What I built
   and Result block (`brief`) and has its own share tags and image.
 - **Share preview and search:** `public/og.png` for the home page (drawn from `scripts/og-image.html`) and
   `public/og/<slug>.jpg` for each case study (`node scripts/og-cases.mjs`), favicons in `app/`,
   and `sitemap.xml` and `robots.txt` generated at build time. Site title and description live in `lib/site.ts`.
 - **Résumé:** `public/Daniel_Diab_Resume.pdf`, linked from the hero, the header, the phone menu and Contact.
-- **GitHub section** in the Work panel, fetched from the GitHub API at build time. Coursework repos are hidden by the pattern in `lib/github.ts`.
+- **GitHub section** in the room's list panel, fetched from the GitHub API at build time. Coursework repos are hidden by the pattern in `lib/github.ts`.
 
 ## Replace pictures
 
@@ -31,7 +31,7 @@ Photos and screenshots live in `public/img/`. Projects without screenshots use d
 ## Edit content
 
 Everything the site says lives in `lib/content.ts`. The search index is built from the same file.
-Which projects each skill points to is set in `skillGroups`; the Community story is `chapterStory`.
+Which projects each skill points to is set in `skillGroups`; the chapter's story on `/ieee/` is `chapterStory`, and the home page shows the first three `events`.
 
 ## Security
 
@@ -44,7 +44,7 @@ The workflow's actions are pinned to commits, and only the deploy job can publis
 After a deploy, a cached page can ask for a script chunk that no longer exists (`ChunkLoadError`). The one chunk loaded
 later is the 3D room, and its failure used to take the whole page down. Now `components/RoomBoundary.tsx` contains it: the page
 reloads once per tab (`lib/reload.ts`, guarded in `sessionStorage`; without storage it never reloads), and if the room still
-can't run, or there is no WebGL, it leaves the page and the project list stays. `app/error.tsx` and `app/global-error.tsx`
+can't run, or there is no WebGL, it leaves the page and the Work chapter stays. `app/error.tsx` and `app/global-error.tsx`
 cover any other failure. To try it, block the chunk that contains `WebGLRenderer` in the browser's network tools.
 
 ## Visits

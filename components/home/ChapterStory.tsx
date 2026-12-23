@@ -53,7 +53,7 @@ export default function ChapterStory({ steps, photos }: { steps: Step[]; photos:
                 key={s.photo + i}
                 src={p.src} width={p.w} height={p.h} alt={p.alt}
                 aria-hidden={i === k ? undefined : true}
-                loading={i < 2 ? "eager" : "lazy"}
+                loading="lazy"
                 className={i === k ? "on" : i < k ? "past" : ""}
               />
             );
@@ -72,7 +72,7 @@ export default function ChapterStory({ steps, photos }: { steps: Step[]; photos:
           <li key={s.title} data-step={i} className={i === k ? "on" : ""}>
             {photo(s.photo) && <img className="cs-ph" src={s.photo} width={photo(s.photo)!.w} height={photo(s.photo)!.h} alt={photo(s.photo)!.alt} loading="lazy" />}
             <time className="num">{s.when}</time>
-            <h3>{s.title}</h3>
+            <h2>{s.title}</h2>
             <p>{s.body}</p>
           </li>
         ))}

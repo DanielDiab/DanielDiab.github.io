@@ -1,11 +1,9 @@
 import Shell from "@/components/Shell";
-import { Closing, Community, Hero, Path, ProjectList, Skills, WorkBand } from "@/components/home/Sections";
+import { Ask, Closing, Community, Hero, Path, Skills, Work } from "@/components/home/Sections";
 import SiteHeader from "@/components/fx/SiteHeader";
-import CommandList from "@/components/CommandList";
-import CopyEmail from "@/components/CopyEmail";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import type { Exhibit } from "@/components/Exhibition";
-import { contactPitch, profile, projects } from "@/lib/content";
+import { profile, projects } from "@/lib/content";
 import { getRepos } from "@/lib/github";
 import JsonLd from "@/components/JsonLd";
 import { profileJsonLd, SITE_URL } from "@/lib/site";
@@ -31,7 +29,8 @@ export default async function Home() {
     return { slug, name: p.name, index: String(i + 1).padStart(2, "0"), src: DRAWN.has(slug) ? undefined : SCREEN[slug] ?? p.image?.src, svgId: p.image && !DRAWN.has(slug) ? undefined : `still-${slug}`, bg: STILL_BG[slug] ?? "#1b1b1b" };
   }).filter((e) => e.name);
 
-  const work = (
+  // the room's list panel ends with the latest repositories
+  const github = (
     <section className="pp-sub" aria-labelledby="gh-title">
       <h3 id="gh-title" className="pp-h">Recently on GitHub</h3>
       {repos.length > 0 ? (
@@ -52,48 +51,25 @@ export default async function Home() {
     </section>
   );
 
-  const whatIDo = (
-    <>
-      <h2 className="display pp-name">What I do</h2>
-      <p className="pp-sum">Type a problem in English or Spanish. The list filters itself with the same kind of hybrid retrieval I build for clients, in your browser.</p>
-      <CommandList uid="pcmd" hotkey={false} />
-      <p className="pp-stack">Projects are fixed in scope and quoted after a 30-minute call, in English or Spanish.</p>
-    </>
-  );
-
-  const contact = (
-    <>
-      <h2 className="display pp-name pp-ask">{contactPitch.title.join(" ")}</h2>
-      <p className="pp-sum">{contactPitch.lead}</p>
-      <ul className="rows">
-        <li><a href={`mailto:${profile.email}?subject=Hello%20Daniel`}>{profile.email}</a></li>
-        <li><a href={profile.linkedin}>LinkedIn</a></li>
-        <li><a href={profile.github}>GitHub</a></li>
-        <li><span>{profile.location}, {profile.timezone}</span></li>
-      </ul>
-      <div className="copyline"><CopyEmail email={profile.email} /></div>
-    </>
-  );
-
   return (
     <>
       <JsonLd data={profileJsonLd} />
       <SiteHeader email={profile.email} resume={profile.resume} />
       <Hero />
+      <Work />
+      <Ask />
       <Skills />
-      <Community />
       <Path />
-      <WorkBand />
-      <ProjectList />
+      <Community />
       <Shell
         projects={projects}
         exhibits={exhibits}
         intro={{
           title: "The work, on display",
-          lead: "Six projects, one per monitor. Pick one to open it, or use Work below for the list.",
+          lead: "Six projects, one per monitor. Pick one to open it.",
           where: profile.status,
         }}
-        panels={{ work, "what-i-do": whatIDo, contact }}
+        github={github}
       />
       <Closing />
       {/* Drawings used as monitor screens for projects without screenshots */}

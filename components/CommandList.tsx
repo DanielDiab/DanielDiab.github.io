@@ -8,7 +8,7 @@ import { scrollMotion } from "@/lib/motion";
 
 // What I do, set as a command menu. Typing runs a small hybrid retriever:
 // input guardrail, BM25 keyword search, concept search, reciprocal rank fusion. No API.
-export default function CommandList({ uid = "cmd", hotkey = true }: { uid?: string; hotkey?: boolean }) {
+export default function CommandList() {
   const search = useMemo(() => createIndex(buildCapabilityDocs()), []);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(capabilities[0].key);
@@ -19,7 +19,6 @@ export default function CommandList({ uid = "cmd", hotkey = true }: { uid?: stri
   const current = rows.find((r) => r.key === sel) ?? rows[0];
 
   useEffect(() => {
-    if (!hotkey) return;
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -29,14 +28,14 @@ export default function CommandList({ uid = "cmd", hotkey = true }: { uid?: stri
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [hotkey]);
+  }, []);
 
   const move = (d: number) => {
     if (!rows.length) return;
     const i = Math.max(0, rows.findIndex((r) => r.key === current?.key));
     const n = rows[(i + d + rows.length) % rows.length];
     setSel(n.key);
-    document.getElementById(`${uid}-${n.key}`)?.focus();
+    document.getElementById(`cmd-${n.key}`)?.focus();
   };
 
   const onListKey = (e: React.KeyboardEvent) => {
@@ -44,29 +43,29 @@ export default function CommandList({ uid = "cmd", hotkey = true }: { uid?: stri
     else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
     else if (/^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
       const hit = rows.find((r) => r.key === e.key.toUpperCase());
-      if (hit) { setSel(hit.key); document.getElementById(`${uid}-${hit.key}`)?.focus(); }
+      if (hit) { setSel(hit.key); document.getElementById(`cmd-${hit.key}`)?.focus(); }
     }
   };
 
   return (
     <div>
-      <label htmlFor={`${uid}-input`} className="sr">Search what I do</label>
+      <label htmlFor="cmd-input" className="sr">Search what I do</label>
       <input
-        id={`${uid}-input`} ref={input} className="cmd-input" type="search" autoComplete="off" spellCheck={false}
+        id="cmd-input" ref={input} className="cmd-input" type="search" autoComplete="off" spellCheck={false}
         placeholder="Search what I do"
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); move(rows[0]?.key === current?.key ? 0 : 1); document.getElementById(`${uid}-${current?.key}`)?.focus(); } }}
-        aria-controls={`${uid}-list`}
+        onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); move(rows[0]?.key === current?.key ? 0 : 1); document.getElementById(`cmd-${current?.key}`)?.focus(); } }}
+        aria-controls="cmd-list"
       />
       {/* a list of buttons that each expand their answer; arrow keys and letters move between them */}
-      <ul className="cmd-list" id={`${uid}-list`} aria-label="What I do" onKeyDown={onListKey}>
+      <ul className="cmd-list" id="cmd-list" aria-label="What I do" onKeyDown={onListKey}>
         {rows.map((c) => {
           const on = c.key === current?.key;
           return (
             <li key={c.key}>
               <button
-                id={`${uid}-${c.key}`} type="button" aria-expanded={on} className="cmd-row"
+                id={`cmd-${c.key}`} type="button" aria-expanded={on} className="cmd-row"
                 tabIndex={on ? 0 : -1}
                 onMouseEnter={() => setSel(c.key)} onFocus={() => setSel(c.key)} onClick={() => setSel(c.key)}
               >
@@ -95,7 +94,7 @@ export default function CommandList({ uid = "cmd", hotkey = true }: { uid?: stri
       <p className="cmd-trace" aria-live="polite">
         {trace && !trace.blocked
           ? <>Ranked in {trace.ms.toFixed(1)} ms: {trace.keyword.length} keyword hits, {trace.concept.length} concept hits{trace.concepts.length ? ` (${trace.concepts.join(", ")})` : ""}, fused by reciprocal rank. Runs in your browser.</>
-          : <>Type anything, in English or Spanish. It filters with the kind of hybrid retrieval I build for clients, in your browser. {hotkey && <><kbd>⌘K</kbd> jumps here.</>}</>}
+          : <span className="cmd-key"><kbd>⌘K</kbd> jumps here.</span>}
       </p>
     </div>
   );

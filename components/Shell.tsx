@@ -11,25 +11,17 @@ import type { Project } from "@/lib/content";
 import { track } from "@/lib/analytics";
 import { scrollMotion } from "@/lib/motion";
 
-// The home page as one screen: a top bar, the exhibition room, a dock of four sections at the
-// bottom, and panels that slide in over the room. The hash names the open panel, so links like
-// /#about or /#charter open straight to it.
+// The exhibition room, an extra near the end of the home page: six monitors, and a panel that slides in
+// over them. The hash names the open panel, so links like /#charter open straight to it.
 
-// Three.js only loads when the room comes near the screen; the project list above it carries the content.
+// Three.js only loads when the room comes near the screen; the Work chapter carries the content.
 const Exhibition = dynamic(() => import("./Exhibition"), { ssr: false });
 
-type PanelId = "work" | "what-i-do" | "contact";
-// About and Work are places on the page (the intro above, the room below); the other two are panels.
-const DOCK: { id: "about" | PanelId; label: string }[] = [
-  { id: "about", label: "About" },
-  { id: "work", label: "Work" },
-  { id: "what-i-do", label: "What I do" },
-  { id: "contact", label: "Contact" },
-];
-const PANELS: PanelId[] = ["work", "what-i-do", "contact"];
-const PLACES = ["about", "skills", "chapter", "path", "freelance", "certifications", "ieeextreme", "exhibition", "selected-work", "hello"];
-// Where the room's links lead when it can't run: the same content exists on the page.
-const WITHOUT_ROOM = (h: string) => h === "contact" ? "hello" : h === "what-i-do" ? "skills" : "selected-work";
+const PLACES = ["about", "selected-work", "ask", "skills", "path", "experience", "freelance", "certifications", "ieeextreme", "chapter", "talks", "exhibition", "hello"];
+// Older links named panels that are now chapters of the page.
+const MOVED: Record<string, string> = { "what-i-do": "ask", contact: "hello" };
+// Where the room's own links lead when it can't run: the same projects are on the page.
+const WITHOUT_ROOM = "selected-work";
 
 function BogotaClock() {
   const [t, setT] = useState("");
@@ -93,11 +85,11 @@ function ProjectPanel({ p, i, total, go }: { p: Project; i: number; total: numbe
 }
 
 export default function Shell({
-  projects, exhibits, panels, intro,
+  projects, exhibits, github, intro,
 }: {
   projects: Project[];
   exhibits: Exhibit[];
-  panels: Record<PanelId, React.ReactNode>;
+  github: React.ReactNode;
   intro: { title: string; lead: string; where: string };
 }) {
   const [open, setOpen] = useState<string | null>(null);
@@ -111,7 +103,7 @@ export default function Shell({
   const panelRef = useRef<HTMLElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
 
-  const valid = useCallback((id: string) => (PANELS as string[]).includes(id) || projects.some((p) => p.slug === id), [projects]);
+  const valid = useCallback((id: string) => id === "work" || projects.some((p) => p.slug === id), [projects]);
 
   const show = useCallback((id: string | null) => {
     if (id && !valid(id)) id = null;
@@ -127,10 +119,11 @@ export default function Shell({
     const fromHash = (e?: Event) => {
       const behavior: ScrollBehavior = e ? scrollMotion() : "instant";
       let h = window.location.hash.slice(1);
-      if (goneRef.current && (h === "exhibition" || valid(h))) h = WITHOUT_ROOM(h);
+      h = MOVED[h] ?? h;
+      if (goneRef.current && (h === "exhibition" || valid(h))) h = WITHOUT_ROOM;
       if (PLACES.includes(h)) { setOpen(null); document.getElementById(h)?.scrollIntoView({ behavior }); return; }
       setOpen(h && valid(h) ? h : null);
-      if (h && valid(h) && h !== "what-i-do" && h !== "contact") roomRef.current?.scrollIntoView({ behavior });
+      if (h && valid(h)) roomRef.current?.scrollIntoView({ behavior });
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
@@ -150,7 +143,7 @@ export default function Shell({
     if (!gone) return;
     document.documentElement.classList.add("no-room");
     const h = window.location.hash.slice(1);
-    if (h === "exhibition" || valid(h)) document.getElementById(WITHOUT_ROOM(h))?.scrollIntoView({ behavior: "instant" });
+    if (h === "exhibition" || valid(h)) document.getElementById(WITHOUT_ROOM)?.scrollIntoView({ behavior: "instant" });
     window.dispatchEvent(new Event("scroll")); // the header hides over the room; let it look again
     return () => document.documentElement.classList.remove("no-room");
   }, [gone, valid]);
@@ -176,21 +169,11 @@ export default function Shell({
   const go = (d: number) => show(projects[(pi + d + projects.length) % projects.length].slug);
   const hovered = projects.find((p) => p.slug === hover);
   const hoveredIndex = projects.findIndex((p) => p.slug === hover);
-  const dockActive = open === "what-i-do" || open === "contact" ? open : pi >= 0 || open === "work" || inRoom ? "work" : "about";
-  const onDock = (id: string) => {
-    if (id === "about") { show(null); document.getElementById("about")?.scrollIntoView({ behavior: scrollMotion() }); return; }
-    if (id === "work") {
-      if (!inRoom) { show(null); roomRef.current?.scrollIntoView({ behavior: scrollMotion() }); return; }
-      show(open === "work" ? null : "work"); return;
-    }
-    show(open === id ? null : id);
-  };
-
   if (gone) return null;
   return (
-    <div ref={roomRef} id="exhibition" className={`app${open ? " has-panel" : ""}${inRoom ? " in-room" : ""}`}>
+    <div ref={roomRef} id="exhibition" className={`app${open ? " has-panel" : ""}`}>
       <header className="topbar">
-        <a href="#about" className="wordmark" onClick={(e) => { e.preventDefault(); onDock("about"); }}>Daniel Diab</a>
+        <a href="#about" className="wordmark">Daniel Diab</a>
         <p className="status"><span>{intro.where}</span><BogotaClock /></p>
       </header>
 
@@ -199,6 +182,7 @@ export default function Shell({
       <div className="intro">
         <h2 className="display">{intro.title}</h2>
         <p>{intro.lead}</p>
+        <button type="button" className="btn btn-light" onClick={() => show("work")}>Open the list</button>
       </div>
 
       <p className="hint" aria-live="polite">
@@ -207,15 +191,7 @@ export default function Shell({
           : <>Select a monitor to open a project</>}
       </p>
 
-      <nav className="dock" aria-label="Sections">
-        {DOCK.map((d, k) => (
-          <button key={d.id} type="button" className={dockActive === d.id ? "on" : ""} aria-current={dockActive === d.id ? "true" : undefined} onClick={() => onDock(d.id)}>
-            <span className="num">{String(k + 1).padStart(2, "0")}</span>{d.label}
-          </button>
-        ))}
-      </nav>
-
-      <aside ref={panelRef} className="panel" role="dialog" aria-modal="false" aria-label={open ?? "Panel"} tabIndex={-1} hidden={!open}>
+      <aside ref={panelRef} className="panel" role="dialog" aria-modal="false" aria-label={pi >= 0 ? projects[pi].name : "Work"} tabIndex={-1} hidden={!open}>
         <button type="button" className="panel-close" onClick={() => show(null)}>Close</button>
         {pi >= 0 && <ProjectPanel p={projects[pi]} i={pi} total={projects.length} go={go} />}
         {open === "work" && (
@@ -233,11 +209,9 @@ export default function Shell({
                 </li>
               ))}
             </ol>
-            {panels.work}
+            {github}
           </div>
         )}
-        {open === "what-i-do" && <div className="pp">{panels["what-i-do"]}</div>}
-        {open === "contact" && <div className="pp">{panels.contact}</div>}
       </aside>
 
     </div>
