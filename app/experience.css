@@ -35,6 +35,7 @@ html:not(.js) .sh { background: var(--ink); }
 .sh-now span { color: var(--gold-text); }
 .sh-now b { margin-left: 6px; }
 .sh-cta { padding: 10px 16px; background: var(--white); color: var(--ink); font-weight: 700; font-size: var(--s-small); font-stretch: 120%; text-transform: uppercase; text-decoration: none; transition: background-color 0.2s ease; }
+.sh-nav a, .sh-cta { white-space: nowrap; }
 .sh-cta:hover { background: var(--gold); }
 .sh-cv { background: rgba(255, 255, 255, 0.1); color: inherit; text-transform: none; font-stretch: 100%; }
 .sh-cv:hover { color: var(--ink); }
@@ -110,9 +111,10 @@ html:not(.js) .sh { background: var(--ink); }
 .wk-card { display: flex; flex-direction: column; height: 100%; background: var(--ink); color: var(--bone); text-decoration: none; transition: background-color 0.3s ease, color 0.3s ease; }
 .wk-shot { display: block; overflow: hidden; aspect-ratio: 2000 / 880; background: #e4ddd0; }
 .wk-shot img { width: 100%; height: 100%; object-fit: contain; transition: transform 1s var(--ease); }
-/* a terminal: its own cream fills the frame around it */
-.wk-charter { background: #fbf4e4; }
-.wk-card:hover .wk-shot img { transform: scale(1.03); }
+/* a drawing: its own bone fills the frame, and only empty margin goes past the top and bottom */
+.wk-charter { display: grid; align-items: center; background: var(--bone); }
+.wk-shot svg { width: 100%; height: 130%; transition: transform 1s var(--ease); }
+.wk-card:hover .wk-shot :is(img, svg) { transform: scale(1.03); }
 .wk-top { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: baseline; gap: 4px 14px; padding: 20px 22px 0; }
 .wk-n { color: var(--gold); font-size: var(--s-small); font-weight: 700; }
 .wk-name { font-size: clamp(1.75rem, 2.6vw, 2.75rem); font-weight: 800; font-stretch: 150%; line-height: 0.95; text-transform: uppercase; }
@@ -318,11 +320,15 @@ html:not(.js) .sh { background: var(--ink); }
   .sm-meta b { font-size: 0.9375rem; font-stretch: 100%; }
   .sm-meta em { font-size: 0.8125rem; }
 }
-@media (max-width: 1100px) {
+/* the header gets compact before its links run out of room */
+@media (max-width: 1240px) {
   .sh { gap: 10px; }
   .sh-nav a { padding: 9px 7px; font-size: 0.9375rem; }
   .sh-cta { padding: 9px 10px; font-size: 0.875rem; }
   .sh-nav a .num { display: none; }
+}
+@media (max-width: 940px) { .sh-nav a { padding: 9px 5px; } }
+@media (max-width: 1100px) {
   .h2-foot { grid-template-columns: 1fr; }
 }
 @media (max-width: 900px) {
@@ -514,7 +520,7 @@ html:not(.js) .sh { background: var(--ink); }
   .cursor { display: none; }
   .pl-row, .pl-go svg { transition: none; }
   .pl-row:hover, .pl-row:focus-visible { padding-left: 22px; }
-  .pl-row:hover .pl-go svg, .wk-card:hover .pl-go svg, .wk-card:hover .wk-shot img { transform: none; }
+  .pl-row:hover .pl-go svg, .wk-card:hover .pl-go svg, .wk-card:hover .wk-shot :is(img, svg) { transform: none; }
 }
 
 /* the smallest phones: the chapter number is enough beside the name */
