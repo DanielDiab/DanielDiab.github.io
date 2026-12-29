@@ -34,7 +34,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
   return (
     <>
     <JsonLd data={caseJsonLd(locale, p)} />
-    <Nav locale={locale} />
+    <Nav locale={locale} page={p.page} />
     <article>
       <header className="case-hero field-indigo" data-reveal>
         <h1 className="display hero-load" style={fit(p.name)}>{p.name}</h1>
@@ -49,7 +49,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
         </div>
       </header>
 
-      <section className="brief field-ink" aria-label={t.short}>
+      <section id="brief" data-spot="" className="brief field-ink" aria-label={t.short}>
         {([[t.brief.problem, brief.problem], [t.brief.built, brief.built], [t.brief.result, brief.result, brief.note]] as const).map(([title, body, note]) => (
           <div key={title}><h2>{title}</h2><p>{body}</p>{note && <p className="brief-note">{note}</p>}</div>
         ))}
@@ -64,7 +64,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
         </>
       )}
 
-      <section className="block field-bone" data-reveal>
+      <section id="problem" data-spot="" className="block field-bone" data-reveal>
         <h2 className="display rise">{t.problem}</h2>
         <p className="prose rise" style={{ "--i": 1 } as React.CSSProperties}>{problem}</p>
       </section>
@@ -77,7 +77,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
       )}
 
       {gallery && (
-        <section className="block field-bone gallery" style={{ paddingTop: 0 }} data-reveal>
+        <section id="screens" data-spot="" className="block field-bone gallery" style={{ paddingTop: 0 }} data-reveal>
           <h2 className="display rise">{t.screens}</h2>
           <div className="shots">
             {gallery.map((g, k) => (
@@ -90,7 +90,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
         </section>
       )}
 
-      <section className="block field-bone" style={{ paddingTop: 0 }} data-reveal>
+      <section id="built" data-spot="" className="block field-bone" style={{ paddingTop: 0 }} data-reveal>
         <h2 className="display rise">{t.built}</h2>
         <ul className="built">
           {built.map((s, k) => (
@@ -100,7 +100,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
       </section>
 
       {(decision || lesson) && (
-        <section className="block field-gold decision" data-reveal>
+        <section id="decision" data-spot="" className="block field-gold decision" data-reveal>
           <h2 className="display rise">{t.call}</h2>
           <div>
             {decision && <><h3 className="rise" style={{ "--i": 1 } as React.CSSProperties}>{decision.title}</h3><p className="rise" style={{ "--i": 2 } as React.CSSProperties}>{decision.body}</p></>}
@@ -109,7 +109,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
         </section>
       )}
 
-      <section className="block field-bone" data-reveal>
+      <section id="results" data-spot="" className="block field-bone" data-reveal>
         <h2 className="display rise">{t.results}</h2>
         <div>
           <ul className="results">{results.map((r, k) => <li key={r} className="slide" style={{ "--i": k } as React.CSSProperties}>{r}</li>)}</ul>

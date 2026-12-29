@@ -7,6 +7,8 @@ import { getContent, CAPABILITY_FALLBACK } from "@/lib/content";
 import { getRepos } from "@/lib/github";
 import { month } from "@/lib/i18n/format";
 import { mailto, profile } from "@/lib/profile";
+import LangSwitch from "@/components/LangSwitch";
+import RememberLanguage from "@/components/RememberLanguage";
 import JsonLd from "@/components/JsonLd";
 import type { Locale } from "@/lib/i18n/locales";
 import { profileJsonLd } from "@/lib/site";
@@ -54,8 +56,9 @@ export default async function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      {locale === "en" && <RememberLanguage />}
       <JsonLd data={profileJsonLd(locale)} />
-      <SiteHeader t={t.home.header} email={profile.email} mail={mailto(c.mail)} resume={profile.resume} acts={{ email: t.common.email, resume: t.common.resume }} />
+      <SiteHeader lang={<LangSwitch locale={locale} page="home" t={t.common.language} />} t={t.home.header} email={profile.email} mail={mailto(c.mail)} resume={profile.resume} acts={{ email: t.common.email, resume: t.common.resume }} />
       <Hero c={c} />
       <Work c={c} />
       <Ask c={c} fallback={CAPABILITY_FALLBACK} />

@@ -18,7 +18,7 @@ export default function ChapterPage({ locale }: { locale: Locale }) {
   const { role, lead } = t.common.chapter;
   return (
     <>
-      <Nav locale={locale} />
+      <Nav locale={locale} page="ieee" />
       <article className="ieee field-brown">
         <header className="case-hero">
           <h1 className="display hero-load">{CHAPTER_NAME}</h1>

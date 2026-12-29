@@ -44,7 +44,10 @@ What doesn't change with the language (links, pictures, dates, order, search wor
 ## Two languages
 
 English is at the root and keeps its addresses; Spanish is under `/es/`. Each has its own root layout (`app/(en)`, `app/(es)`), so
-`<html lang>` is right in the exported files, and both render the pages in `components/pages/`. GitHub Pages serves a single 404 for the
+`<html lang>` is right in the exported files, and both render the pages in `components/pages/`. The EN / ES button in both headers
+(`components/LangSwitch.tsx`) is a plain link to the same page in the other language; with script it keeps the section and the `?ref=`
+code. The choice is remembered in the browser and used in one place only: the root opens in Spanish for whoever chose Spanish
+(`lib/i18n/preference.ts`). Nothing redirects by the browser's language. GitHub Pages serves a single 404 for the
 whole site, `app/global-not-found.tsx`.
 
 ## Security

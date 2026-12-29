@@ -332,13 +332,17 @@ html:not(.js) .sh { background: var(--ink); }
   .sm-meta em { font-size: 0.8125rem; }
 }
 /* the header gets compact before its links run out of room */
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
+  .sh { gap: 14px; }
+  .sh-nav a { gap: 6px; padding: 9px; }
+}
+@media (max-width: 1260px) {
   .sh { gap: 10px; }
   .sh-nav a { padding: 9px 7px; font-size: 0.9375rem; }
   .sh-cta { padding: 9px 10px; font-size: 0.875rem; }
   .sh-nav a .num { display: none; }
 }
-@media (max-width: 940px) { .sh-nav a { padding: 9px 5px; } }
+@media (max-width: 980px) { .sh-nav a { padding: 9px 5px; } .sh-cv { display: none; } }
 @media (max-width: 1100px) {
   .h2-foot { grid-template-columns: 1fr; }
 }
@@ -512,6 +516,10 @@ html:not(.js) .sh { background: var(--ink); }
   .sh-cta { display: none; }
   .sh { gap: 8px; }
   .sh-now { font-size: 0.875rem; }
+  /* the EN / ES button takes the place of the total; the menu still lists all seven */
+  .sh-of { display: none; }
+  .sh .ls { font-size: 0.875rem; }
+  .ls-l { padding: 9px 6px; }
   .sh-now b { display: inline; margin-left: 4px; }
 }
 

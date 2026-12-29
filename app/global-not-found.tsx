@@ -11,7 +11,7 @@ export const metadata: Metadata = layoutMetadata("en");
 export default function NotFound() {
   return (
     <Document locale="en">
-      <Nav locale="en" />
+      <Nav locale="en" page="home" />
       <section className="case-hero field-indigo" style={{ minHeight: "80svh" }}>
         <h1 className="display">Not in the corpus</h1>
         <div className="case-sub">

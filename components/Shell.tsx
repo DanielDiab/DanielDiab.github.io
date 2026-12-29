@@ -187,7 +187,7 @@ export default function Shell({
   const hoveredIndex = projects.findIndex((p) => p.slug === hover);
   if (gone) return null;
   return (
-    <div ref={roomRef} id="exhibition" className={`app${open ? " has-panel" : ""}`}>
+    <div ref={roomRef} id="exhibition" data-spot="" className={`app${open ? " has-panel" : ""}`}>
       <header className="topbar">
         <a href="#about" className="wordmark">Daniel Diab</a>
         <p className="status"><span>{status}</span><BogotaClock /></p>

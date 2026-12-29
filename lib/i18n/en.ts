@@ -21,6 +21,8 @@ export const en = {
     mailSubject: "Hello Daniel",
     resume: "Résumé (PDF)",
     inEnglish: "in English",
+    // The EN / ES button. Each language is named in itself; `noPage` is read on a page that has no Spanish version.
+    language: { label: "Language", en: "EN, English", es: "ES, español", noPage: "ES, español: ver los proyectos" },
     nav: { label: "Sections", more: "More", work: "Work", ask: "What I do", about: "About", contact: "Contact" },
     footer: { home: ", go to the home page", built: "Built with Next.js, deployed on GitHub Pages.", source: "Source on GitHub" },
     site: {

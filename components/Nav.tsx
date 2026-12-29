@@ -1,11 +1,12 @@
+import LangSwitch from "@/components/LangSwitch";
 import PageLink from "@/components/PageLink";
-import type { Locale } from "@/lib/i18n/locales";
+import type { Locale, PageId } from "@/lib/i18n/locales";
 import { getContent } from "@/lib/content";
 import { profile } from "@/lib/profile";
 
-// A plain bar: two links, the wordmark centred, two links and the action.
-export default function Nav({ locale }: { locale: Locale }) {
-  const t = getContent(locale).t.common.nav;
+// A plain bar: two links, the wordmark centred, two links and the language.
+export default function Nav({ locale, page }: { locale: Locale; page: PageId }) {
+  const { nav: t, language } = getContent(locale).t.common;
   return (
     <header className="bar">
       <nav className="bar-left" aria-label={t.label}>
@@ -16,6 +17,7 @@ export default function Nav({ locale }: { locale: Locale }) {
       <nav className="bar-right" aria-label={t.more}>
         <PageLink locale={locale} page="home" hash="#about" className="ulink">{t.about}</PageLink>
         <PageLink locale={locale} page="home" hash="#hello" className="ulink bar-cta">{t.contact}</PageLink>
+        <LangSwitch locale={locale} page={page} t={language} />
       </nav>
     </header>
   );

@@ -67,7 +67,7 @@ const HERO_WORK: { key: "charter" | "kith"; name: string; page: PageId }[] = [
 export function Hero({ c }: Props) {
   const { locale, t: { common, home: { hero: t } } } = c;
   return (
-    <section id="about" className="hero2 field-indigo" data-progress="exit" aria-label={t.label}>
+    <section id="about" data-spot="" className="hero2 field-indigo" data-progress="exit" aria-label={t.label}>
       <div className="h2-top hl" style={css({ "--i": 0 })}>
         <p className="h2-avail"><i aria-hidden="true" />{c.statusShort}</p>
         <p className="h2-where">Bogotá <BogotaTime /></p>
@@ -126,7 +126,7 @@ export function Work({ c }: Props) {
   const rest = onDisplay.filter((p) => !LARGE.includes(p.slug));
   return (
     <section className="ch ch-work field-gold" aria-labelledby="work-title" data-reveal>
-      <span id="selected-work" className="anchor" />
+      <span id="selected-work" data-spot="" className="anchor" />
       <ChapterHead id="work-title" n="02" label={header.chapters.work} title={t.title} lead={t.lead} />
       <ul className="wk">
         {large.map((p, i) => {
@@ -171,7 +171,7 @@ export function Ask({ c, fallback }: Props & { fallback: string[] }) {
   const { ask: t, trace, header } = c.t.home;
   return (
     <section className="ch ch-ask field-bone" aria-labelledby="ask-title" data-reveal>
-      <span id="ask" className="anchor" />
+      <span id="ask" data-spot="" className="anchor" />
       <ChapterHead
         id="ask-title" n="03" label={header.chapters.ask} title={t.title}
         lead={t.lead}
@@ -197,7 +197,7 @@ export function Skills({ c }: Props) {
   const cards = c.projects.map((p) => ({ slug: p.slug, off: p.offDisplay, name: p.name, kind: p.kind, page: p.page, image: p.closeup ?? (p.image && !p.image.fit ? { src: p.image.src, w: p.image.w, h: p.image.h } : undefined) }));
   return (
     <section className="ch ch-skills field-ink" aria-labelledby="skills-title" data-reveal>
-      <span id="skills" className="anchor" />
+      <span id="skills" data-spot="" className="anchor" />
       <ChapterHead id="skills-title" n="04" label={header.chapters.skills} title={t.title} lead={t.lead} />
       <div className="rise"><SkillMap locale={c.locale} t={t} view={cursor.view} drawings={drawings} groups={c.skillGroups} cards={cards} /></div>
       <p className="sm-toolbox rise"><b>{t.toolbox}</b> {c.toolbox.join(", ")}.</p>
@@ -211,7 +211,7 @@ export function Path({ c }: Props) {
   const { common, home: { path: t, header } } = c.t;
   return (
     <section className="ch ch-path field-bone" aria-labelledby="path-title" data-reveal>
-      <span id="path" className="anchor" />
+      <span id="path" data-spot="" className="anchor" />
       <span id="experience" className="anchor" />
       <ChapterHead id="path-title" n="05" label={header.chapters.path} title={t.title} lead={t.lead} />
       <div className="pa-grid">
@@ -259,7 +259,7 @@ export function Community({ c }: Props) {
   const { common: { chapter }, home: { community: t, header } } = c.t;
   return (
     <section className="ch ch-community field-brown" aria-labelledby="chapter-title" data-reveal>
-      <span id="chapter" className="anchor" />
+      <span id="chapter" data-spot="" className="anchor" />
       <span id="talks" className="anchor" />
       <ChapterHead
         id="chapter-title" n="06" label={header.chapters.community} title={CHAPTER_NAME}
@@ -291,7 +291,7 @@ export function Closing({ c }: Props) {
   const { common, home: { contact: t, header, cursor } } = c.t;
   return (
     <section className="cl field-indigo" aria-labelledby="hello-title" data-reveal>
-      <span id="hello" className="anchor" />
+      <span id="hello" data-spot="" className="anchor" />
       <p className="chh-n rise"><span className="num">07</span><span>{header.chapters.contact}</span></p>
       <h2 id="hello-title" className="display cl-title"><span className="cl-l"><Split text={t.title[0]} /></span> <span className="cl-l"><Split text={t.title[1]} delay={t.title[0].split(" ").length} /></span></h2>
       <p className="cl-lead rise" style={css({ "--i": 4 })}>{t.lead}</p>

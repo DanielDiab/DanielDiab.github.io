@@ -17,9 +17,9 @@ const CHAPTERS = [
   { id: "hello", n: "07", key: "contact" },
 ] as const;
 
-type Props = { t: Texts["home"]["header"]; email: string; mail: string; resume: string; acts: { email: string; resume: string } };
+type Props = { /** the EN / ES button */ lang: React.ReactNode; t: Texts["home"]["header"]; email: string; mail: string; resume: string; acts: { email: string; resume: string } };
 
-export default function SiteHeader({ t, email, mail, resume, acts }: Props) {
+export default function SiteHeader({ lang, t, email, mail, resume, acts }: Props) {
   const [active, setActive] = useState<string>("about");
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -79,8 +79,9 @@ export default function SiteHeader({ t, email, mail, resume, acts }: Props) {
           </a>
         ))}
       </nav>
+      {lang}
       <button type="button" className="sh-now num" aria-expanded={menu} aria-controls="sh-menu" onClick={() => setMenu((m) => !m)}>
-        <span>{CHAPTERS[idx].n}</span> / {CHAPTERS[CHAPTERS.length - 1].n} <b>{t.chapters[CHAPTERS[idx].key]}</b>
+        <span>{CHAPTERS[idx].n}</span><span className="sh-of"> / {CHAPTERS[CHAPTERS.length - 1].n}</span> <b>{t.chapters[CHAPTERS[idx].key]}</b>
         <i aria-hidden="true" className={menu ? "x" : ""} />
         <em className="sr">{menu ? t.close : t.open}</em>
       </button>
