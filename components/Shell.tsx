@@ -1,13 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exhibit } from "./Exhibition";
 import PathLabel from "./PathLabel";
 import RoomBoundary from "./RoomBoundary";
 import { STILLS, STILL_BG } from "./Stills";
+import PageLink from "./PageLink";
 import type { Project } from "@/lib/content";
+import type { Locale } from "@/lib/i18n/locales";
 import { track } from "@/lib/analytics";
 import { scrollMotion } from "@/lib/motion";
 
@@ -34,7 +35,7 @@ function BogotaClock() {
   return <time className="num" suppressHydrationWarning>{t || "--:--"}</time>;
 }
 
-function ProjectPanel({ p, i, total, go }: { p: Project; i: number; total: number; go: (d: number) => void }) {
+function ProjectPanel({ locale, p, i, total, go }: { locale: Locale; p: Project; i: number; total: number; go: (d: number) => void }) {
   const Still = STILLS[p.slug];
   const shots: NonNullable<Project["image"]>[] = [...(p.image ? [p.image] : []), ...(p.gallery ?? [])];
   return (
@@ -76,7 +77,7 @@ function ProjectPanel({ p, i, total, go }: { p: Project; i: number; total: numbe
       <ul className="pp-results">{p.results.map((r) => <li key={r}>{r}</li>)}</ul>
       <p className="pp-stack">Built with {p.stack.join(", ")}.</p>
       <div className="pp-actions">
-        <Link className="btn" href={`/work/${p.slug}/`}>Open the case study</Link>
+        <PageLink locale={locale} page={`work/${p.slug}`} className="btn">Open the case study</PageLink>
         <button type="button" className="btn btn-quiet" onClick={() => go(-1)}>Previous</button>
         <button type="button" className="btn btn-quiet" onClick={() => go(1)}>Next project</button>
       </div>
@@ -85,8 +86,9 @@ function ProjectPanel({ p, i, total, go }: { p: Project; i: number; total: numbe
 }
 
 export default function Shell({
-  projects, shown, exhibits, github, intro,
+  locale, projects, shown, exhibits, github, intro,
 }: {
+  locale: Locale;
   projects: Project[];
   /** how many of them, from the first, are on display; the rest only open by their own link */
   shown: number;
@@ -195,7 +197,7 @@ export default function Shell({
 
       <aside ref={panelRef} className="panel" role="dialog" aria-modal="false" aria-label={pi >= 0 ? projects[pi].name : "Work"} tabIndex={-1} hidden={!open}>
         <button type="button" className="panel-close" onClick={() => show(null)}>Close</button>
-        {pi >= 0 && <ProjectPanel p={projects[pi]} i={pi} total={shown} go={go} />}
+        {pi >= 0 && <ProjectPanel locale={locale} p={projects[pi]} i={pi} total={shown} go={go} />}
         {open === "work" && (
           <div className="pp">
             <h2 className="display pp-name">Work</h2>

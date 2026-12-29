@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import PageLink from "@/components/PageLink";
+import type { Locale } from "@/lib/i18n/locales";
 import { capabilities, capabilityFallback, profile } from "@/lib/content";
 import { buildCapabilityDocs, createIndex, mentions, type Trace } from "@/lib/search";
 import { scrollMotion } from "@/lib/motion";
@@ -11,7 +12,7 @@ const byKey = (keys: string[]) => keys.map((k) => capabilities.find((c) => c.key
 
 // What I do, set as a command menu. Typing runs a small hybrid retriever:
 // input guardrail, BM25 keyword search, concept search, reciprocal rank fusion. No API.
-export default function CommandList() {
+export default function CommandList({ locale }: { locale: Locale }) {
   const search = useMemo(() => createIndex(buildCapabilityDocs()), []);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(capabilities[0].key);
@@ -95,7 +96,7 @@ export default function CommandList() {
               {on && (
                 <p className="cmd-detail cmd-proof">
                   <span>Done before: {c.proof}.</span>
-                  <Link href={c.href}>{c.href.startsWith("/work/") ? "Read the case study" : "See where"}</Link>
+                  {c.page ? <PageLink locale={locale} page={c.page}>Read the case study</PageLink> : <a href={c.hash}>See where</a>}
                 </p>
               )}
             </li>

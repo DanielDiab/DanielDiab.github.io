@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import PageLink from "@/components/PageLink";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import ChapterStory from "@/components/home/ChapterStory";
 import ChapterStats from "@/components/home/ChapterStats";
 import { chapter, chapterStory, events, photos, profile } from "@/lib/content";
+import type { Locale } from "@/lib/i18n/locales";
 import { shareMetadata } from "@/lib/site";
 
 // The chapter's whole story: the figures, the five steps with their photos, and every event.
@@ -13,16 +14,16 @@ import { shareMetadata } from "@/lib/site";
 const LEAD = "I lead the student chapter at Universidad de los Andes, where I teach what I build.";
 const DESCRIPTION = `${chapter.role}. ${LEAD}`;
 
-export const metadata: Metadata = {
+export const chapterMetadata = (locale: Locale): Metadata => ({
   title: chapter.name,
   description: DESCRIPTION,
-  ...shareMetadata({ title: `${chapter.name} | ${profile.name}`, description: DESCRIPTION, path: "/ieee/" }),
-};
+  ...shareMetadata({ title: `${chapter.name} | ${profile.name}`, description: DESCRIPTION, locale, page: "ieee" }),
+});
 
-export default function Chapter() {
+export default function ChapterPage({ locale }: { locale: Locale }) {
   return (
     <>
-      <Nav />
+      <Nav locale={locale} />
       <article className="ieee field-brown">
         <header className="case-hero">
           <h1 className="display hero-load">{chapter.name}</h1>
@@ -43,12 +44,12 @@ export default function Chapter() {
             ))}
           </ol>
         </section>
-        <Link href="/#chapter" className="next-case field-ink">
+        <PageLink locale={locale} page="home" hash="#chapter" className="next-case field-ink">
           <span className="display">Back to the home page</span>
           <p>{profile.name}</p>
-        </Link>
+        </PageLink>
       </article>
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }

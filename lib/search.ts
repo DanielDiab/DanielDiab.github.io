@@ -85,7 +85,7 @@ function cosine(a: number[], b: number[]): number {
 }
 
 export function buildCapabilityDocs(): Doc[] {
-  return capabilities.map((c) => ({ id: c.key, title: c.name, href: c.href, kind: c.proof, text: [c.name, c.body, c.proof, ...c.keywords].join(" "), answer: c.body }));
+  return capabilities.map((c) => ({ id: c.key, title: c.name, href: c.page ? `/${c.page}/` : `/${c.hash}`, kind: c.proof, text: [c.name, c.body, c.proof, ...c.keywords].join(" "), answer: c.body }));
 }
 
 export function buildDocs(): Doc[] {

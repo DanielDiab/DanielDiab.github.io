@@ -1,14 +1,15 @@
-import Link from "next/link";
 import AgentTrace from "@/components/AgentTrace";
 import CommandList from "@/components/CommandList";
 import CopyEmail from "@/components/CopyEmail";
 import CountUp from "@/components/CountUp";
+import PageLink from "@/components/PageLink";
 import { STILLS } from "@/components/Stills";
 import CertTabs from "./CertTabs";
 import ChapterStats from "./ChapterStats";
 import KineticName from "./KineticName";
 import SkillMap from "./SkillMap";
 import { BogotaTime } from "./BogotaTime";
+import type { Locale, PageId } from "@/lib/i18n/locales";
 import { chapter, contactPitch, credentials, education, events, headline, masters, onDisplay, photos, profile, projects, roles, skillGroups, toolbox } from "@/lib/content";
 
 // The home page's chapters, in reading order. Each one is a flat field of one colour.
@@ -45,19 +46,19 @@ export function ChapterHead({ n, label, title, lead, id }: { n: string; label: s
 /* ---------- 01 intro ---------- */
 
 // Each figure links to what backs it.
-const HERO_STATS = [
-  { v: "1st", s: "in Colombia at IEEEXtreme 19.0", href: "#ieeextreme" },
-  { v: "6", s: "MCP servers authored", href: "/work/charter/" },
-  { v: "−25%", s: "LLM operating cost for a client", href: "#freelance" },
-  { v: "70+", s: "members in the IEEE chapter I lead", href: "#chapter" },
+const HERO_STATS: { v: string; s: string; hash?: string; page?: PageId }[] = [
+  { v: "1st", s: "in Colombia at IEEEXtreme 19.0", hash: "#ieeextreme" },
+  { v: "6", s: "MCP servers authored", page: "work/charter" },
+  { v: "−25%", s: "LLM operating cost for a client", hash: "#freelance" },
+  { v: "70+", s: "members in the IEEE chapter I lead", hash: "#chapter" },
 ];
 
-const HERO_WORK = [
-  { name: "Charter", line: "agents must pass a test before they ship", href: "/work/charter/" },
-  { name: "Kith", line: "a private agent for Mac and iPhone", href: "/work/kith/" },
+const HERO_WORK: { name: string; line: string; page: PageId }[] = [
+  { name: "Charter", line: "agents must pass a test before they ship", page: "work/charter" },
+  { name: "Kith", line: "a private agent for Mac and iPhone", page: "work/kith" },
 ];
 
-export function Hero() {
+export function Hero({ locale }: { locale: Locale }) {
   return (
     <section id="about" className="hero2 field-indigo" data-progress="exit" aria-label="Introduction">
       <div className="h2-top hl" style={css({ "--i": 0 })}>
@@ -80,10 +81,10 @@ export function Hero() {
           <ul className="h2-work">
             {HERO_WORK.map((w, i) => (
               <li key={w.name} className="hl" style={css({ "--i": i + 3 })}>
-                <Link href={w.href}>
+                <PageLink locale={locale} page={w.page}>
                   <span><b>{w.name}:</b> {w.line}</span>
                   <Arrow />
-                </Link>
+                </PageLink>
               </li>
             ))}
           </ul>
@@ -92,7 +93,7 @@ export function Hero() {
               const body = <><CountUp value={s.v} className="num" /> <span>{s.s}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="3" /></svg></>;
               return (
                 <li key={s.s} className="hl" style={css({ "--i": i + 5 })}>
-                  {s.href.startsWith("#") ? <a href={s.href}>{body}</a> : <Link href={s.href}>{body}</Link>}
+                  {s.page ? <PageLink locale={locale} page={s.page}>{body}</PageLink> : <a href={s.hash}>{body}</a>}
                 </li>
               );
             })}
@@ -111,7 +112,7 @@ const pad = (i: number) => String(i + 1).padStart(2, "0");
 const LARGE = ["kith", "charter"];
 const DRAWN = new Set(["charter"]);
 
-export function Work() {
+export function Work({ locale }: { locale: Locale }) {
   const large = onDisplay.filter((p) => LARGE.includes(p.slug));
   const rest = onDisplay.filter((p) => !LARGE.includes(p.slug));
   return (
@@ -123,7 +124,7 @@ export function Work() {
           const Still = DRAWN.has(p.slug) ? STILLS[p.slug] : undefined;
           return (
             <li key={p.slug} className="rise" style={css({ "--i": i + 1 })}>
-              <Link className="wk-card" href={`/work/${p.slug}/`} data-cursor="View">
+              <PageLink locale={locale} page={`work/${p.slug}`} className="wk-card" data-cursor="View">
                 {/* decorative: the card already names the project and says what it is */}
                 <span className={`wk-shot wk-${p.slug}`} aria-hidden="true">{Still ? <Still /> : p.image && <img src={p.image.src} width={p.image.w} height={p.image.h} alt="" loading="lazy" />}</span>
                 <span className="wk-top"><span className="num wk-n">{pad(projects.indexOf(p))}</span><b className="wk-name">{p.name}</b><span className="wk-kind">{p.kind}</span></span>
@@ -132,7 +133,7 @@ export function Work() {
                   <span>{p.highlight.text}{p.highlight.note && <em>{p.highlight.note}</em>}</span>
                 </span>
                 <span className="wk-foot"><span className="wk-tech">{p.tech.join(" · ")}</span><span className="pl-go"><span>Case study</span><Arrow /></span></span>
-              </Link>
+              </PageLink>
             </li>
           );
         })}
@@ -140,13 +141,13 @@ export function Work() {
       <ul className="pl-list">
         {rest.map((p, i) => (
           <li key={p.slug} className="rise" style={css({ "--i": i })}>
-            <Link className="pl-row" href={`/work/${p.slug}/`} data-cursor="View">
+            <PageLink locale={locale} page={`work/${p.slug}`} className="pl-row" data-cursor="View">
               <span className="num pl-n">{pad(projects.indexOf(p))}</span>
               <b className="pl-name">{p.name}</b>
               <span className="pl-kind">{p.kind}<span className="pl-tech">{p.tech.join(" · ")}</span></span>
               <span className="pl-res">{p.highlight.text}</span>
               <span className="pl-go"><span className="pl-go-t">Case study</span><Arrow /></span>
-            </Link>
+            </PageLink>
           </li>
         ))}
       </ul>
@@ -157,7 +158,7 @@ export function Work() {
 
 /* ---------- 03 ask ---------- */
 
-export function Ask() {
+export function Ask({ locale }: { locale: Locale }) {
   return (
     <section className="ch ch-ask field-bone" aria-labelledby="ask-title" data-reveal>
       <span id="ask" className="anchor" />
@@ -167,7 +168,7 @@ export function Ask() {
       />
       <div className="lab">
         <div className="lab-ask rise">
-          <CommandList />
+          <CommandList locale={locale} />
         </div>
         <div className="lab-trace rise" style={css({ "--i": 1 })}>
           <h3 className="lab-h">Watch an agent run</h3>
@@ -244,7 +245,7 @@ export function Path() {
 // One screen: the figures, one photo and three events. The whole story lives on /ieee/.
 const BOARD = photos.find((p) => p.src === "/img/board.jpg")!;
 
-export function Community() {
+export function Community({ locale }: { locale: Locale }) {
   return (
     <section className="ch ch-community field-brown" aria-labelledby="chapter-title" data-reveal>
       <span id="chapter" className="anchor" />
@@ -266,7 +267,7 @@ export function Community() {
               <li key={e.what} className="rise" style={css({ "--i": i + 3 })}><b>{e.what}</b><em>{e.where}</em></li>
             ))}
           </ul>
-          <Link className="btn cm-more rise" style={css({ "--i": 6 })} href="/ieee/">Chapter story and all events<Arrow /></Link>
+          <PageLink locale={locale} page="ieee" className="btn cm-more rise" style={css({ "--i": 6 })}>Chapter story and all events<Arrow /></PageLink>
         </div>
       </div>
     </section>

@@ -6,10 +6,8 @@ import type { Exhibit } from "@/components/Exhibition";
 import { onDisplay, profile, projects } from "@/lib/content";
 import { getRepos } from "@/lib/github";
 import JsonLd from "@/components/JsonLd";
-import { profileJsonLd, SITE_URL } from "@/lib/site";
-import type { Metadata } from "next";
-
-export const metadata: Metadata = { alternates: { canonical: `${SITE_URL}/` } };
+import type { Locale } from "@/lib/i18n/locales";
+import { profileJsonLd } from "@/lib/site";
 
 // Which plinth each project stands on: three tall ones at the back, three in front.
 const ROOM = ["botville", "kith", "charter", "senecareader", "chromatic", "stochastic"];
@@ -20,7 +18,7 @@ const SCREEN: Record<string, string> = { kith: "/img/kith-held.webp" };
 
 const month = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric" });
 
-export default async function Home() {
+export default async function HomePage({ locale }: { locale: Locale }) {
   const repos = await getRepos(6);
 
   const exhibits: Exhibit[] = ROOM.map((slug) => {
@@ -53,15 +51,16 @@ export default async function Home() {
 
   return (
     <>
-      <JsonLd data={profileJsonLd} />
+      <JsonLd data={profileJsonLd(locale)} />
       <SiteHeader email={profile.email} resume={profile.resume} />
-      <Hero />
-      <Work />
-      <Ask />
+      <Hero locale={locale} />
+      <Work locale={locale} />
+      <Ask locale={locale} />
       <Skills />
       <Path />
-      <Community />
+      <Community locale={locale} />
       <Shell
+        locale={locale}
         projects={projects}
         shown={onDisplay.length}
         exhibits={exhibits}

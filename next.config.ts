@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  // Two root layouts, one per language, leave the 404 without one: app/global-not-found.tsx brings its own.
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

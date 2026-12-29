@@ -1,7 +1,8 @@
 // What the site says about itself to browsers, search engines and link previews.
 // The layout uses it for the home page; case studies bring their own title, text and image.
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { education, profile, type Project } from "./content";
+import { pathIn, type Locale, type PageId } from "./i18n/locales";
 
 export const SITE_URL = "https://danieldiab.github.io";
 export const SITE_TITLE = `${profile.name}, AI Engineer: agents, RAG and evaluation`;
@@ -23,23 +24,40 @@ export const caseImage = (p: Project) => ({
   alt: `${p.name}: ${p.kind}. A case study by ${profile.name}`,
 });
 
+const OG_LOCALE: Record<Locale, string> = { en: "en_US", es: "es_CO" };
+
 /** Canonical link, Open Graph and Twitter tags for one page. */
-export function shareMetadata({ title, description, path, type = "website", image = OG_IMAGE }: { title: string; description: string; path: string; type?: "website" | "article"; image?: typeof OG_IMAGE }): Metadata {
-  const url = `${SITE_URL}${path}`;
+export function shareMetadata({ locale, page, title, description, type = "website", image = OG_IMAGE }: { locale: Locale; page: PageId; title: string; description: string; type?: "website" | "article"; image?: typeof OG_IMAGE }): Metadata {
+  const url = `${SITE_URL}${pathIn(locale, page)}`;
   return {
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: profile.name, type, locale: "en_US", images: [image] },
+    openGraph: { title, description, url, siteName: profile.name, type, locale: OG_LOCALE[locale], images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [{ url: image.url, alt: image.alt }] },
   };
 }
 
+export const viewport: Viewport = { themeColor: "#2d4351" };
+
+/** What every page of one language starts from. The canonical link is set per page, not inherited. */
+export const layoutMetadata = (locale: Locale): Metadata => ({
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${profile.name}` },
+  description: SITE_DESCRIPTION,
+  authors: [{ name: profile.name, url: SITE_URL }],
+  ...shareMetadata({ locale, page: "home", title: SITE_TITLE, description: SITE_DESCRIPTION }),
+  alternates: undefined,
+  referrer: "strict-origin-when-cross-origin",
+});
+
+export const homeMetadata = (locale: Locale): Metadata => ({ alternates: { canonical: `${SITE_URL}${pathIn(locale, "home")}` } });
+
 // Structured data for search engines: who the site is about, and what each case study is.
 const PERSON_ID = `${SITE_URL}/#person`;
 
-export const profileJsonLd = {
+export const profileJsonLd = (locale: Locale) => ({
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  url: `${SITE_URL}/`,
+  url: `${SITE_URL}${pathIn(locale, "home")}`,
   name: SITE_TITLE,
   mainEntity: {
     "@type": "Person",
@@ -56,15 +74,15 @@ export const profileJsonLd = {
     knowsLanguage: ["es", "en"],
     sameAs: [profile.github, profile.linkedin],
   },
-};
+});
 
-export const caseJsonLd = (p: Project) => ({
+export const caseJsonLd = (locale: Locale, p: Project) => ({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: `${p.name}: ${p.kind}`,
   description: p.summary,
-  url: `${SITE_URL}/work/${p.slug}/`,
+  url: `${SITE_URL}${pathIn(locale, `work/${p.slug}`)}`,
   image: caseImage(p).url,
-  inLanguage: "en",
+  inLanguage: locale,
   author: { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: `${SITE_URL}/` },
 });

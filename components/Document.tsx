@@ -1,35 +1,23 @@
-import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/tiktok-sans/standard.css";
 import "@fontsource-variable/jetbrains-mono";
-import "./globals.css";
-import "./experience.css";
+import "@/app/globals.css";
+import "@/app/experience.css";
 import Analytics from "@/components/Analytics";
 import Reveal from "@/components/Reveal";
 import ScrollFX from "@/components/fx/ScrollFX";
 import Cursor from "@/components/fx/Cursor";
 import { bootScript } from "@/lib/theme";
-import { profile } from "@/lib/content";
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, shareMetadata } from "@/lib/site";
+import type { Locale } from "@/lib/i18n/locales";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { default: SITE_TITLE, template: `%s | ${profile.name}` },
-  description: SITE_DESCRIPTION,
-  authors: [{ name: profile.name, url: SITE_URL }],
-  // the canonical link is set per page (app/page.tsx, app/work/[slug]/page.tsx), not inherited
-  ...shareMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/" }),
-  alternates: undefined,
-  referrer: "strict-origin-when-cross-origin",
-};
+// The whole document. Each language has its own root layout (app/(en), app/(es)) so <html lang> is right in the
+// exported file; both, and the 404, render this.
 
 // The headline waits for this file, so the browser hears about it before it reads the stylesheet.
 const displayFont = new URL("@fontsource-variable/tiktok-sans/files/tiktok-sans-latin-standard-normal.woff2", import.meta.url).pathname;
 
-export const viewport: Viewport = { themeColor: "#2d4351" };
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function Document({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <link rel="preload" href={displayFont} as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />

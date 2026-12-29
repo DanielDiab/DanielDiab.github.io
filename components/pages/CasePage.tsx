@@ -1,31 +1,23 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import PageLink from "@/components/PageLink";
 import PaletteDemo from "@/components/PaletteDemo";
 import Tour from "@/components/Tour";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import { profile, projects } from "@/lib/content";
 import PathLabel from "@/components/PathLabel";
 import JsonLd from "@/components/JsonLd";
+import type { Locale } from "@/lib/i18n/locales";
 import { caseImage, caseJsonLd, shareMetadata } from "@/lib/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 
-type Params = { slug: string };
-
-export function generateStaticParams(): Params[] {
-  return projects.map((p) => ({ slug: p.slug }));
-}
-
-export const dynamicParams = false;
-
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { slug } = await params;
+export function caseMetadata(locale: Locale, slug: string): Metadata {
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
   // same text as the <title> (the layout's template adds the name) and the page's own summary
   const title = `${p.name} | ${profile.name}`;
-  return { title: p.name, description: p.summary, ...shareMetadata({ title, description: p.summary, path: `/work/${p.slug}/`, type: "article", image: caseImage(p) }) };
+  return { title: p.name, description: p.summary, ...shareMetadata({ title, description: p.summary, locale, page: `work/${p.slug}`, type: "article", image: caseImage(p) }) };
 }
 
 // Size a display title so it fits two lines: limited by total length and by its longest word.
@@ -35,8 +27,7 @@ const fit = (s: string) => {
   return { fontSize: `min(var(--s-display), ${vw.toFixed(2)}vw)` } as React.CSSProperties;
 };
 
-export default async function CaseStudy({ params }: { params: Promise<Params> }) {
-  const { slug } = await params;
+export default function CasePage({ locale, slug }: { locale: Locale; slug: string }) {
   const i = projects.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const p = projects[i];
@@ -45,8 +36,8 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
 
   return (
     <>
-    <JsonLd data={caseJsonLd(p)} />
-    <Nav />
+    <JsonLd data={caseJsonLd(locale, p)} />
+    <Nav locale={locale} />
     <article>
       <header className="case-hero field-indigo" data-reveal>
         <h1 className="display hero-load" style={fit(p.name)}>{p.name}</h1>
@@ -131,17 +122,17 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
       </section>
 
       <div className="case-end field-ink">
-        <Link href={`/work/${next.slug}/`} className="next-case">
+        <PageLink locale={locale} page={`work/${next.slug}`} className="next-case">
           <span className="display" style={fit(next.name)}>{next.name}</span>
           <p>Next case study</p>
-        </Link>
+        </PageLink>
         <p className="case-end-acts">
           <a className="btn btn-light" href={`mailto:${profile.email}?subject=Hello%20Daniel`}>Email me</a>
           <a className="btn" href={profile.resume} download>Résumé (PDF)</a>
         </p>
       </div>
     </article>
-    <Footer />
+    <Footer locale={locale} />
     </>
   );
 }

@@ -6,6 +6,13 @@ export const COUNTER = "https://danielporfolio.goatcounter.com/count";
 let ref = "";
 export const refCode = () => ref;
 
+/** The same address with the code added, for links that load a new document (another language) and would lose it. */
+export function withRef(href: string) {
+  if (!ref) return href;
+  const [path, hash] = href.split("#");
+  return `${path}?ref=${ref}${hash ? `#${hash}` : ""}`;
+}
+
 /** Reads ?ref= once on arrival. A code that isn't 1-20 letters, digits, "-" or "_" is dropped from the address,
  *  because the counter's script also sends the address's query. */
 export function readRef() {
