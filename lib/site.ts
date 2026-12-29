@@ -3,16 +3,18 @@
 import type { Metadata, Viewport } from "next";
 import { getContent, type Project } from "./content";
 import { fill } from "./i18n/format";
-import { pathIn, type Locale, type PageId } from "./i18n/locales";
+import { existsIn, languagesOf, LOCALES, SITE_URL, urlOf, type Locale, type PageId } from "./i18n/locales";
 import { CHAPTER_NAME, profile } from "./profile";
 
-export const SITE_URL = "https://danieldiab.github.io";
 
 const siteText = (locale: Locale) => getContent(locale).t.common.site;
 
-// public/og.png is drawn from scripts/og-image.html; it is static because the site is a static export.
+const alternatesOf = (locale: Locale, page: PageId) => ({ canonical: urlOf(locale, page), languages: languagesOf(page) });
+
+// public/og.png is drawn from scripts/og-image.html, and the Spanish ones from the same drawings (scripts/og-cases.mjs es);
+// they are static because the site is a static export.
 const homeImage = (locale: Locale) => ({
-  url: `${SITE_URL}/og.png`,
+  url: `${SITE_URL}${locale === "en" ? "/og.png" : `/og/${locale}/home.png`}`,
   width: 1200,
   height: 630,
   alt: siteText(locale).shareAlt,
@@ -20,7 +22,7 @@ const homeImage = (locale: Locale) => ({
 
 /** The share image of one case study, drawn by scripts/og-cases.mjs into public/og/. */
 const caseImage = (locale: Locale, p: Project) => ({
-  url: `${SITE_URL}/og/${p.slug}.jpg`,
+  url: `${SITE_URL}/og/${locale === "en" ? "" : `${locale}/`}${p.slug}.jpg`,
   width: 1200,
   height: 630,
   alt: fill(getContent(locale).t.casePage.shareAlt, { name: p.name, kind: p.kind }),
@@ -30,10 +32,11 @@ const OG_LOCALE: Record<Locale, string> = { en: "en_US", es: "es_CO" };
 
 /** Canonical link, Open Graph and Twitter tags for one page. */
 export function shareMetadata({ locale, page, title, description, type = "website", image = homeImage(locale) }: { locale: Locale; page: PageId; title: string; description: string; type?: "website" | "article"; image?: ReturnType<typeof homeImage> }): Metadata {
-  const url = `${SITE_URL}${pathIn(locale, page)}`;
+  const url = urlOf(locale, page);
+  const others = LOCALES.filter((l) => l !== locale && existsIn(l, page)).map((l) => OG_LOCALE[l]);
   return {
-    alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: profile.name, type, locale: OG_LOCALE[locale], images: [image] },
+    alternates: alternatesOf(locale, page),
+    openGraph: { title, description, url, siteName: profile.name, type, locale: OG_LOCALE[locale], alternateLocale: others, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [{ url: image.url, alt: image.alt }] },
   };
 }
@@ -51,7 +54,7 @@ export const layoutMetadata = (locale: Locale, { title, description } = siteText
   referrer: "strict-origin-when-cross-origin",
 });
 
-export const homeMetadata = (locale: Locale): Metadata => ({ alternates: { canonical: `${SITE_URL}${pathIn(locale, "home")}` } });
+export const homeMetadata = (locale: Locale): Metadata => ({ alternates: alternatesOf(locale, "home") });
 
 export function caseMetadata(locale: Locale, slug: string): Metadata {
   const p = getContent(locale).projects.find((x) => x.slug === slug);
@@ -72,7 +75,8 @@ const PERSON_ID = `${SITE_URL}/#person`;
 export const profileJsonLd = (locale: Locale) => ({
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  url: `${SITE_URL}${pathIn(locale, "home")}`,
+  url: urlOf(locale, "home"),
+  inLanguage: locale,
   name: siteText(locale).title,
   mainEntity: {
     "@type": "Person",
@@ -96,7 +100,7 @@ export const caseJsonLd = (locale: Locale, p: Project) => ({
   "@type": "Article",
   headline: `${p.name}: ${p.kind}`,
   description: p.summary,
-  url: `${SITE_URL}${pathIn(locale, p.page)}`,
+  url: urlOf(locale, p.page),
   image: caseImage(locale, p).url,
   inLanguage: locale,
   author: { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: `${SITE_URL}/` },

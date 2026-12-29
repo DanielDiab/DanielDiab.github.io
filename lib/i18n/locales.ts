@@ -17,3 +17,13 @@ export const pathIn = (locale: Locale, page: PageId) => `${locale === "en" ? "" 
 
 /** Where a link from this language leads: the same language if the page has it, English if it doesn't. */
 export const linkTo = (locale: Locale, page: PageId) => pathIn(existsIn(locale, page) ? locale : "en", page);
+
+export const SITE_URL = "https://danieldiab.github.io";
+export const urlOf = (locale: Locale, page: PageId) => `${SITE_URL}${pathIn(locale, page)}`;
+
+/** The page's address in each language it exists in, for hreflang and the sitemap. English is the default for any
+ *  other language. A page that only exists in English names no alternatives. */
+export function languagesOf(page: PageId) {
+  if (!LOCALES.every((l) => existsIn(l, page))) return undefined;
+  return { ...Object.fromEntries(LOCALES.map((l) => [l, urlOf(l, page)])), "x-default": urlOf("en", page) };
+}

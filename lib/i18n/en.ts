@@ -28,6 +28,8 @@ export const en = {
     site: {
       title: "Daniel Diab, AI Engineer: agents, RAG and evaluation",
       description: "I build AI agents you can audit: evaluation gates, guardrails, tracing and cost control. Bogotá, Colombia.",
+      // the line on the picture shown when the site is shared (scripts/og-image.html)
+      shareLine: "Agents · RAG · Evaluation",
       shareAlt: "Daniel Diab, AI Engineer. Agents, RAG and evaluation. danieldiab.github.io",
     },
     // The IEEE Computer Society Uniandes chapter Daniel leads, from his CV and LinkedIn.

@@ -18,7 +18,7 @@ Personal portfolio of Daniel Diab, built with Next.js (static export) and deploy
 - **Case studies** at `/work/[slug]/`, one per project in `lib/content.ts`. Each opens with a short Problem, What I built
   and Result block (`brief`) and has its own share tags and image.
 - **Share preview and search:** `public/og.png` for the home page (drawn from `scripts/og-image.html`) and
-  `public/og/<slug>.jpg` for each case study (`node scripts/og-cases.mjs`), favicons in `app/`,
+  `public/og/<slug>.jpg` for each case study (`node scripts/og-cases.mjs`; the Spanish ones, `public/og/es/`, with `node scripts/og-cases.mjs es`), favicons in `app/`,
   and `sitemap.xml` and `robots.txt` generated at build time. Site title and description are `common.site` in the text files.
 - **Résumé:** `public/Daniel_Diab_Resume.pdf`, linked from the hero, the header, the phone menu and Contact.
 - **GitHub section** in the room's list panel, fetched from the GitHub API at build time. Coursework repos are hidden by the pattern in `lib/github.ts`.
@@ -47,7 +47,9 @@ English is at the root and keeps its addresses; Spanish is under `/es/`. Each ha
 `<html lang>` is right in the exported files, and both render the pages in `components/pages/`. The EN / ES button in both headers
 (`components/LangSwitch.tsx`) is a plain link to the same page in the other language; with script it keeps the section and the `?ref=`
 code. The choice is remembered in the browser and used in one place only: the root opens in Spanish for whoever chose Spanish
-(`lib/i18n/preference.ts`). Nothing redirects by the browser's language. GitHub Pages serves a single 404 for the
+(`lib/i18n/preference.ts`). Nothing redirects by the browser's language.
+`lib/site.ts` gives each page its canonical link, `hreflang`, Open Graph tags and place in the sitemap; only pages that exist in both
+languages name each other. GitHub Pages serves a single 404 for the
 whole site, `app/global-not-found.tsx`.
 
 ## Security

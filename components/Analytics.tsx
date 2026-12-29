@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { COUNTER, readRef, refCode, track } from "@/lib/analytics";
 import { alreadyCounted } from "@/lib/reload";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/i18n/locales";
 
 /** The name a link is counted under. */
 function nameOf(a: HTMLAnchorElement) {

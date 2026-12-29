@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { figures, problems } from "../lib/i18n/check.ts";
 import { en } from "../lib/i18n/en.ts";
 import { es } from "../lib/i18n/es.ts";
-import { existsIn, linkTo, pathIn, TRANSLATED, type PageId } from "../lib/i18n/locales.ts";
+import { existsIn, languagesOf, linkTo, pathIn, TRANSLATED, type PageId } from "../lib/i18n/locales.ts";
 import { rootScript } from "../lib/i18n/preference.ts";
 
 const pages: PageId[] = ["work/kith"];
@@ -51,4 +51,9 @@ test("the root follows the button, never the browser's language", () => {
   assert.equal(visit("en"), "stays");
   assert.equal(visit("es"), "/es/");
   assert.equal(visit("es", "?ref=cv#ask"), "/es/?ref=cv#ask");
+});
+
+test("only pages in both languages name each other", () => {
+  assert.deepEqual(languagesOf("work/kith"), { en: "https://danieldiab.github.io/work/kith/", es: "https://danieldiab.github.io/es/work/kith/", "x-default": "https://danieldiab.github.io/work/kith/" });
+  assert.equal(languagesOf("work/senecareader"), undefined);
 });
