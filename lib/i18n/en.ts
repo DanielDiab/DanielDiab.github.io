@@ -318,7 +318,10 @@ export const en = {
       context: "Prototype, applied to an energy retailer",
       status: "Open source",
       summary: "A platform where LLM agents are declared as versioned YAML manifests and must pass an evaluation gate (a set of tests) before they can be published. Runs fully local on Ollama.",
-      highlight: { text: "The billing agent passes every case in its own suite." },
+      highlight: {
+        text: "The billing agent passes every case in its own suite.",
+        note: "An evaluation gate is a set of tests: an agent that fails them isn’t published.",
+      },
     },
     botville: {
       kind: "Pixel-art office for your coding agents",
@@ -396,7 +399,7 @@ export const en = {
       brief: {
         problem: "Anyone who can send you a calendar invite can write instructions your assistant will read, and a small on-device model answers with confidence and gets it wrong.",
         built: "An agent for Mac and iPhone over Calendar, Reminders and Contacts: one gate for every path to the data, answers checked against tool results, and no change written until you confirm it.",
-        result: "Quality suite from 6/10 to 11/11 and red-team 6/6 with 0 writes executed, on real models with nothing leaving the Mac, at $0. Red-teaming means attacking the agent on purpose to see if it gives in.",
+        result: "Quality suite from 6/10 to 11/11 and red-team (attacks made on purpose) 6/6 with 0 writes executed, on real models with nothing leaving the Mac, at $0.",
         note: KITH_SAMPLE,
       },
       problem: "Anyone who can send you a calendar invite can write into your calendar, and an assistant that reads it reads their instructions too. A small on-device model also answers with confidence and gets it wrong: a meeting at the wrong hour, a conflict it doesn't notice. I wanted an assistant over personal data where every path to the data is gated, every answer is checked against what the tools returned, and nothing is written until the person says yes.",
@@ -457,7 +460,7 @@ export const en = {
       brief: {
         problem: "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs.",
         built: "A platform where agents are versioned YAML manifests that must pass an evaluation gate before they can be published, with six MCP servers and one LangGraph runtime. MCP is the open standard agents use to reach tools and data.",
-        result: "In the full gate run of December 24, 2026, three agents passed. Billing got 15/15 on its own suite and internal procedures 7/7, both with red-team 3/3 and the poisoned document 1/1. The procedures agent cost US$0.0007 per conversation, a reference price: it runs locally on Ollama. Red-teaming means attacking the agent on purpose to see if it gives in.",
+        result: "In the full gate run of December 24, 2026, three agents passed. Billing got 15/15 on its own suite and internal procedures 7/7, both with red-team (attacks made on purpose) 3/3 and the poisoned document 1/1. The procedures agent cost US$0.0007 per conversation, a reference price: it runs locally on Ollama.",
         note: "The gate rejected a fourth, ventas-resumen-de-llamadas: it failed the pasted-text test, 0/1.",
       },
       problem: "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs. Charter makes the agent a piece of configuration instead of code, so those answers come for free.",

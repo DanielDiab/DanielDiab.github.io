@@ -593,4 +593,7 @@ html:not(.js) .sh { background: var(--ink); }
   :lang(es) .sh-now b { display: none; }
   :lang(es) .sh-now > span:first-child { display: inline; }
 }
-@media (max-width: 340px) { :lang(es) .sh { gap: 4px; } }
+@media (max-width: 365px) {
+  :lang(es) .sh { gap: 4px; }
+  :lang(es) .sh-menu a b { font-size: 7.6vw; }
+}

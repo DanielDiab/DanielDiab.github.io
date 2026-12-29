@@ -21,7 +21,7 @@ function Charter({ t: { charter: t } }: { t: Drawings }) {
       <rect x="270" y="192" width="50" height="16" fill={C.ink} />
       <polygon points="390,120 470,200 390,280 310,200" fill={C.mustard} />
       <text x="390" y="196" textAnchor="middle" fontFamily={F} fontWeight="900" fontStretch="150%" fontSize={t.gate.length > 5 ? 13 : 20} fill={C.ink}>{t.gate}</text>
-      <text x="390" y="220" textAnchor="middle" fontFamily={F} fontWeight="700" fontSize="14" fill={C.ink}>{t.security}</text>
+      <text x="390" y="220" textAnchor="middle" fontFamily={F} fontWeight="700" fontSize={t.security.length > 13 ? 12 : 14} fill={C.ink}>{t.security}</text>
       <rect x="470" y="192" width="30" height="16" fill={C.ink} />
       <rect x="500" y="150" width="70" height="100" fill={C.red} />
       <text x="535" y="206" textAnchor="middle" fontFamily={F} fontWeight="800" fontSize="13" fill={C.white}>{t.live}</text>

@@ -16,7 +16,7 @@ export type Doc = {
 
 const STOP = new Set(
   "a an the and or of to in on for with is are was were be been do does did what which who whom how why where when can could would should you your i me my we our it its this that these those about from at by as into have has had any some tell show give make get please".split(" ")
-    .concat("el la los las un una unos unas y o de del en con por para que cual como donde cuando es son fue ser tu tus mi mis me te se lo al su sus hay puedes puede".split(" "))
+    .concat("el la los las un una unos unas y o de del en con por para que cual como donde cuando es son fue ser tu tus mi mis me te se lo al su sus hay puedes puede contra".split(" "))
 );
 
 export function normalize(s: string): string {

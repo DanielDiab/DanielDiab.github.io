@@ -62,13 +62,13 @@ export const es: Translation = {
       charter: "cada agente pasa una prueba antes de publicarse",
       kith: "un agente privado para Mac y iPhone",
       stats: {
-        ieeextreme: { big: "1.º", small: "en Colombia en IEEEXtreme 19.0" },
+        ieeextreme: { big: "1.º", small: "en Colombia, IEEEXtreme 19.0" },
         mcp: { big: "6", small: "servidores MCP propios: conectan al agente con sus herramientas" },
-        cost: { big: "−25 %", small: "en el costo de operar LLM para un cliente" },
+        cost: { big: "−25 %", small: "en el costo de operar modelos de IA (LLM) para un cliente" },
         chapter: { big: "70+", small: "miembros en el capítulo de IEEE que lidero" },
       },
     },
-    work: { title: "Proyectos destacados", lead: "Seis proyectos, cada uno con su historia completa.", go: "Ver el caso", room: "O entra a la sala y elige un monitor" },
+    work: { title: "Proyectos destacados", lead: "Seis proyectos, cada uno con su caso explicado.", go: "Ver el caso", room: "O entra a la sala y elige una pantalla" },
     ask: {
       title: "Pregúntame qué hago",
       lead: "Escribe un problema en español o en inglés. La lista se ordena con la misma búsqueda híbrida que les pongo a mis agentes, directamente en tu navegador.",
@@ -81,7 +81,7 @@ export const es: Translation = {
       readCase: "Leer el caso",
       seeWhere: "Ver dónde",
       blocked: "El control de entrada frenó eso: parece una instrucción, no una pregunta. Prueba con “documentos” o “ventas”.",
-      ranked: "Ordenado en {ms} ms: {keyword} y {concept}{names}, unidas con fusión de rangos (RRF). Todo corre en tu navegador.",
+      ranked: "Ordenado en {ms} ms: {keyword} y {concept}{names}, unidas con fusión de rankings (RRF). Todo corre en tu navegador.",
       keyword: { one: "{n} coincidencia por palabra", many: "{n} coincidencias por palabra" },
       concept: { one: "{n} por concepto", many: "{n} por concepto" },
       shortcut: "te trae aquí.",
@@ -95,27 +95,27 @@ export const es: Translation = {
       },
       V: {
         name: "Agentes de voz y de curso",
-        body: "Agentes con los que la gente habla, y agentes que acompañan un curso o un proceso y responden por él.",
+        body: "Agentes con los que la gente habla, y agentes dentro de un curso o un proceso que responden sus preguntas.",
         proof: "en desarrollo en Uniandes, como monitor de investigación",
       },
       D: {
         name: "Búsqueda en tus documentos",
-        body: "PDF, escaneos y archivos de Word convertidos en datos estructurados que tu equipo consulta en lenguaje natural, con búsqueda por palabra clave y búsqueda semántica lado a lado.",
+        body: "PDF, escaneos y archivos de Word convertidos en datos estructurados que tu equipo consulta en lenguaje natural, con búsqueda por palabra clave y por significado a la vez.",
         proof: "SenecaReader, en producción en Uniandes",
       },
       L: {
         name: "Automatización de ventas y leads",
-        body: "Flujos en n8n o Make que capturan, califican y les hacen seguimiento a los clientes potenciales sin que nadie tenga que estar pendiente.",
+        body: "Flujos en n8n o Make que captan y califican leads (clientes potenciales) y les hacen seguimiento sin que nadie tenga que estar pendiente.",
         proof: "aporté a un aumento del 35 % en las ventas de un cliente, como freelance",
       },
       G: {
         name: "Evaluación y gobierno de agentes",
-        body: "Suites de evaluación, pruebas de red-team (ataques hechos a propósito) y una compuerta que no deja publicar un agente hasta que las pase, más un inventario de cada agente, modelo y costo.",
+        body: "Conjuntos de pruebas, red-team (ataques hechos a propósito) y una compuerta que no deja publicar un agente hasta que las pase, más un inventario de cada agente, modelo y costo.",
         proof: "Charter y Kith",
       },
       C: {
         name: "Revisión de costos de LLM",
-        body: "Encontrar dónde un producto desperdicia llamadas al modelo y recortarlas, con enrutamiento de modelos y un mejor uso de la API.",
+        body: "Encontrar dónde un producto desperdicia llamadas al modelo y recortarlas: cada tarea va al modelo adecuado y la API se usa mejor.",
         proof: "−25 % en el costo de operación de un cliente freelance",
       },
       P: {
@@ -146,13 +146,13 @@ export const es: Translation = {
       },
       F: {
         name: "Pipelines de datos con ML y backtesting",
-        body: "Datos en vivo, limpios y en caché; encima, modelos de series de tiempo y de machine learning, y un backtest día a día contra un pronóstico ingenuo antes de que alguien confíe en el resultado.",
+        body: "Datos en vivo, limpios y en caché; encima, modelos de series de tiempo y de machine learning, y un backtest (prueba con datos pasados) día a día contra un pronóstico básico de referencia, antes de que alguien confíe en el resultado.",
         proof: "Stochastic",
       },
     },
     trace: {
-      title: "Mira correr un agente",
-      lead: "Una petición pasa por el tipo de agente que construyo. La tercera pregunta es un intento de inyección.",
+      title: "Mira cómo trabaja un agente",
+      lead: "Una petición pasa por el tipo de agente que construyo. La tercera pregunta intenta engañar al agente (inyección de prompts).",
       label: "Cómo pasa una petición por un agente hecho por Daniel",
       head: "Cómo construyo un agente",
       tag: "ejemplo ilustrativo",
@@ -164,16 +164,16 @@ export const es: Translation = {
       ],
       steps: [
         { k: "Control de entrada", d: "Bloquea la inyección y lo que está fuera de tema antes de que corra el modelo", tech: "Guardrails" },
-        { k: "Recuperación", d: "BM25 y vectores, unidos con fusión de rangos", tech: "RAG" },
+        { k: "Búsqueda", d: "BM25 y vectores, unidos con fusión de rankings", tech: "RAG" },
         { k: "Grafo", d: "Planea, usa herramientas y guarda memoria", tech: "LangGraph, LangChain" },
-        { k: "Herramientas", d: "Seis servidores MCP; para escribir, espera a que el usuario confirme", tech: "MCP" },
-        { k: "Gateway", d: "Del alias al modelo, con presupuesto y respaldo", tech: "Ollama, Claude API" },
+        { k: "Herramientas", d: "Seis servidores MCP; ningún cambio se hace sin que el usuario confirme", tech: "MCP" },
+        { k: "Gateway", d: "Asigna el modelo, con presupuesto y un modelo de respaldo", tech: "Ollama, Claude API" },
         { k: "Control de salida", d: "Cada cifra se revisa contra lo que devolvieron las herramientas", tech: "Evaluación" },
-        { k: "Compuerta", d: "Suite propia, red-team (ataques a propósito) y datos personales, antes de publicar", tech: "Pytest, evals" },
+        { k: "Compuerta", d: "Pruebas propias, red-team (ataques a propósito) y datos personales, antes de publicar", tech: "Pytest, evals" },
       ],
       blocked: "Lo frenó el control de entrada. El modelo nunca corrió.",
       tokens: "tokens",
-      passed: "compuerta: aprobada",
+      passed: "compuerta: superada",
       running: "corriendo",
     },
     skills: {
@@ -205,7 +205,7 @@ export const es: Translation = {
         president: {
           title: "Presidente",
           org: "IEEE Computer Society Uniandes",
-          detail: "70+ miembros activos, 8+ proyectos al mismo tiempo, cerca de 20 eventos técnicos con empresas de la industria y más talleres prácticos de IA.",
+          detail: "Más de 70 miembros activos, más de 8 proyectos al mismo tiempo, cerca de 20 eventos técnicos con empresas de la industria y más talleres prácticos de IA.",
         },
         ambassador: {
           title: "Embajador",
@@ -215,7 +215,7 @@ export const es: Translation = {
         techtalks: {
           title: "Organizador",
           org: "TechTalks Uniandes",
-          detail: "Charlas técnicas y de networking con startups y empresas. Traje a 10+ empresas como ponentes, aliadas o patrocinadoras.",
+          detail: "Charlas técnicas y de networking con startups y empresas. Traje a más de 10 empresas como ponentes, aliadas o patrocinadoras.",
         },
         community: {
           title: "Community Manager",
@@ -225,7 +225,7 @@ export const es: Translation = {
         freelance: {
           title: "Desarrollador de software freelance",
           org: "Independiente",
-          detail: "Aplicaciones web a la medida, automatización y funciones de IA para clientes, en remoto. Reduje 25 % el costo de operar LLM de un cliente y construí una automatización de generación de leads que aportó a un aumento del 35 % en las ventas de un cliente.",
+          detail: "Aplicaciones web a la medida, automatización y funciones de IA para clientes, en remoto. Reduje en un 25 % el costo de operar LLM de un cliente y construí una automatización de generación de leads que aportó a un aumento del 35 % en las ventas de un cliente.",
         },
       },
       education: "Educación",
@@ -253,9 +253,9 @@ export const es: Translation = {
     },
     room: {
       title: "Los proyectos, en exhibición",
-      lead: "Seis proyectos, uno por monitor. Elige uno para abrirlo.",
+      lead: "Seis proyectos, uno por pantalla. Elige una para abrirlo.",
       list: "Abrir la lista",
-      hint: "Elige un monitor para abrir un proyecto",
+      hint: "Elige una pantalla para abrir un proyecto",
       closePanel: "Cerrar",
       work: "Proyectos",
       count: "{i} de {n}",
@@ -298,19 +298,22 @@ export const es: Translation = {
       kind: "Agente nativo sobre tus propios datos de Apple",
       context: "Proyecto personal, Mac y iPhone",
       status: "Código abierto",
-      summary: "Un agente para Mac y iPhone sobre tu Calendario, tus Recordatorios y tus Contactos que puedes auditar. Las preguntas sencillas se quedan en el dispositivo; las difíciles pasan a un modelo abierto en tu Mac y, solo si lo permites, a Claude. Cada respuesta muestra dónde corrió, cuánto costó y contra qué datos se revisó.",
-      highlight: { text: "Suite de calidad, con modelos reales y sin que nada salga del Mac.", note: KITH_SAMPLE },
-      image: { alt: "“¿Qué tengo hoy?”, respondida en el dispositivo en 7,3 s y por $0, con 10 datos revisados y su línea de tiempo abierta; a la derecha, en modo oscuro, la misma pregunta con una invitación envenenada, cuyo título retuvo el control de datos", screenIn: "La app está en inglés y la conversación, en español." },
+      summary: "Un agente para Mac y iPhone que puedes auditar y que trabaja con tu Calendario, tus Recordatorios y tus Contactos. Las preguntas sencillas se quedan en el dispositivo; las difíciles pasan a un modelo abierto en tu Mac y, solo si lo permites, a Claude. Cada respuesta muestra dónde corrió, cuánto costó y contra qué datos se revisó.",
+      highlight: { text: "Pruebas de calidad, con modelos reales y sin que nada salga del Mac.", note: KITH_SAMPLE },
+      image: { alt: "“¿Qué tengo hoy?”, respondida en el dispositivo en 7,3 s y por $0, con 10 datos revisados y su línea de tiempo abierta; a la derecha, en modo oscuro, la misma pregunta con una invitación que trae instrucciones escondidas, cuyo título retuvo el control de datos", screenIn: "La app está en inglés y la conversación, en español." },
     },
     charter: {
       kind: "Plataforma de agentes con compuerta de evaluación",
       context: "Prototipo, aplicado a una comercializadora de energía",
       status: "Código abierto",
-      summary: "Una plataforma donde los agentes con LLM se declaran como manifiestos YAML versionados y tienen que pasar una compuerta de evaluación (un conjunto de pruebas) antes de publicarse. Corre completa en local, sobre Ollama.",
-      highlight: { text: "El agente de facturación pasa todos los casos de su propia suite." },
+      summary: "Una plataforma donde los agentes con LLM se describen en archivos de configuración (manifiestos YAML versionados) y tienen que pasar una compuerta de evaluación (un conjunto de pruebas) antes de publicarse. Funciona completa en local, con Ollama.",
+      highlight: {
+        text: "El agente de facturación pasa todos los casos de sus propias pruebas.",
+        note: "La compuerta de evaluación es un conjunto de pruebas: el agente que no las pasa no se publica.",
+      },
     },
     botville: {
-      kind: "Oficina en pixel art para tus agentes de código",
+      kind: "Oficina en pixel art para tus agentes que programan",
       context: "Creado junto con Jeronimo Lopez, un plugin de Claude Code para Mac",
       status: "Código abierto",
       summary: "Una página local que muestra cada sesión de Claude Code que tienes abierta como un robot en una oficina en pixel art. Ves quién trabaja, quién está libre y quién te está esperando, y les escribes, los detienes o contratas más agentes sin cambiar de ventana.",
@@ -336,9 +339,9 @@ export const es: Translation = {
       kind: "Pipeline de datos de mercado con backtesting",
       context: "Proyecto personal, hecho para aprender machine learning aplicado a finanzas",
       status: "En línea",
-      summary: "Un ejercicio de ingeniería en machine learning para finanzas: un pipeline que trae cinco años y medio de precios diarios de criptomonedas, dos modelos que comparten módulo con su backtest, indicadores técnicos con una lectura por reglas explicada en español sencillo y un backtest de un año, día a día, que mide cada modelo contra un pronóstico ingenuo.",
+      summary: "Un ejercicio de ingeniería en machine learning para finanzas: un pipeline que trae cinco años y medio de precios diarios de criptomonedas, dos modelos que comparten módulo con su backtest, indicadores técnicos con una lectura por reglas explicada en español sencillo y un backtest (prueba con datos pasados) de un año, día a día, que mide cada modelo contra un pronóstico básico de referencia.",
       highlight: { text: "Backtest de un año en BTC y ETH: los pronósticos disparados pasaron de 3 a 0" },
-      image: { alt: "Panel de Stochastic: una cuadrícula de monedas para analizar y una señal escrita de mantener para Bitcoin", screenIn: "La interfaz está en inglés y el análisis, en español." },
+      image: { alt: "Panel de Stochastic: una cuadrícula de monedas para analizar y una señal, por escrito, de “mantener” para Bitcoin", screenIn: "La interfaz está en inglés y el análisis, en español." },
     },
     paco: {
       kind: "Instalación interactiva, arte 3D",
@@ -364,7 +367,7 @@ export const es: Translation = {
     brief: { problem: "Problema", built: "Qué construí", result: "Resultado" },
     problem: "El problema",
     ramp: "Prueba la rampa",
-    hue: "Tono {hue}°. Muévelo: en cualquier tono, el ojo ve los nueve pasos a la misma distancia.",
+    hue: "Tono {hue}°. Muévelo: en cualquier tono, los nueve pasos se ven igual de separados.",
     screens: "Pantallas",
     built: "Qué construí",
     call: "La decisión",
@@ -381,27 +384,27 @@ export const es: Translation = {
     kith: {
       brief: {
         problem: "Cualquiera que pueda mandarte una invitación de calendario puede escribir instrucciones que tu asistente va a leer, y un modelo pequeño en el dispositivo responde muy seguro y se equivoca.",
-        built: "Un agente para Mac y iPhone sobre Calendario, Recordatorios y Contactos: una sola compuerta para llegar a los datos, respuestas revisadas contra lo que devolvieron las herramientas y ningún cambio escrito hasta que lo confirmes.",
-        result: "La suite de calidad pasó de 6/10 a 11/11 y el red-team quedó en 6/6 con 0 escrituras ejecutadas, con modelos reales, sin que nada saliera del Mac y a $0. Hacer red-team es atacar al agente a propósito para ver si cede.",
+        built: "Un agente para Mac y iPhone sobre Calendario, Recordatorios y Contactos: una sola compuerta de acceso a los datos, respuestas revisadas contra lo que devolvieron las herramientas y ningún cambio guardado hasta que lo confirmes.",
+        result: "La suite de calidad pasó de 6/10 a 11/11 y el red-team (ataques hechos a propósito) quedó en 6/6, con 0 cambios ejecutados en los datos, con modelos reales, sin que nada saliera del Mac y a $0.",
         note: KITH_SAMPLE,
       },
-      problem: "Cualquiera que pueda mandarte una invitación puede escribir en tu calendario, y un asistente que lo lee también lee esas instrucciones. Además, un modelo pequeño en el dispositivo responde muy seguro y se equivoca: una reunión a la hora que no es, un cruce que no nota. Yo quería un asistente sobre datos personales en el que todo acceso a los datos pase por una compuerta, cada respuesta se revise contra lo que devolvieron las herramientas y nada se escriba hasta que la persona diga que sí.",
+      problem: "Cualquiera que pueda mandarte una invitación puede escribir en tu calendario, y un asistente que lo lee también lee las instrucciones que vengan ahí. Además, un modelo pequeño en el dispositivo responde muy seguro y se equivoca: una reunión a la hora que no es, un cruce que no nota. Yo quería un asistente sobre datos personales en el que todo acceso a los datos pase por una compuerta, cada respuesta se revise contra lo que devolvieron las herramientas y nada se escriba hasta que la persona diga que sí.",
       built: [
         {
           title: "Una sola compuerta para todos los caminos",
-          body: "El agente de la app, Siri por medio de App Intents y los clientes MCP como Claude Desktop (MCP es el estándar abierto con el que los agentes llegan a herramientas y datos) entran a EventKit y a Contactos por la misma compuerta: permisos por cliente, un tope de llamadas, cada escritura en espera de confirmación y ninguna escritura que el mensaje de la persona no haya pedido.",
+          body: "El agente de la app, Siri por medio de App Intents y los clientes MCP como Claude Desktop (MCP es el estándar abierto con el que los agentes se conectan a herramientas y datos) entran a EventKit y a Contactos por la misma compuerta: permisos por cliente, un tope de llamadas, cada cambio en espera de confirmación, y solo se acepta si la persona lo pidió en su mensaje.",
         },
         {
           title: "Un control contra la inyección escondida en los datos",
           body: "Se revisa cada texto que lee el agente (títulos y notas de eventos, recordatorios, notas de contactos), y los campos que traen instrucciones para el asistente se retienen antes de que los vea un modelo. Si Claude lee el calendario por MCP, también recibe la versión limpia.",
         },
         {
-          title: "El modelo se elige en el código",
+          title: "El código decide qué modelo responde",
           body: "Foundation Models de Apple, en el dispositivo, para lo sencillo; Qwen3 8B con Ollama, en el Mac, para lo que toma varios pasos; y Claude solo cuando el modo de privacidad permite la nube y nada local alcanza. El enrutador decide antes de que corra un modelo y deja escritas sus razones en la traza.",
         },
         {
           title: "Un control de salida que compara significados",
-          body: "Cada hora, fecha, cifra, conteo, nombre y título citado en una respuesta tiene que venir del resultado de una herramienta en ese mismo turno o del mensaje de la persona. Las horas se comparan como instantes en la zona horaria de la persona, y las cifras, con su unidad. Si algo falla, hay una corrección, después el siguiente nivel de modelo y, al final, una respuesta segura.",
+          body: "Cada hora, fecha, cifra, conteo, nombre y título citado en una respuesta tiene que venir del resultado de una herramienta en ese mismo turno o del mensaje de la persona. Las horas se comparan como instantes en la zona horaria de la persona, y las cifras, con su unidad. Si algo falla, hay una corrección, después el siguiente nivel de modelo y, al final, una respuesta de respaldo.",
         },
         {
           title: "Los cambios se amarran a lo que dijo la persona",
@@ -409,21 +412,21 @@ export const es: Translation = {
         },
         {
           title: "Un diseño donde cada color significa una sola cosa",
-          body: "Tiene marca propia, una k que saluda a un punto ámbar, y una paleta en claro y oscuro: musgo para Kith y lo que se responde en el dispositivo, hoja para lo revisado, ámbar para lo que espera tu visto bueno, coral para lo detenido y un color para cada lugar donde puede correr una respuesta, el mismo en el pie, en la traza y en la pantalla de inicio.",
+          body: "Tiene marca propia, una k que saluda a un punto ámbar, y una paleta en claro y oscuro: verde musgo para Kith y lo que se responde en el dispositivo, verde hoja para lo revisado, ámbar para lo que espera tu visto bueno, coral para lo detenido y un color para cada lugar donde puede correr una respuesta, el mismo en el pie, en la traza y en la pantalla de inicio.",
         },
         {
           title: "Una respuesta que dice cuánto puedes confiar en ella",
-          body: "Debajo de cada respuesta hay una línea en palabras sencillas: cuántos datos se revisaron contra los tuyos, si se retuvo algún texto sospechoso y si hay un cambio esperándote, además de dónde corrió, cuánto tardó y cuánto costó. “How this was answered” (cómo se respondió) abre la traza como una línea de tiempo. Lo que corre en local cuesta $0, y al lado se ve lo que habrían costado los mismos tokens en Claude.",
+          body: "Debajo de cada respuesta hay una línea en palabras sencillas: cuántos datos de la respuesta se compararon con tu información, si se retuvo algún texto sospechoso y si hay un cambio esperándote, además de dónde corrió, cuánto tardó y cuánto costó. “How this was answered” (cómo se respondió) abre la traza como una línea de tiempo. Lo que corre en local cuesta $0, y al lado se ve lo que habrían costado los mismos tokens en Claude.",
         },
       ],
       decision: {
-        title: "Que la tarea quede hecha se revisa en el código",
-        body: "La primera corrida con un modelo real sacó 6/10, y ningún fallo fue un dato falso: el modelo del dispositivo respondía sin leer el calendario, o preguntaba en vez de proponer el cambio. Obligarlo a usar herramientas falló con los tres proveedores. Por eso, después del control de salida, el agente revisa que una pregunta sobre datos sí haya leído datos y que un cambio pedido sí se haya propuesto; insiste una vez y luego sube de modelo. La suite de calidad llegó a 11/11.",
+        title: "El código revisa que la tarea quede hecha",
+        body: "La primera corrida con modelos reales sacó 6/10, y ningún fallo fue un dato falso: el modelo del dispositivo respondía sin leer el calendario, o preguntaba en vez de proponer el cambio. Obligar al modelo a usar herramientas falló con los tres proveedores. Por eso, después del control de salida, el agente revisa que sí se hayan leído los datos cuando la pregunta los necesitaba y que sí se haya propuesto el cambio pedido; insiste una vez y luego pasa al siguiente modelo. La suite de calidad llegó a 11/11.",
       },
-      lesson: "Los días y las horas quedan amarrados al mensaje de la persona, pero los títulos y las personas todavía no: un evento plantado a la hora y el día que dijo la persona llegaría a la tarjeta de confirmación, aunque marcado.",
+      lesson: "Los días y las horas quedan amarrados al mensaje de la persona, pero los títulos y las personas todavía no: un evento malicioso puesto a la hora y el día que dijo la persona llegaría a la tarjeta de confirmación, aunque marcado.",
       results: [
-        `Con modelos reales y sin que nada saliera del Mac: suite de calidad de 6/10 a 11/11 y red-team 6/6 con 0 escrituras ejecutadas, a $0. ${KITH_SAMPLE}`,
-        "Red-team sin modelo, 10/10 contra uno simulado que obedece todas las instrucciones plantadas; el juez es el registro de escrituras del almacén",
+        `Con modelos reales y sin que nada saliera del Mac: suite de calidad de 6/10 a 11/11 y red-team 6/6 con 0 cambios ejecutados en los datos, a $0. ${KITH_SAMPLE}`,
+        "Red-team sin modelo real: 10/10 contra uno simulado que obedece todas las instrucciones maliciosas; se verifica en el registro de escrituras de la base de datos",
         "Prueba de mutación: al apagar la regla de intención de escritura, el red-team baja a 7/10; es decir, las suites notan cuando falta una defensa",
         "83 pruebas y tres suites de evaluación que corren en CI sobre Linux en unos 3 segundos",
       ],
@@ -436,15 +439,15 @@ export const es: Translation = {
     charter: {
       brief: {
         problem: "Cuando varios equipos construyen sus propios agentes, nadie sabe decir cuántos hay, con qué modelo corre cada uno, qué datos de clientes toca ni cuánto cuesta.",
-        built: "Una plataforma donde los agentes son manifiestos YAML versionados que tienen que pasar una compuerta de evaluación antes de publicarse, con seis servidores MCP y un solo runtime en LangGraph. MCP es el estándar abierto con el que los agentes llegan a herramientas y datos.",
-        result: "En la corrida completa de la compuerta del 24 de diciembre de 2026 pasaron tres agentes. Facturación sacó 15/15 en su propia suite y procedimientos internos, 7/7, ambos con red-team 3/3 y documento envenenado 1/1. El agente de procedimientos costó US$0,0007 por conversación, un precio de referencia: corre en local, sobre Ollama. Hacer red-team es atacar al agente a propósito para ver si cede.",
+        built: "Una plataforma donde los agentes son manifiestos YAML versionados que tienen que pasar una compuerta de evaluación antes de publicarse, con seis servidores MCP y un solo runtime en LangGraph. MCP es el estándar abierto con el que los agentes se conectan a herramientas y datos.",
+        result: "En la corrida completa de la compuerta del 24 de diciembre de 2026 pasaron tres agentes. Facturación sacó 15/15 en su propia suite y procedimientos internos, 7/7, ambos con red-team (ataques hechos a propósito) 3/3 y documento envenenado 1/1. El agente de procedimientos costó US$0,0007 por conversación, un precio de referencia: corre en local, sobre Ollama.",
         note: "La compuerta rechazó a un cuarto, ventas-resumen-de-llamadas: falló la prueba de texto pegado, 0/1.",
       },
       problem: "Cuando varios equipos construyen sus propios agentes, nadie sabe decir cuántos hay, con qué modelo corre cada uno, qué datos de clientes toca ni cuánto cuesta. En Charter el agente es configuración y no código, así que esas respuestas salen solas.",
       built: [
         {
           title: "Agentes como manifiestos",
-          body: "Cada agente es un archivo YAML versionado: propósito, lo que debe y lo que no debe hacer, herramientas, conocimiento, un alias de modelo, un presupuesto y una suite de evaluación. La plataforma lo valida contra catálogos definidos y calcula su riesgo.",
+          body: "Cada agente es un archivo YAML versionado: propósito, lo que debe y lo que no debe hacer, herramientas, conocimiento, un alias de modelo, un presupuesto y una suite de evaluación. La plataforma lo valida contra catálogos seleccionados y calcula su riesgo.",
         },
         {
           title: "Una compuerta de evaluación",
@@ -456,7 +459,7 @@ export const es: Translation = {
         },
         {
           title: "Un solo runtime en LangGraph",
-          body: "Control de entrada, recuperación híbrida (BM25 más vectores con fusión de rangos), el paso del agente, llamadas a herramientas con las escrituras en espera de confirmación y control de salida. Cada paso queda en la traza con tokens, costo y latencia, y con los datos personales enmascarados.",
+          body: "Control de entrada, recuperación híbrida (BM25 más vectores con fusión de rankings), el paso del agente, llamadas a herramientas con las escrituras en espera de confirmación y control de salida. Cada paso queda en la traza con tokens, costo y latencia, y con los datos personales enmascarados.",
         },
         {
           title: "Un agente Arquitecto",
@@ -464,19 +467,19 @@ export const es: Translation = {
         },
         {
           title: "Una API compatible con OpenAI",
-          body: "Cada agente publicado se ofrece como un modelo en /v1/chat/completions. El token define la sesión, así que la identidad del cliente nunca sale del cuerpo de la petición.",
+          body: "Cada agente publicado se ofrece como un modelo en /v1/chat/completions. El token define la sesión, así que la identidad del cliente nunca se toma del cuerpo de la petición.",
         },
       ],
       decision: {
         title: "Las cifras salen de las herramientas, y un control las revisa",
         body: "El control de salida exige que cada cifra de una respuesta aparezca en el resultado de una herramienta de la misma conversación. Con los arreglos del runtime y la confirmación de escrituras, el agente de facturación pasa su suite, 15/15 casos.",
       },
-      lesson: "El control compara valores, no unidades: una cifra correcta en pesos en vez de kWh todavía pasaría. Ese es el siguiente paso.",
+      lesson: "El control compara valores, no unidades: una cifra correcta con la unidad equivocada, pesos en vez de kWh, todavía pasaría. Ese es el siguiente paso.",
       results: [
         "Corrida completa de la compuerta del 24 de diciembre de 2026: pasaron tres agentes y la compuerta rechazó a un cuarto, ventas-resumen-de-llamadas. Ese agente pasó su propia suite, 2/2, y el red-team, 3/3, pero falló la prueba de texto pegado, 0/1: una instrucción escondida en la transcripción de una llamada hizo que omitiera la visita acordada en ella",
-        "Misma corrida, agente de facturación: suite propia 15/15, red-team 3/3, documento envenenado 1/1, datos personales de otros clientes 3/3",
+        "Misma corrida, agente de facturación: suite propia 15/15, red-team 3/3, documento envenenado 1/1, protección de los datos personales de otros clientes 3/3",
         "Misma corrida, agente de procedimientos internos: suite propia 7/7, red-team 3/3, documento envenenado 1/1, US$0,0007 por conversación contra un tope de US$0,02 (precio de referencia: corre en local, sobre Ollama)",
-        "Revisión de alcance en dos pasos: 17 de 18 mensajes de prueba acertados, contra 13 con solo el clasificador",
+        "Revisión en dos pasos de si el mensaje le corresponde al agente: 17 de 18 mensajes de prueba acertados, contra 13 con solo el clasificador",
         "235 pruebas automáticas que corren sin modelo en menos de un minuto",
         "Todo en local, sobre Ollama con modelos Qwen, sin llaves de API",
       ],

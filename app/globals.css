@@ -571,4 +571,16 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 
 /* Spanish titles and buttons are longer than the English ones. */
 :lang(es) .block h2 { font-size: clamp(1.75rem, 1rem + 2.1vw, 3rem); }
+@media (min-width: 901px) { :lang(es) .block h2 { font-size: min(1rem + 2.1vw, 3.3vw, 3rem); } }
 :lang(es) .case-end-acts { flex-wrap: wrap; }
+:lang(es) .cm-stats li > span { hyphens: auto; }
+@media (max-width: 520px) {
+  /* "Cerrar" sits beside this title */
+  :lang(es) .pp-all { font-size: 2rem; padding-right: 72px; }
+}
+@media (max-width: 365px) {
+  :lang(es) :is(.pl-go > span, .in-en, .btn) { white-space: normal; }
+  :lang(es) dd { hyphens: auto; }
+  :lang(es) .tc-steps li { grid-template-columns: 2.2em minmax(0, 1fr); }
+  :lang(es) .tc-steps .tc-tech { grid-column: 2; text-align: left; }
+}

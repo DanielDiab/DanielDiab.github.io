@@ -205,7 +205,7 @@ export default function Shell({
 
       <p className="hint" aria-live="polite">
         {hovered
-          ? <><span className="num">{String(hoveredIndex + 1).padStart(2, "0")}</span> {hovered.name}, {hovered.kind.toLowerCase()}</>
+          ? <><span className="num">{String(hoveredIndex + 1).padStart(2, "0")}</span> {hovered.name}, {hovered.kind.charAt(0).toLowerCase() + hovered.kind.slice(1)}</>
           : <>{t.hint}</>}
       </p>
 
@@ -214,7 +214,7 @@ export default function Shell({
         {pi >= 0 && <ProjectPanel locale={locale} inEnglish={inEnglish} t={t} drawings={drawings} p={projects[pi]} i={pi} total={shown} go={go} />}
         {open === "work" && (
           <div className="pp">
-            <h2 className="display pp-name">{t.work}</h2>
+            <h2 className="display pp-name pp-all">{t.work}</h2>
             <ol className="index">
               {projects.slice(0, shown).map((p, k) => (
                 <li key={p.slug}>

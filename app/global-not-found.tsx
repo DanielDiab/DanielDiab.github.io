@@ -8,7 +8,7 @@ import { layoutMetadata } from "@/lib/site";
 
 // GitHub Pages serves this one page for every missing address, in either language.
 export { viewport } from "@/lib/site";
-export const metadata: Metadata = layoutMetadata("en");
+export const metadata: Metadata = { ...layoutMetadata("en"), title: "Page not found, página no encontrada | Daniel Diab" };
 
 export default function NotFound() {
   return (
