@@ -8,5 +8,11 @@ const KEY = "lang";
 export const chooseLocale = (locale: Locale) => { try { localStorage.setItem(KEY, locale); } catch { /* storage is off: nothing to remember */ } };
 export const prefersSpanish = () => { try { return localStorage.getItem(KEY) === "es"; } catch { return false; } };
 
+
+// Going back to the root shows the page that was there: it doesn't count as opening the site.
+const WENT_BACK = `(performance.getEntriesByType("navigation")[0]||{}).type==="back_forward"`;
+
+export const wentBack = () => (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "back_forward";
+
 /** Runs while the English home page is still loading, so someone who chose Spanish doesn't see it first. */
-export const rootScript = `(function(){try{if(localStorage.getItem("${KEY}")==="es")location.replace("/es/"+location.search+location.hash)}catch(e){}})();`;
+export const rootScript = `(function(){try{if(localStorage.getItem("${KEY}")==="es"&&!(${WENT_BACK}))location.replace("/es/"+location.search+location.hash)}catch(e){}})();`;

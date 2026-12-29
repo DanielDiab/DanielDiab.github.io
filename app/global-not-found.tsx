@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Document from "@/components/Document";
+import KeepRef from "@/components/KeepRef";
 import Nav from "@/components/Nav";
 import PageLink from "@/components/PageLink";
 import { pathIn } from "@/lib/i18n/locales";
@@ -12,6 +13,7 @@ export const metadata: Metadata = layoutMetadata("en");
 export default function NotFound() {
   return (
     <Document locale="en">
+      <KeepRef>
       <Nav locale="en" page="home" />
       <section className="case-hero field-indigo" style={{ minHeight: "80svh" }}>
         <h1 className="display">Not in the corpus</h1>
@@ -23,6 +25,7 @@ export default function NotFound() {
           <div><PageLink locale="en" page="home" hash="#work" className="btn btn-ink">See the work</PageLink></div>
         </div>
       </section>
+      </KeepRef>
     </Document>
   );
 }

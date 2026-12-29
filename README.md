@@ -32,13 +32,14 @@ Photos and screenshots live in `public/img/`. Projects without screenshots use d
 
 What the site says is in one file per language, with the same shape: `lib/i18n/en.ts` and `lib/i18n/es.ts`.
 What doesn't change with the language (links, pictures, dates, order, search words, which projects each skill points to) is in
-`lib/content.ts`, said once. The components are the same for both languages and never contain text.
+`lib/content.ts`, said once. The components are the same for both languages and carry
+no text of their own (the 404, a single page for every address, is the exception: it is in English with a line in Spanish).
 
 - **Edit a text:** change it in `en.ts` and in `es.ts`.
 - **Translate a page:** write its texts in `es.ts` and add the page to `TRANSLATED` in `lib/i18n/locales.ts`. Until then it has no
   address under `/es/`, and the Spanish pages link to the English one.
 - **The check:** `npm run build` starts with `scripts/check-i18n.ts`. If a page marked as translated lacks a text, leaves one empty or
-  gives a figure that differs from English, the build stops and names it.
+  gives a figure that differs from English, the build stops and names it. It doesn't read figures written in words, nor their order.
 - Content no page shows today is in `lib/parked.ts`.
 
 ## Two languages
@@ -63,7 +64,7 @@ The workflow's actions are pinned to commits, and only the deploy job can publis
 After a deploy, a cached page can ask for a script chunk that no longer exists (`ChunkLoadError`). The one chunk loaded
 later is the 3D room, and its failure used to take the whole page down. Now `components/RoomBoundary.tsx` contains it: the page
 reloads once per tab (`lib/reload.ts`, guarded in `sessionStorage`; without storage it never reloads), and if the room still
-can't run, or there is no WebGL, it leaves the page and the Work chapter stays. `app/error.tsx` and `app/global-error.tsx`
+can't run, or there is no WebGL, it leaves the page and the Work chapter stays. The `error.tsx` of each language and `app/global-error.tsx`
 cover any other failure. To try it, block the chunk that contains `WebGLRenderer` in the browser's network tools.
 
 ## Visits

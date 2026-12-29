@@ -3,7 +3,8 @@ import { test } from "node:test";
 import { figures, problems } from "../lib/i18n/check.ts";
 import { en } from "../lib/i18n/en.ts";
 import { es } from "../lib/i18n/es.ts";
-import { existsIn, languagesOf, linkTo, pathIn, TRANSLATED, type PageId } from "../lib/i18n/locales.ts";
+import { getContent } from "../lib/content.ts";
+import { existsIn, languagesOf, linkTo, LOCALES, pathIn, TRANSLATED, type PageId } from "../lib/i18n/locales.ts";
 import { rootScript } from "../lib/i18n/preference.ts";
 
 const pages: PageId[] = ["work/kith"];
@@ -40,20 +41,32 @@ test("English keeps its addresses, and a page without Spanish leads to the Engli
 });
 
 test("the root follows the button, never the browser's language", () => {
-  const visit = (chosen: string | null, address = "") => {
+  const visit = (chosen: string | null, address = "", type = "navigate") => {
     let to = "stays";
     const [path, hash = ""] = address.split("#");
-    const run = new Function("localStorage", "location", "navigator", rootScript);
-    run({ getItem: () => chosen }, { search: path, hash: hash && `#${hash}`, replace: (u: string) => { to = u; } }, new Proxy({}, { get: () => assert.fail("it looked at the browser") }));
+    const run = new Function("localStorage", "location", "navigator", "performance", rootScript);
+    run({ getItem: () => chosen }, { search: path, hash: hash && `#${hash}`, replace: (u: string) => { to = u; } }, new Proxy({}, { get: () => assert.fail("it looked at the browser") }), { getEntriesByType: () => [{ type }] });
     return to;
   };
   assert.equal(visit(null), "stays");
   assert.equal(visit("en"), "stays");
   assert.equal(visit("es"), "/es/");
+  assert.equal(visit("es", "", "back_forward"), "stays");
   assert.equal(visit("es", "?ref=cv#ask"), "/es/?ref=cv#ask");
 });
 
 test("only pages in both languages name each other", () => {
   assert.deepEqual(languagesOf("work/kith"), { en: "https://danieldiab.github.io/work/kith/", es: "https://danieldiab.github.io/es/work/kith/", "x-default": "https://danieldiab.github.io/work/kith/" });
   assert.equal(languagesOf("work/senecareader"), undefined);
+});
+
+test("every picture has a description in both languages", () => {
+  for (const locale of LOCALES)
+    for (const p of getContent(locale).projects)
+      for (const s of [...(p.image ? [p.image] : []), ...(p.story?.gallery ?? [])]) assert.ok(s.alt, `${locale}: ${s.src}`);
+});
+
+test("a score or a sign that changes is caught", () => {
+  assert.notDeepEqual(figures("from 6/10", "en"), figures("de 10/6", "es"));
+  assert.notDeepEqual(figures("−25%", "en"), figures("25 %", "es"));
 });

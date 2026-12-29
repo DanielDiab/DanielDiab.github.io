@@ -6,7 +6,7 @@ import type { PageId } from "./locales.ts";
 type Tree = Record<string, unknown>;
 
 /** Texts one language can have without the other: a screen in Spanish only needs a note on the English page. */
-export const ONLY_IN = ["screenIn"];
+export const ONLY_IN = ["screenIn", "caption"];
 
 /** The parts of the text files each page prints. */
 export function partsOf(page: PageId): string[] {
@@ -20,12 +20,19 @@ const at = (tree: unknown, path: string) => path.split(".").reduce<unknown>((v, 
 const isText = (v: unknown): v is string => typeof v === "string";
 const isBranch = (v: unknown): v is Tree => typeof v === "object" && v !== null;
 
-/** The figures in a text, without the separators each language writes: "1,952" and "1.952" are both 1952. */
+/** The figures in a text, without the separators each language writes: "1,952" and "1.952" are both 1952. A score like
+ *  "6/10" is one figure and a minus sign counts. Their order doesn't, because each language orders its sentence. */
 export function figures(text: string, locale: "en" | "es"): string[] {
   const [thousands, point] = locale === "en" ? [",", "."] : [".", ","];
   const grouped = new RegExp(`^\\d{1,3}(\\${thousands}\\d{3})+(\\${point}\\d+)?$`);
-  return (text.match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => (grouped.test(n) ? n.replaceAll(thousands, "") : n).replace(",", ".")).sort();
+  return (text.match(/−?\d+(?:[.,]\d+)*(?:\/\d+)?/g) ?? []).map((n) => (grouped.test(n.replace("−", "")) ? n.replaceAll(thousands, "") : n).replace(",", ".")).sort();
 }
+
+/** Long enough to be a sentence, so two languages never write it the same. Lists of product names aren't. */
+const isSentence = (text: string) => (text.match(/\b[a-z]{2,}\b/g) ?? []).length >= 4;
+
+/** Said in Spanish in both files: it names the button that leads to Spanish. */
+const SAME = ["common.language.noPage"];
 
 const slots = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join(" ");
 
