@@ -43,7 +43,8 @@ export default async function HomePage({ locale }: { locale: Locale }) {
               <a className="repo" href={r.url}>
                 <b>{r.name}</b>
                 <span className="num">{[r.language, month(locale, r.pushedAt.slice(0, 7))].filter(Boolean).join(", ")}</span>
-                <p>{r.description ?? room.noDescription}</p>
+                {/* GitHub sends them in English */}
+                {r.description ? <p lang={locale === "en" ? undefined : "en"}>{r.description}</p> : <p>{room.noDescription}</p>}
               </a>
             </li>
           ))}

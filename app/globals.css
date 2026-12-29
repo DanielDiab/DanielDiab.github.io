@@ -114,6 +114,8 @@ a.ls-l:hover > span:first-child { text-decoration: underline; text-underline-off
 .bar .ls { margin: -8px -7px -8px 0; }
 /* the smallest phones: the name and the language; contact is at the foot of the page */
 @media (max-width: 350px) { .bar .bar-cta { display: none; } }
+/* the Spanish labels are longer */
+@media (max-width: 767px) { :lang(es) .bar-right > a:not(.bar-cta) { display: none; } }
 
 /* ---------- hero ---------- */
 .hero { --mx: 0; --my: 0; position: relative; height: max(100svh, 780px); padding: 104px var(--m) 32px; overflow: hidden; }
