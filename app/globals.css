@@ -568,3 +568,7 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 .tc-stop { color: var(--white); }
 @media (max-width: 560px) { .trace-card { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .tc-dot, .tc-q, .tc-steps li.run::after { animation: none; } }
+
+/* Spanish titles and buttons are longer than the English ones. */
+:lang(es) .block h2 { font-size: clamp(1.75rem, 1rem + 2.1vw, 3rem); }
+:lang(es) .case-end-acts { flex-wrap: wrap; }

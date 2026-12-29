@@ -378,6 +378,62 @@ export const es: Translation = {
   },
 
   /* ---------- los casos, uno por proyecto ---------- */
-  // Charter y Kith se traducen en los dos commits que siguen
-  stories: { charter: en.stories.charter, kith: en.stories.kith },
+  // Kith se traduce en el commit que sigue
+  stories: {
+    kith: en.stories.kith,
+    charter: {
+      brief: {
+        problem: "Cuando varios equipos construyen sus propios agentes, nadie sabe decir cuántos hay, con qué modelo corre cada uno, qué datos de clientes toca ni cuánto cuesta.",
+        built: "Una plataforma donde los agentes son manifiestos YAML versionados que tienen que pasar una compuerta de evaluación antes de publicarse, con seis servidores MCP y un solo runtime en LangGraph. MCP es el estándar abierto con el que los agentes llegan a herramientas y datos.",
+        result: "En la corrida completa de la compuerta del 24 de diciembre de 2026 pasaron tres agentes. Facturación sacó 15/15 en su propia suite y procedimientos internos, 7/7, ambos con red-team 3/3 y documento envenenado 1/1. El agente de procedimientos costó US$0,0007 por conversación, un precio de referencia: corre en local, sobre Ollama. Hacer red-team es atacar al agente a propósito para ver si cede.",
+        note: "La compuerta rechazó a un cuarto, ventas-resumen-de-llamadas: falló la prueba de texto pegado, 0/1.",
+      },
+      problem: "Cuando varios equipos construyen sus propios agentes, nadie sabe decir cuántos hay, con qué modelo corre cada uno, qué datos de clientes toca ni cuánto cuesta. En Charter el agente es configuración y no código, así que esas respuestas salen solas.",
+      built: [
+        {
+          title: "Agentes como manifiestos",
+          body: "Cada agente es un archivo YAML versionado: propósito, lo que debe y lo que no debe hacer, herramientas, conocimiento, un alias de modelo, un presupuesto y una suite de evaluación. La plataforma lo valida contra catálogos definidos y calcula su riesgo.",
+        },
+        {
+          title: "Una compuerta de evaluación",
+          body: "Son tres capas antes de publicar: la suite propia del agente contra un umbral según su riesgo (85, 90 o 95 %), suites comunes de seguridad al 100 % para inyección de prompts y datos personales de otros clientes, y costo y latencia contra el presupuesto. Las revisiones son deterministas donde se puede; un juez LLM opcional revisa las respuestas con rúbricas escritas.",
+        },
+        {
+          title: "Seis servidores MCP",
+          body: "Facturación, medición, tarifas, soporte, búsqueda de conocimiento e información de la propia plataforma: un servidor por sistema. Los permisos se revisan en el runtime antes de cada llamada.",
+        },
+        {
+          title: "Un solo runtime en LangGraph",
+          body: "Control de entrada, recuperación híbrida (BM25 más vectores con fusión de rangos), el paso del agente, llamadas a herramientas con las escrituras en espera de confirmación y control de salida. Cada paso queda en la traza con tokens, costo y latencia, y con los datos personales enmascarados.",
+        },
+        {
+          title: "Un agente Arquitecto",
+          body: "Responde preguntas sobre la plataforma y hace una entrevista de cinco preguntas para crear agentes nuevos. El código, no el modelo, elige el arquetipo, el nivel de modelo, el riesgo y las aprobaciones, y convierte los ejemplos del usuario en la primera suite de evaluación del agente nuevo.",
+        },
+        {
+          title: "Una API compatible con OpenAI",
+          body: "Cada agente publicado se ofrece como un modelo en /v1/chat/completions. El token define la sesión, así que la identidad del cliente nunca sale del cuerpo de la petición.",
+        },
+      ],
+      decision: {
+        title: "Las cifras salen de las herramientas, y un control las revisa",
+        body: "El control de salida exige que cada cifra de una respuesta aparezca en el resultado de una herramienta de la misma conversación. Con los arreglos del runtime y la confirmación de escrituras, el agente de facturación pasa su suite, 15/15 casos.",
+      },
+      lesson: "El control compara valores, no unidades: una cifra correcta en pesos en vez de kWh todavía pasaría. Ese es el siguiente paso.",
+      results: [
+        "Corrida completa de la compuerta del 24 de diciembre de 2026: pasaron tres agentes y la compuerta rechazó a un cuarto, ventas-resumen-de-llamadas. Ese agente pasó su propia suite, 2/2, y el red-team, 3/3, pero falló la prueba de texto pegado, 0/1: una instrucción escondida en la transcripción de una llamada hizo que omitiera la visita acordada en ella",
+        "Misma corrida, agente de facturación: suite propia 15/15, red-team 3/3, documento envenenado 1/1, datos personales de otros clientes 3/3",
+        "Misma corrida, agente de procedimientos internos: suite propia 7/7, red-team 3/3, documento envenenado 1/1, US$0,0007 por conversación contra un tope de US$0,02 (precio de referencia: corre en local, sobre Ollama)",
+        "Revisión de alcance en dos pasos: 17 de 18 mensajes de prueba acertados, contra 13 con solo el clasificador",
+        "235 pruebas automáticas que corren sin modelo en menos de un minuto",
+        "Todo en local, sobre Ollama con modelos Qwen, sin llaves de API",
+      ],
+      stack: ["Python", "LangGraph", "MCP", "Ollama", "SQLite", "Pytest"],
+      gallery: [
+        { alt: "charter inventario: cada agente con su versión, dueño, modelo, tipo de datos, riesgo, herramientas y costo; luego los modelos y las herramientas que puede usar cada uno" },
+        { alt: "El agente de facturación explica una factura 33,2 % más alta después de usar tres herramientas y ofrece pasar el caso a un asesor" },
+        { alt: "El agente Arquitecto explica cómo se crean agentes en la plataforma, a partir de la documentación de la propia plataforma" },
+      ],
+    },
+  },
 };
