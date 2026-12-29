@@ -17,8 +17,10 @@ const finds = (q: string, first: string[], includes: string[] = first) =>
 
 for (const q of ["reservar citas", "citas", "agendar una cita", "book appointments", "appointment booking"]) finds(q, [AGENTS, VOICE]);
 for (const q of ["reduce hallucinations", "hallucination", "alucinaciones", "alucinación", "reducir alucinaciones"]) finds(q, [EVAL]);
-for (const q of ["facturas", "factura", "invoices", "invoice"]) finds(q, [DOCS], [DOCS, SALES]);
-finds("automatizar facturas", [SALES, DOCS], [SALES, DOCS]);
+// Charter's billing agent first, then documents; sales automation has nothing to do with invoices
+for (const q of ["facturas", "factura", "facturación", "facturacion", "invoice", "invoices"])
+  test(`"${q}" finds agents, then documents`, () => assert.deepEqual(keys(q), [AGENTS, DOCS]));
+for (const q of ["seguridad", "seguro", "ciberseguridad", "security"]) finds(q, [EVAL]);
 for (const q of ["kubernetes", "Kubernetes", "kubernets", "k8s", "contenedores"]) finds(q, [CLOUD]);
 
 // what already worked has to keep working
