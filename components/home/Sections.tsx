@@ -163,7 +163,7 @@ export function Ask() {
       <span id="ask" className="anchor" />
       <ChapterHead
         id="ask-title" n="03" label="What I do" title="Ask what I do"
-        lead="Type a problem in English or Spanish. The list ranks itself with the same hybrid retrieval I build for clients, right in your browser."
+        lead="Type a problem in English or Spanish. The list ranks itself with the same hybrid retrieval I build into my agents, right in your browser."
       />
       <div className="lab">
         <div className="lab-ask rise">

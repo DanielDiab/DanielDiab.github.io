@@ -6,6 +6,7 @@ import { capabilities, capabilityFallback, profile } from "@/lib/content";
 import { buildCapabilityDocs, createIndex, mentions, type Trace } from "@/lib/search";
 import { scrollMotion } from "@/lib/motion";
 
+const hits = (n: number, kind: string) => `${n} ${kind} hit${n === 1 ? "" : "s"}`;
 const byKey = (keys: string[]) => keys.map((k) => capabilities.find((c) => c.key === k)!).filter(Boolean);
 
 // What I do, set as a command menu. Typing runs a small hybrid retriever:
@@ -104,7 +105,7 @@ export default function CommandList() {
       {trace?.blocked === "injection" && <p className="cmd-empty" role="status">The input guardrail stopped that. It reads like an instruction, not a question. Try &ldquo;documents&rdquo; or &ldquo;sales&rdquo;.</p>}
       <p className="cmd-trace" aria-live="polite">
         {trace && !trace.blocked
-          ? <>Ranked in {trace.ms.toFixed(1)} ms: {trace.keyword.length} keyword hits, {trace.concept.length} concept hits{trace.concepts.length ? ` (${trace.concepts.join(", ")})` : ""}, fused by reciprocal rank. Runs in your browser.</>
+          ? <>Ranked in {trace.ms.toFixed(1)} ms: {hits(trace.keyword.length, "keyword")}, {hits(trace.concept.length, "concept")}{trace.concepts.length ? ` (${trace.concepts.join(", ")})` : ""}, fused by reciprocal rank. Runs in your browser.</>
           : <span className="cmd-key"><kbd>⌘K</kbd> jumps here.</span>}
       </p>
     </div>
