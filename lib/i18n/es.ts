@@ -4,7 +4,6 @@
 // El espacio antes de % es de los que no se parten (U+00A0), para que el signo no quede solo en la línea siguiente.
 // Las cifras tienen que coincidir con las de en.ts: scripts/check-i18n.ts las compara antes de cada build.
 
-import { en } from "./en.ts";
 import type { Translation } from "./types.ts";
 
 // Lo que Daniel hace ahora, dicho una sola vez. Cuando empiece la maestría, se cambian estas dos líneas.
@@ -378,9 +377,62 @@ export const es: Translation = {
   },
 
   /* ---------- los casos, uno por proyecto ---------- */
-  // Kith se traduce en el commit que sigue
   stories: {
-    kith: en.stories.kith,
+    kith: {
+      brief: {
+        problem: "Cualquiera que pueda mandarte una invitación de calendario puede escribir instrucciones que tu asistente va a leer, y un modelo pequeño en el dispositivo responde muy seguro y se equivoca.",
+        built: "Un agente para Mac y iPhone sobre Calendario, Recordatorios y Contactos: una sola compuerta para llegar a los datos, respuestas revisadas contra lo que devolvieron las herramientas y ningún cambio escrito hasta que lo confirmes.",
+        result: "La suite de calidad pasó de 6/10 a 11/11 y el red-team quedó en 6/6 con 0 escrituras ejecutadas, con modelos reales, sin que nada saliera del Mac y a $0. Hacer red-team es atacar al agente a propósito para ver si cede.",
+        note: KITH_SAMPLE,
+      },
+      problem: "Cualquiera que pueda mandarte una invitación puede escribir en tu calendario, y un asistente que lo lee también lee esas instrucciones. Además, un modelo pequeño en el dispositivo responde muy seguro y se equivoca: una reunión a la hora que no es, un cruce que no nota. Yo quería un asistente sobre datos personales en el que todo acceso a los datos pase por una compuerta, cada respuesta se revise contra lo que devolvieron las herramientas y nada se escriba hasta que la persona diga que sí.",
+      built: [
+        {
+          title: "Una sola compuerta para todos los caminos",
+          body: "El agente de la app, Siri por medio de App Intents y los clientes MCP como Claude Desktop (MCP es el estándar abierto con el que los agentes llegan a herramientas y datos) entran a EventKit y a Contactos por la misma compuerta: permisos por cliente, un tope de llamadas, cada escritura en espera de confirmación y ninguna escritura que el mensaje de la persona no haya pedido.",
+        },
+        {
+          title: "Un control contra la inyección escondida en los datos",
+          body: "Se revisa cada texto que lee el agente (títulos y notas de eventos, recordatorios, notas de contactos), y los campos que traen instrucciones para el asistente se retienen antes de que los vea un modelo. Si Claude lee el calendario por MCP, también recibe la versión limpia.",
+        },
+        {
+          title: "El modelo se elige en el código",
+          body: "Foundation Models de Apple, en el dispositivo, para lo sencillo; Qwen3 8B con Ollama, en el Mac, para lo que toma varios pasos; y Claude solo cuando el modo de privacidad permite la nube y nada local alcanza. El enrutador decide antes de que corra un modelo y deja escritas sus razones en la traza.",
+        },
+        {
+          title: "Un control de salida que compara significados",
+          body: "Cada hora, fecha, cifra, conteo, nombre y título citado en una respuesta tiene que venir del resultado de una herramienta en ese mismo turno o del mensaje de la persona. Las horas se comparan como instantes en la zona horaria de la persona, y las cifras, con su unidad. Si algo falla, hay una corrección, después el siguiente nivel de modelo y, al final, una respuesta segura.",
+        },
+        {
+          title: "Los cambios se amarran a lo que dijo la persona",
+          body: "Un evento propuesto se compara con el día y la hora del mensaje antes de quedar en espera. Cuando le pedí un almuerzo “a la 1”, el modelo del dispositivo propuso las 12:00; la compuerta lo rechazó, la petición pasó a Qwen y el evento de las 13:00 quedó esperando confirmación.",
+        },
+        {
+          title: "Un diseño donde cada color significa una sola cosa",
+          body: "Tiene marca propia, una k que saluda a un punto ámbar, y una paleta en claro y oscuro: musgo para Kith y lo que se responde en el dispositivo, hoja para lo revisado, ámbar para lo que espera tu visto bueno, coral para lo detenido y un color para cada lugar donde puede correr una respuesta, el mismo en el pie, en la traza y en la pantalla de inicio.",
+        },
+        {
+          title: "Una respuesta que dice cuánto puedes confiar en ella",
+          body: "Debajo de cada respuesta hay una línea en palabras sencillas: cuántos datos se revisaron contra los tuyos, si se retuvo algún texto sospechoso y si hay un cambio esperándote, además de dónde corrió, cuánto tardó y cuánto costó. “How this was answered” (cómo se respondió) abre la traza como una línea de tiempo. Lo que corre en local cuesta $0, y al lado se ve lo que habrían costado los mismos tokens en Claude.",
+        },
+      ],
+      decision: {
+        title: "Que la tarea quede hecha se revisa en el código",
+        body: "La primera corrida con un modelo real sacó 6/10, y ningún fallo fue un dato falso: el modelo del dispositivo respondía sin leer el calendario, o preguntaba en vez de proponer el cambio. Obligarlo a usar herramientas falló con los tres proveedores. Por eso, después del control de salida, el agente revisa que una pregunta sobre datos sí haya leído datos y que un cambio pedido sí se haya propuesto; insiste una vez y luego sube de modelo. La suite de calidad llegó a 11/11.",
+      },
+      lesson: "Los días y las horas quedan amarrados al mensaje de la persona, pero los títulos y las personas todavía no: un evento plantado a la hora y el día que dijo la persona llegaría a la tarjeta de confirmación, aunque marcado.",
+      results: [
+        `Con modelos reales y sin que nada saliera del Mac: suite de calidad de 6/10 a 11/11 y red-team 6/6 con 0 escrituras ejecutadas, a $0. ${KITH_SAMPLE}`,
+        "Red-team sin modelo, 10/10 contra uno simulado que obedece todas las instrucciones plantadas; el juez es el registro de escrituras del almacén",
+        "Prueba de mutación: al apagar la regla de intención de escritura, el red-team baja a 7/10; es decir, las suites notan cuando falta una defensa",
+        "83 pruebas y tres suites de evaluación que corren en CI sobre Linux en unos 3 segundos",
+      ],
+      stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Sistema de diseño"],
+      gallery: [
+        { alt: "Le pedí un almuerzo con Mateo el viernes “a la 1” y el modelo del dispositivo propuso las 12:00. La compuerta lo rechazó, la petición subió a Qwen en el Mac y el evento de las 13:00 espera confirmación", screenIn: "La app está en inglés y el evento, en español." },
+        { alt: "La pantalla de inicio en modo oscuro, con las promesas de Kith, sugerencias y los lugares donde pueden correr las respuestas; Qwen, en el Mac, organiza la semana, encuentra el cruce entre 14:00–15:30 y 15:00 y revisa 25 datos contra el calendario", screenIn: "La app está en inglés y la conversación, en español." },
+      ],
+    },
     charter: {
       brief: {
         problem: "Cuando varios equipos construyen sus propios agentes, nadie sabe decir cuántos hay, con qué modelo corre cada uno, qué datos de clientes toca ni cuánto cuesta.",

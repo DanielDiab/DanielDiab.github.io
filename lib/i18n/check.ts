@@ -48,6 +48,7 @@ export function problems(pages: PageId[], en: unknown, other: unknown, { onlyIn 
       if (!isText(b)) return say("should be a text");
       if (!b.trim() && a.trim()) return say("is empty");
       if (slots(a) !== slots(b)) say(`has other values to fill in: ${slots(a) || "none"} in English, ${slots(b) || "none"} here`);
+      if (a === b && isSentence(a) && !SAME.includes(path)) say("is still in English");
       const [x, y] = [figures(a, "en"), figures(b, "es")];
       if (x.join() !== y.join()) say(`has other figures: ${x.join(" ") || "none"} in English, ${y.join(" ") || "none"} here`);
       return;

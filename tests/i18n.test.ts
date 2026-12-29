@@ -23,6 +23,7 @@ test("an empty text, a short list and a lost value stop it too", () => {
   assert.match(broken((t) => { t.stories.kith.results = ["Hecho"]; })[0], /other values to fill in/);
 });
 test("a figure that differs between languages stops it", () => assert.match(broken((t) => { t.common.a = "Seis agentes pasaron 14/15 casos en 7,3 s"; })[0], /other figures/));
+test("a sentence left in English stops it", () => assert.match(problems(pages, { ...base, common: { a: "this is still an english sentence" } }, { ...good, common: { a: "this is still an english sentence" } })[0], /still in English/));
 test("a page that isn't marked as translated isn't checked", () => assert.deepEqual(problems(["work/kith"], { ...base, ieee: { x: "One" } }, good), []));
 test("figures read the same with each language's separators", () => {
   assert.deepEqual(figures("1,952 tokens for US$0.0007", "en"), figures("1.952 tokens por US$0,0007", "es"));
