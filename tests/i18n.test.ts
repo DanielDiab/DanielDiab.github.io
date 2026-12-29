@@ -4,6 +4,7 @@ import { figures, problems } from "../lib/i18n/check.ts";
 import { en } from "../lib/i18n/en.ts";
 import { es } from "../lib/i18n/es.ts";
 import { existsIn, linkTo, pathIn, TRANSLATED, type PageId } from "../lib/i18n/locales.ts";
+import { rootScript } from "../lib/i18n/preference.ts";
 
 const pages: PageId[] = ["work/kith"];
 const base = { common: { a: "Six agents passed 15/15 cases in 7.3 s" }, casePage: {}, home: { drawings: {} }, cards: { kith: { kind: "Agent" } }, stories: { kith: { results: ["Done {n} times"], problem: "Nobody reads this." } } };
@@ -36,4 +37,18 @@ test("English keeps its addresses, and a page without Spanish leads to the Engli
   assert.equal(linkTo("es", "work/kith"), "/es/work/kith/");
   assert.ok(!existsIn("es", "work/senecareader"));
   assert.equal(linkTo("es", "work/senecareader"), "/work/senecareader/");
+});
+
+test("the root follows the button, never the browser's language", () => {
+  const visit = (chosen: string | null, address = "") => {
+    let to = "stays";
+    const [path, hash = ""] = address.split("#");
+    const run = new Function("localStorage", "location", "navigator", rootScript);
+    run({ getItem: () => chosen }, { search: path, hash: hash && `#${hash}`, replace: (u: string) => { to = u; } }, new Proxy({}, { get: () => assert.fail("it looked at the browser") }));
+    return to;
+  };
+  assert.equal(visit(null), "stays");
+  assert.equal(visit("en"), "stays");
+  assert.equal(visit("es"), "/es/");
+  assert.equal(visit("es", "?ref=cv#ask"), "/es/?ref=cv#ask");
 });
