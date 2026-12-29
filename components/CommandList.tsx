@@ -3,17 +3,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import PageLink from "@/components/PageLink";
 import type { Locale } from "@/lib/i18n/locales";
-import { capabilities, capabilityFallback, profile } from "@/lib/content";
+import type { Capability } from "@/lib/content";
+import { count, fill, number } from "@/lib/i18n/format";
+import type { Texts } from "@/lib/i18n/types";
 import { buildCapabilityDocs, createIndex, mentions, type Trace } from "@/lib/search";
 import { scrollMotion } from "@/lib/motion";
 
-const hits = (n: number, kind: string) => `${n} ${kind} hit${n === 1 ? "" : "s"}`;
-const byKey = (keys: string[]) => keys.map((k) => capabilities.find((c) => c.key === k)!).filter(Boolean);
-
 // What I do, set as a command menu. Typing runs a small hybrid retriever:
 // input guardrail, BM25 keyword search, concept search, reciprocal rank fusion. No API.
-export default function CommandList({ locale }: { locale: Locale }) {
-  const search = useMemo(() => createIndex(buildCapabilityDocs()), []);
+export default function CommandList({ locale, t, capabilities, fallback, mail }: { locale: Locale; t: Texts["home"]["ask"]; capabilities: Capability[]; /** shown when nothing matches */ fallback: string[]; mail: string }) {
+  const search = useMemo(() => createIndex(buildCapabilityDocs(capabilities)), [capabilities]);
+  const byKey = (keys: string[]) => keys.map((k) => capabilities.find((c) => c.key === k)!).filter(Boolean);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(capabilities[0].key);
   const input = useRef<HTMLInputElement>(null);
@@ -22,7 +22,7 @@ export default function CommandList({ locale }: { locale: Locale }) {
   const missed = trace?.blocked === "off-topic";
   const close = missed && trace.nearest.length > 0;
   const rows = !trace ? capabilities
-    : missed ? byKey(close ? trace.nearest.map((h) => h.doc.id) : capabilityFallback)
+    : missed ? byKey(close ? trace.nearest.map((h) => h.doc.id) : fallback)
     : trace.blocked ? [] : byKey(trace.fused.map((h) => h.doc.id));
   const current = rows.find((r) => r.key === sel) ?? rows[0];
 
@@ -57,10 +57,10 @@ export default function CommandList({ locale }: { locale: Locale }) {
 
   return (
     <div>
-      <label htmlFor="cmd-input" className="sr">Search what I do</label>
+      <label htmlFor="cmd-input" className="sr">{t.search}</label>
       <input
         id="cmd-input" ref={input} className="cmd-input" type="search" autoComplete="off" spellCheck={false}
-        placeholder="Search what I do"
+        placeholder={t.search}
         value={q}
         onChange={(e) => { setQ(e.target.value); setSel(""); /* a new search opens its first result */ }}
         onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); move(rows[0]?.key === current?.key ? 0 : 1); document.getElementById(`cmd-${current?.key}`)?.focus(); } }}
@@ -68,11 +68,11 @@ export default function CommandList({ locale }: { locale: Locale }) {
       />
       {missed && (
         <p className="cmd-empty cmd-miss" role="status">
-          {close ? "No exact match. These are the closest things I do" : "Nothing I do matches that, so I won\u2019t pretend. These are things I do"}, or <a href={`mailto:${profile.email}?subject=Hello%20Daniel`}>email me</a> and ask.
+          {close ? t.close : t.miss}{t.orMail.before}<a href={mail}>{t.orMail.link}</a>{t.orMail.after}
         </p>
       )}
       {/* a list of buttons that each expand their answer; arrow keys and letters move between them */}
-      <ul className="cmd-list" id="cmd-list" aria-label="What I do" onKeyDown={onListKey}>
+      <ul className="cmd-list" id="cmd-list" aria-label={t.list} onKeyDown={onListKey}>
         {rows.map((c) => {
           const on = c.key === current?.key;
           return (
@@ -95,19 +95,19 @@ export default function CommandList({ locale }: { locale: Locale }) {
               {c.caveat && trace && mentions(q, c.caveat.words) && <p className="cmd-caveat">{c.caveat.text}</p>}
               {on && (
                 <p className="cmd-detail cmd-proof">
-                  <span>Done before: {c.proof}.</span>
-                  {c.page ? <PageLink locale={locale} page={c.page}>Read the case study</PageLink> : <a href={c.hash}>See where</a>}
+                  <span>{fill(t.proof, { proof: c.proof })}</span>
+                  {c.page ? <PageLink locale={locale} page={c.page}>{t.readCase}</PageLink> : <a href={c.hash}>{t.seeWhere}</a>}
                 </p>
               )}
             </li>
           );
         })}
       </ul>
-      {trace?.blocked === "injection" && <p className="cmd-empty" role="status">The input guardrail stopped that. It reads like an instruction, not a question. Try &ldquo;documents&rdquo; or &ldquo;sales&rdquo;.</p>}
+      {trace?.blocked === "injection" && <p className="cmd-empty" role="status">{t.blocked}</p>}
       <p className="cmd-trace" aria-live="polite">
         {trace && !trace.blocked
-          ? <>Ranked in {trace.ms.toFixed(1)} ms: {hits(trace.keyword.length, "keyword")}, {hits(trace.concept.length, "concept")}{trace.concepts.length ? ` (${trace.concepts.join(", ")})` : ""}, fused by reciprocal rank. Runs in your browser.</>
-          : <span className="cmd-key"><kbd>⌘K</kbd> jumps here.</span>}
+          ? fill(t.ranked, { ms: number(locale, trace.ms, 1), keyword: count(t.keyword, trace.keyword.length), concept: count(t.concept, trace.concept.length), names: trace.concepts.length ? ` (${trace.concepts.map((k) => t.concepts[k]).join(", ")})` : "" })
+          : <span className="cmd-key"><kbd>⌘K</kbd> {t.shortcut}</span>}
       </p>
     </div>
   );

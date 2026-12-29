@@ -1,7 +1,7 @@
 // Fetches public repos at build time (the GitHub Action rebuilds the site on every push).
 // If the API is unreachable the section falls back to a link to the profile.
 
-import { profile } from "./content";
+import { profile } from "./profile";
 
 export type Repo = {
   name: string;

@@ -1,4 +1,5 @@
-import ChapterPage, { chapterMetadata } from "@/components/pages/ChapterPage";
+import ChapterPage from "@/components/pages/ChapterPage";
+import { chapterMetadata } from "@/lib/site";
 
 export const metadata = chapterMetadata("en");
 

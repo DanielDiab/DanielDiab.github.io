@@ -1,34 +1,38 @@
 // Drawn stills of the real work, in one flat language and the palette's own colours.
 // They stand in for screenshots until real ones are added (see README).
 
+import type { Texts } from "@/lib/i18n/types";
+
+type Drawings = Texts["home"]["drawings"];
+
 const C = { red: "#2d4351", maroon: "#362a20", mustard: "#cda247", slate: "#665b29", bone: "#e1d8c9", bone2: "#d6cdbd", ink: "#1b1b1b", white: "#f6f3ec" };
 const F = "TikTok Sans Variable, Arial Black, sans-serif";
 const CODE = ["JetBrains", "Mono Variable, monospace"].join(" "); // literal JSON in the drawing is code
 const svg = { preserveAspectRatio: "xMidYMid meet" as const, xmlns: "http://www.w3.org/2000/svg", role: "img" as const };
 
-function Charter() {
+function Charter({ t: { charter: t } }: { t: Drawings }) {
   const code = ["JetBrains", "Mono Variable, monospace"].join(" ");
   const lines = ["kind: Agent", "model: estandar", "must_not: [promises]", "quality:", "  min_pass_rate: 0.90"];
   return (
-    <svg viewBox="0 0 600 400" {...svg} aria-label="Charter: a YAML manifest passes an evaluation gate and is published">
+    <svg viewBox="0 0 600 400" {...svg} aria-label={t.label}>
       <rect width="600" height="400" fill={C.bone} />
       <rect x="40" y="70" width="230" height="260" fill={C.ink} />
       {lines.map((l, i) => <text key={l} x="58" y={112 + i * 34} fontFamily={code} fontSize="14" fill={i === 4 ? C.mustard : C.bone}>{l}</text>)}
       <rect x="270" y="192" width="50" height="16" fill={C.ink} />
       <polygon points="390,120 470,200 390,280 310,200" fill={C.mustard} />
-      <text x="390" y="196" textAnchor="middle" fontFamily={F} fontWeight="900" fontStretch="150%" fontSize="20" fill={C.ink}>GATE</text>
-      <text x="390" y="220" textAnchor="middle" fontFamily={F} fontWeight="700" fontSize="14" fill={C.ink}>100% security</text>
+      <text x="390" y="196" textAnchor="middle" fontFamily={F} fontWeight="900" fontStretch="150%" fontSize="20" fill={C.ink}>{t.gate}</text>
+      <text x="390" y="220" textAnchor="middle" fontFamily={F} fontWeight="700" fontSize="14" fill={C.ink}>{t.security}</text>
       <rect x="470" y="192" width="30" height="16" fill={C.ink} />
       <rect x="500" y="150" width="70" height="100" fill={C.red} />
-      <text x="535" y="206" textAnchor="middle" fontFamily={F} fontWeight="800" fontSize="13" fill={C.white}>LIVE</text>
+      <text x="535" y="206" textAnchor="middle" fontFamily={F} fontWeight="800" fontSize="13" fill={C.white}>{t.live}</text>
     </svg>
   );
 }
 
 // No screenshots or data of the university's system: a generic page of minutes becomes structured JSON.
-function Seneca() {
+function Seneca({ t }: { t: Drawings }) {
   return (
-    <svg viewBox="0 0 600 400" {...svg} aria-label="SenecaReader: a scanned page of minutes becomes structured, searchable JSON">
+    <svg viewBox="0 0 600 400" {...svg} aria-label={t.senecareader.label}>
       <rect width="600" height="400" fill={C.bone} />
       <g transform="rotate(-5 160 200)">
         <rect x="70" y="50" width="190" height="290" fill={C.white} />
@@ -138,7 +142,7 @@ export const STILL_BG: Record<string, string> = {
   "agent-platform": C.slate, "freelance-automation": C.mustard, chromatic: C.ink, stochastic: C.red, opticloud: C.maroon, paco: "#05050a",
 };
 
-export const STILLS: Record<string, () => React.ReactElement> = {
+export const STILLS: Record<string, (p: { t: Drawings }) => React.ReactElement> = {
   charter: Charter,
   senecareader: Seneca,
   "agent-platform": Agents,

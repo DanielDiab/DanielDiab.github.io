@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { capabilities, capabilityFallback } from "../lib/content.ts";
+import { CAPABILITY_FALLBACK, getContent } from "../lib/content.ts";
 import { buildCapabilityDocs, createIndex, mentions } from "../lib/search.ts";
 
 // "Ask what I do" as the page runs it: the capability index, and the caveat a result carries.
-const search = createIndex(buildCapabilityDocs());
+const { capabilities } = getContent("en");
+const search = createIndex(buildCapabilityDocs(capabilities));
 const keys = (q: string) => search(q).fused.map((h) => h.doc.id);
 const EVAL = "G", DOCS = "D", SALES = "L", AGENTS = "A", VOICE = "V", CLOUD = "I";
 
@@ -56,8 +57,8 @@ test("a misspelled search gets the closest services", () => {
 
 test("a search close to nothing falls back to services that exist", () => {
   for (const q of ["plomería", "whatsapp", "cocinar"]) assert.deepEqual(search(q).nearest, [], q);
-  assert.equal(capabilityFallback.length, 3);
-  for (const k of capabilityFallback) assert.ok(capabilities.some((c) => c.key === k), k);
+  assert.equal(CAPABILITY_FALLBACK.length, 3);
+  for (const k of CAPABILITY_FALLBACK) assert.ok(capabilities.some((c) => c.key === k), k);
 });
 
 test("instructions are still stopped before the search", () => {

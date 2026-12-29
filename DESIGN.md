@@ -10,7 +10,7 @@ sequence, with a fixed header that names the chapter you're in and a gold bar fo
    inside the second line. Under it, the role at 32 to 40px (24px on a phone), one fixed sentence, direct links to
    Charter and Kith, and four figures that each link to what backs them. On a phone, Email me and Résumé show without scrolling.
 2. **Work.** Kith and Charter as two large cards, each with a picture and one result; the other four as rows with
-   theirs (`highlight` in `lib/content.ts`). Every card is a plain link to its case study, so it works without script.
+   theirs (`highlight` in `lib/i18n/`). Every card is a plain link to its case study, so it works without script.
 3. **What I do.** The searchable list beside the agent trace, labelled as an illustrative run.
 4. **Skills.** One screen. Each skill points to the projects that prove it: point at one and they light up; point at a project
    and its skills light up. Nothing moves or dims by itself. On a phone the line above the skills names the projects, as links.
@@ -18,7 +18,7 @@ sequence, with a fixed header that names the chapter you're in and a gold bar fo
    issuer, with IDs and verification links.
 6. **Community.** One screen of IEEE Computer Society Uniandes: four figures, one photo and three events. The whole story,
    told as steps past a pinned photo frame, and every event live on `/ieee/`.
-7. **Contact.** The question (`contactPitch`), the address as one large link, copy, résumé and profile buttons.
+7. **Contact.** The question (`home.contact`), the address as one large link, copy, résumé and profile buttons.
 
 Between Community and Contact sits the **exhibition room**, an extra without a number (Three.js, loaded only when it comes near
 the screen): six projects, each a monitor on a plinth. Hover lifts a monitor, click opens its panel, and "Open the list" opens the
@@ -36,7 +36,7 @@ PACO is off display (`offDisplay` in `lib/content.ts`): it keeps its case study,
 Botville's pictures and its 16-second tour are its real page fed with made-up agents. The tour is an animated WebP behind a button
 (`tour`, `components/Tour.tsx`): it needs no change to the content policy, never starts by itself and only downloads when asked for.
 SenecaReader belongs to Universidad de los Andes, so its page uses a drawing and public facts only. The Uniandes agent platform is parked
-(`parkedProjects` in `lib/content.ts`) until its contract allows screenshots and figures; the role stays in the timeline.
+(`lib/parked.ts`) until its contract allows screenshots and figures; the role stays in the timeline.
 OptiCloud (a course project) and the freelance work (a job, not a project) were taken off the wall; the
 freelance results live in the Experience timeline.
 

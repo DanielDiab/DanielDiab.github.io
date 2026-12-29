@@ -11,8 +11,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import sharp from "sharp";
-import { projects } from "../lib/content.ts";
+import { getContent } from "../lib/content.ts";
 
+const { projects } = getContent("en");
 const root = fileURLToPath(new URL("..", import.meta.url));
 const chrome = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const asset = (path) => pathToFileURL(join(root, path)).href;

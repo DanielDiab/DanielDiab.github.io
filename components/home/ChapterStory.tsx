@@ -10,7 +10,7 @@ import { scrollMotion } from "@/lib/motion";
 type Step = { when: string; title: string; body: string; photo: string };
 type Photo = { src: string; w: number; h: number; alt: string; caption: string };
 
-export default function ChapterStory({ steps, photos }: { steps: Step[]; photos: Photo[] }) {
+export default function ChapterStory({ t, steps, photos }: { t: { swipe: string; swiped: string }; steps: Step[]; photos: Photo[] }) {
   const [k, setK] = useState(0);
   const list = useRef<HTMLOListElement>(null);
 
@@ -81,7 +81,7 @@ export default function ChapterStory({ steps, photos }: { steps: Step[]; photos:
         <ol className="cs-dots">
           {steps.map((s, i) => <li key={i}><button type="button" tabIndex={-1} className={i === k ? "on" : ""} onClick={() => goTo(i)} /></li>)}
         </ol>
-        <span className="cs-swipe">{k < steps.length - 1 ? "Swipe" : "Swiped through"} <span className="num">{String(k + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</span></span>
+        <span className="cs-swipe">{k < steps.length - 1 ? t.swipe : t.swiped} <span className="num">{String(k + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</span></span>
       </div>
     </div>
   );

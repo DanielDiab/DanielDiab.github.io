@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import ScrollFX from "@/components/fx/ScrollFX";
 import Cursor from "@/components/fx/Cursor";
 import { bootScript } from "@/lib/theme";
+import { getContent } from "@/lib/content";
 import type { Locale } from "@/lib/i18n/locales";
 
 // The whole document. Each language has its own root layout (app/(en), app/(es)) so <html lang> is right in the
@@ -23,7 +24,7 @@ export default function Document({ locale, children }: { locale: Locale; childre
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>
-        <a className="skip" href="#main">Skip to content</a>
+        <a className="skip" href="#main">{getContent(locale).t.common.skip}</a>
         <main id="main">{children}</main>
         <Reveal />
         <ScrollFX />

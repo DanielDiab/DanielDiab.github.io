@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { fill } from "@/lib/i18n/format";
 import { RAMP, rampColor } from "@/lib/theme";
 
 // CHRO/MATIC's idea, live: fixed lightness and chroma steps in OKLCH, one hue.
-export default function PaletteDemo() {
+export default function PaletteDemo({ label }: { label: string }) {
   const [hue, setHue] = useState(30);
   return (
     <div>
@@ -14,7 +15,7 @@ export default function PaletteDemo() {
         ))}
       </div>
       <input id="ramp-hue" className="hue-range" type="range" min={0} max={360} value={hue} onChange={(e) => setHue(+e.target.value)} aria-describedby="ramp-label" />
-      <label id="ramp-label" htmlFor="ramp-hue" className="ramp-label">Hue {hue}°. Drag it: the nine steps stay evenly spaced to the eye at every hue.</label>
+      <label id="ramp-label" htmlFor="ramp-hue" className="ramp-label">{fill(label, { hue })}</label>
     </div>
   );
 }

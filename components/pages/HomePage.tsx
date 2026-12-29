@@ -3,8 +3,10 @@ import { Ask, Closing, Community, Hero, Path, Skills, Work } from "@/components/
 import SiteHeader from "@/components/fx/SiteHeader";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import type { Exhibit } from "@/components/Exhibition";
-import { onDisplay, profile, projects } from "@/lib/content";
+import { getContent, CAPABILITY_FALLBACK } from "@/lib/content";
 import { getRepos } from "@/lib/github";
+import { month } from "@/lib/i18n/format";
+import { mailto, profile } from "@/lib/profile";
 import JsonLd from "@/components/JsonLd";
 import type { Locale } from "@/lib/i18n/locales";
 import { profileJsonLd } from "@/lib/site";
@@ -16,10 +18,11 @@ const DRAWN = new Set(["charter"]);
 // A 4:3 picture fills a monitor: Kith's confirmation screen has that shape; others bring a `closeup`.
 const SCREEN: Record<string, string> = { kith: "/img/kith-held.webp" };
 
-const month = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric" });
-
 export default async function HomePage({ locale }: { locale: Locale }) {
   const repos = await getRepos(6);
+  const c = getContent(locale);
+  const { projects, t } = c;
+  const { room, drawings, cursor } = t.home;
 
   const exhibits: Exhibit[] = ROOM.map((slug) => {
     const i = projects.findIndex((p) => p.slug === slug);
@@ -30,21 +33,21 @@ export default async function HomePage({ locale }: { locale: Locale }) {
   // the room's list panel ends with the latest repositories
   const github = (
     <section className="pp-sub" aria-labelledby="gh-title">
-      <h3 id="gh-title" className="pp-h">Recently on GitHub</h3>
+      <h3 id="gh-title" className="pp-h">{room.github}</h3>
       {repos.length > 0 ? (
         <ul className="repo-list">
           {repos.map((r) => (
             <li key={r.name}>
               <a className="repo" href={r.url}>
                 <b>{r.name}</b>
-                <span className="num">{[r.language, month(r.pushedAt)].filter(Boolean).join(", ")}</span>
-                <p>{r.description ?? "No description yet."}</p>
+                <span className="num">{[r.language, month(locale, r.pushedAt.slice(0, 7))].filter(Boolean).join(", ")}</span>
+                <p>{r.description ?? room.noDescription}</p>
               </a>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="pp-text">Every repository is on <a href={profile.github}>github.com/{profile.githubUser}</a>.</p>
+        <p className="pp-text">{room.allRepos}<a href={profile.github}>github.com/{profile.githubUser}</a>.</p>
       )}
     </section>
   );
@@ -52,31 +55,30 @@ export default async function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={profileJsonLd(locale)} />
-      <SiteHeader email={profile.email} resume={profile.resume} />
-      <Hero locale={locale} />
-      <Work locale={locale} />
-      <Ask locale={locale} />
-      <Skills />
-      <Path />
-      <Community locale={locale} />
+      <SiteHeader t={t.home.header} email={profile.email} mail={mailto(c.mail)} resume={profile.resume} acts={{ email: t.common.email, resume: t.common.resume }} />
+      <Hero c={c} />
+      <Work c={c} />
+      <Ask c={c} fallback={CAPABILITY_FALLBACK} />
+      <Skills c={c} />
+      <Path c={c} />
+      <Community c={c} />
       <Shell
         locale={locale}
         projects={projects}
-        shown={onDisplay.length}
+        shown={c.onDisplay.length}
         exhibits={exhibits}
-        intro={{
-          title: "The work, on display",
-          lead: "Six projects, one per monitor. Pick one to open it.",
-          where: profile.status,
-        }}
+        t={room}
+        drawings={drawings}
+        cursor={cursor.open}
+        status={c.status}
         github={github}
       />
-      <Closing />
+      <Closing c={c} />
       {/* Drawings used as monitor screens for projects without screenshots */}
       <div hidden>
         {ROOM.filter((s) => DRAWN.has(s) || !projects.find((p) => p.slug === s)?.image).map((s) => {
           const Still = STILLS[s];
-          return Still ? <div key={s} id={`still-${s}`}><Still /></div> : null;
+          return Still ? <div key={s} id={`still-${s}`}><Still t={drawings} /></div> : null;
         })}
       </div>
     </>
