@@ -20,7 +20,9 @@ for (const q of ["reduce hallucinations", "hallucination", "alucinaciones", "alu
 // Charter's billing agent first, then documents; sales automation has nothing to do with invoices
 for (const q of ["facturas", "factura", "facturación", "facturacion", "invoice", "invoices"])
   test(`"${q}" finds agents, then documents`, () => assert.deepEqual(keys(q), [AGENTS, DOCS]));
-for (const q of ["seguridad", "seguro", "ciberseguridad", "security"]) finds(q, [EVAL]);
+for (const q of ["seguridad", "ciberseguridad", "security"]) finds(q, [EVAL]);
+// "seguro" is also an insurance policy, so it points nowhere rather than to the wrong place
+test('"seguro" matches nothing', () => assert.deepEqual(keys("seguro"), []));
 for (const q of ["kubernetes", "Kubernetes", "kubernets", "k8s", "contenedores"]) finds(q, [CLOUD]);
 
 // what already worked has to keep working
