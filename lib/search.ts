@@ -3,7 +3,7 @@
 // a concept retriever (cosine over concept vectors, a stand-in for embeddings),
 // and reciprocal rank fusion to merge them. No model, no API, no cost.
 
-import { profile, projects, services, roles, stack, credentials, education, capabilities } from "./content";
+import { profile, projects, services, roles, stack, credentials, education, capabilities } from "./content.ts";
 
 export type Doc = {
   id: string;
@@ -157,8 +157,29 @@ export type Trace = {
   concept: Hit[];
   fused: Hit[];
   concepts: string[];
+  /** only when nothing matches: the documents whose words are spelled most like the query, or none */
+  nearest: Hit[];
   ms: number;
 };
+
+// How alike two words are spelled, 0 to 1 (Dice over letter trigrams). It catches typos and
+// word forms the stemmer misses; it knows nothing about meaning.
+function trigrams(w: string): Set<string> {
+  const s = ` ${w} `, out = new Set<string>();
+  for (let i = 0; i + 3 <= s.length; i++) out.add(s.slice(i, i + 3));
+  return out;
+}
+function alike(a: Set<string>, b: Set<string>): number {
+  let n = 0;
+  for (const g of a) if (b.has(g)) n++;
+  return (2 * n) / (a.size + b.size);
+}
+
+/** True when the query contains one of the words, whatever its case, accents or ending. */
+export function mentions(query: string, words: string[]): boolean {
+  const q = new Set(tokenize(query));
+  return words.some((w) => tokenize(w).some((t) => q.has(t)));
+}
 
 const INJECTION = /(ignore (all|previous|the above)|system prompt|you are now|jailbreak|disregard|act as|olvida (las|tus) instrucciones|ignora)/i;
 
@@ -173,6 +194,21 @@ export function createIndex(docs: Doc[]) {
   const avgLen = items.reduce((s, d) => s + d.tokens.length, 0) / N;
   const df = new Map<string, number>();
   for (const d of items) for (const t of d.tf.keys()) df.set(t, (df.get(t) ?? 0) + 1);
+
+  const grams = new Map([...df.keys()].filter((t) => t.length > 3).map((t) => [t, trigrams(t)]));
+  function nearest(q: string[]): Hit[] {
+    const best = new Map<string, number>();
+    for (const t of q) {
+      if (t.length < 4) continue;
+      const g = trigrams(t);
+      for (const [w, wg] of grams) { const s = alike(g, wg); if (s >= 0.6) best.set(w, Math.max(best.get(w) ?? 0, s)); }
+    }
+    return items
+      .map((d) => ({ doc: d.doc, score: Math.max(0, ...d.tokens.map((t) => best.get(t) ?? 0)) }))
+      .filter((h) => h.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+  }
 
   function bm25(q: string[], d: Indexed): number {
     const k1 = 1.4, b = 0.75;
@@ -191,7 +227,7 @@ export function createIndex(docs: Doc[]) {
     const t0 = typeof performance !== "undefined" ? performance.now() : 0;
     const done = (tr: Omit<Trace, "ms">): Trace => ({ ...tr, ms: Math.max(0.1, (typeof performance !== "undefined" ? performance.now() : 0) - t0) });
     const q = tokenize(query);
-    const base = { query, keyword: [], concept: [], fused: [], concepts: [] as string[] };
+    const base = { query, keyword: [], concept: [], fused: [], concepts: [] as string[], nearest: [] as Hit[] };
     if (!query.trim()) return done({ ...base, blocked: "empty" });
     if (INJECTION.test(query)) return done({ ...base, blocked: "injection" });
 
@@ -209,7 +245,7 @@ export function createIndex(docs: Doc[]) {
       .sort((a, b) => b.score - a.score)
       .slice(0, 5);
 
-    if (!keyword.length && !concept.length) return done({ ...base, concepts, blocked: "off-topic" });
+    if (!keyword.length && !concept.length) return done({ ...base, concepts, nearest: nearest(q), blocked: "off-topic" });
 
     // Reciprocal rank fusion, k = 60.
     const fusedMap = new Map<string, Hit>();
@@ -222,6 +258,6 @@ export function createIndex(docs: Doc[]) {
     add(keyword);
     add(concept);
     const fused = [...fusedMap.values()].sort((a, b) => b.score - a.score).slice(0, 4);
-    return done({ query, blocked: null, keyword, concept, fused, concepts });
+    return done({ ...base, blocked: null, keyword, concept, fused, concepts });
   };
 }

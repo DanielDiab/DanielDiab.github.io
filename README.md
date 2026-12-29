@@ -11,7 +11,7 @@ Personal portfolio of Daniel Diab, built with Next.js (static export) and deploy
 - **A kinetic name:** TikTok Sans with its width and weight axes reacting to the pointer.
 - **Skill map:** every skill points to the projects that prove it, in both directions.
 - **IEEE Computer Society Uniandes:** one screen on the home page, and the whole story and every event at `/ieee/`.
-- **What I do:** a working command list. Typing filters it with an in-browser hybrid retriever (input guardrail, BM25, concept vectors, reciprocal rank fusion). `⌘K` jumps to it.
+- **What I do:** a working command list. Typing filters it with an in-browser hybrid retriever (input guardrail, BM25, concept vectors, reciprocal rank fusion). `⌘K` jumps to it. The words each service answers to are its `keywords`; `npm test` checks the searches that matter.
 - **Work, and the exhibition room as an extra:** Kith and Charter large, the other four in rows, each with one result
   (`highlight`) and a link to its case study. Near the end, a Three.js room where each project is a monitor on a plinth; click one
   to open its panel. Three.js loads only when the room comes near the screen.

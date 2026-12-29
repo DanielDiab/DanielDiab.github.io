@@ -191,6 +191,10 @@ html:not(.js) .sh { background: var(--ink); }
 .ch-ask .cmd-detail { margin-top: 6px; font-size: 1rem; }
 .cmd-row[aria-expanded="true"] .keycap { background: var(--ink); color: var(--gold); }
 .ch-ask .cmd-proof { margin-top: 0; padding: 0 14px 12px 24px; background: var(--indigo); color: var(--white); }
+.cmd-miss { padding: 16px 14px 4px; font-size: var(--s-body); font-weight: 600; }
+/* what a result does not mean, kept in view whether or not its row is open */
+.cmd-caveat { padding: 9px 14px 10px 24px; background: var(--gold); color: var(--ink); font-size: 1rem; font-weight: 700; }
+.ch-ask .cmd-caveat + .cmd-proof { padding-top: 10px; }
 .cmd-proof a { color: var(--white) !important; font-weight: 700; }
 .ch-ask .tc-steps li { padding: 4px 12px; }
 .ch-ask .lab-p { margin-bottom: 14px; }
