@@ -326,6 +326,16 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 .next-case p { font-weight: 600; }
 .next-case span { display: block; margin-bottom: 16px; }
 .next-case:hover span { color: var(--gold); }
+/* the end of a case study: where to go next, and how to reach me. The buttons drop below when the name is long */
+.case-end { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px; padding: 96px var(--m) 110px; }
+.case-end .next-case { flex: 1 0 auto; max-width: 100%; padding: 0; }
+.case-end-acts { display: flex; gap: 10px; }
+.case-end-acts .btn { white-space: nowrap; }
+@media (max-width: 560px) {
+  .case-end { padding-bottom: 72px; }
+  .case-end-acts { width: 100%; }
+  .case-end-acts .btn { flex: 1 1 0; min-height: 50px; padding: 0 16px; font-size: 1rem; }
+}
 
 /* pipeline: a real sequence, so its stages are an ordered list */
 .pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
