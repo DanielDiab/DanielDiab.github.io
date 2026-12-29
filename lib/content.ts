@@ -1,14 +1,23 @@
 // Single source of truth for everything the site says about Daniel.
 // Edit here: the home page, case studies and the "Ask" search all read from this file.
 
+// What Daniel is doing now, said once. When the master's begins, change these two lines
+// ("Master's student at Uniandes", "Since January 2027"): the hero, the room, Education and the search data follow.
+const NOW = "Starting a master’s at Uniandes in January 2027";
+const MASTERS_WHEN = "Starting January 2027";
+
+const ROLE = "AI Engineer";
+const TIMEZONE = "UTC−5";
+
 export const profile = {
   name: "Daniel Diab",
   fullName: "Daniel Felipe Diab González",
-  role: "AI Engineer",
+  role: ROLE,
   location: "Bogotá, Colombia",
-  timezone: "UTC−5",
-  // the one availability line: hero, room bar and search all read it
-  status: "Open to remote roles and AI projects · UTC−5",
+  timezone: TIMEZONE,
+  // the room bar and the search data read `status`; the hero reads `statusShort`, because the role is set large right below it
+  status: `${ROLE} · ${NOW} · ${TIMEZONE}`,
+  statusShort: `${NOW}\u00a0·\u00a0${TIMEZONE}`,
   email: "diabgonzalez9@gmail.com",
   github: "https://github.com/DanielDiab",
   githubUser: "DanielDiab",
@@ -564,6 +573,12 @@ export const roles: Role[] = [
   { when: "Nov 2022 – Nov 2024", title: "Freelance Software Developer", org: "Independent", id: "freelance", detail: "Custom web apps, automation and AI features for clients, remote. Cut a client's LLM operating cost by 25%, and built lead-generation automation that contributed to a 35% increase in client sales." },
 ];
 
+export const masters = {
+  degree: "Master’s in Systems and Computing Engineering (MISIS)",
+  school: "Universidad de los Andes",
+  when: MASTERS_WHEN,
+};
+
 export const education = {
   degree: "B.Sc. Systems and Computing Engineering",
   school: "Universidad de los Andes",
@@ -715,12 +730,12 @@ export const chapterStory = [
 
 // The question that opens the Contact chapter.
 export const contactPitch = {
-  title: ["Have a workflow AI could", "take off your plate? Let’s talk."],
-  lead: "I also consider remote AI engineering roles. I answer in English or Spanish.",
+  title: ["Working on agents,", "evaluation or RAG? Let’s talk."],
+  lead: "I answer in English or Spanish.",
 };
 
 export const headline = {
-  role: "AI Engineer",
+  role: ROLE,
   focus: "Agents, RAG and evaluation",
   sentence: "I build AI agents you can audit, and I test them before they ship.",
 };

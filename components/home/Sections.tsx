@@ -9,7 +9,7 @@ import ChapterStats from "./ChapterStats";
 import KineticName from "./KineticName";
 import SkillMap from "./SkillMap";
 import { BogotaTime } from "./BogotaTime";
-import { chapter, contactPitch, credentials, education, events, headline, onDisplay, photos, profile, projects, roles, skillGroups, toolbox } from "@/lib/content";
+import { chapter, contactPitch, credentials, education, events, headline, masters, onDisplay, photos, profile, projects, roles, skillGroups, toolbox } from "@/lib/content";
 
 // The home page's chapters, in reading order. Each one is a flat field of one colour.
 
@@ -61,7 +61,7 @@ export function Hero() {
   return (
     <section id="about" className="hero2 field-indigo" data-progress="exit" aria-label="Introduction">
       <div className="h2-top hl" style={css({ "--i": 0 })}>
-        <p className="h2-avail"><i aria-hidden="true" />{profile.status}</p>
+        <p className="h2-avail"><i aria-hidden="true" />{profile.statusShort}</p>
         <p className="h2-where">Bogotá <BogotaTime /></p>
       </div>
 
@@ -168,7 +168,6 @@ export function Ask() {
       <div className="lab">
         <div className="lab-ask rise">
           <CommandList />
-          <p className="lab-terms">Projects are fixed in scope and quoted after a 30-minute call, in English or Spanish.</p>
         </div>
         <div className="lab-trace rise" style={css({ "--i": 1 })}>
           <h3 className="lab-h">Watch an agent run</h3>
@@ -218,7 +217,9 @@ export function Path() {
         <div className="pa-side">
           <aside className="pa-edu rise" style={css({ "--i": 2 })} aria-label="Education">
             <p className="pa-edu-k">Education</p>
-            <h3>{education.degree}</h3>
+            <h3>{masters.degree}</h3>
+            <p>{masters.school} · {masters.when}</p>
+            <h3 className="pa-edu-next">{education.degree}</h3>
             <p>{education.school}</p>
             <dl>
               <div><dt>When</dt><dd>{education.when}</dd></div>
@@ -279,7 +280,7 @@ export function Closing() {
     <section className="cl field-indigo" aria-labelledby="hello-title" data-reveal>
       <span id="hello" className="anchor" />
       <p className="chh-n rise"><span className="num">07</span><span>Contact</span></p>
-      <h2 id="hello-title" className="display cl-title"><span className="cl-l"><Split text={contactPitch.title[0]} /></span> <span className="cl-l"><Split text={contactPitch.title[1]} delay={5} /></span></h2>
+      <h2 id="hello-title" className="display cl-title"><span className="cl-l"><Split text={contactPitch.title[0]} /></span> <span className="cl-l"><Split text={contactPitch.title[1]} delay={contactPitch.title[0].split(" ").length} /></span></h2>
       <p className="cl-lead rise" style={css({ "--i": 4 })}>{contactPitch.lead}</p>
       <a className="cl-mail rise" style={css({ "--i": 5 })} href={`mailto:${profile.email}?subject=Hello%20Daniel`} data-cursor="Write">
         <span>{profile.email}</span>

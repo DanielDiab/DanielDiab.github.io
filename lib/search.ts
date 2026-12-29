@@ -3,7 +3,7 @@
 // a concept retriever (cosine over concept vectors, a stand-in for embeddings),
 // and reciprocal rank fusion to merge them. No model, no API, no cost.
 
-import { profile, projects, services, roles, stack, credentials, education, capabilities } from "./content.ts";
+import { profile, projects, services, roles, stack, credentials, education, masters, capabilities } from "./content.ts";
 
 export type Doc = {
   id: string;
@@ -105,7 +105,7 @@ export function buildDocs(): Doc[] {
     title: "Contact and availability",
     href: "/#contact",
     kind: "Contact",
-    text: `contact hire email available job role freelance project ${profile.status} ${profile.email} ${profile.location} remote`,
+    text: `contact hire email available job role project ${profile.status} ${profile.email} ${profile.location} remote`,
     answer: `${profile.status}. Email ${profile.email}, or reach me on LinkedIn.`,
   });
   docs.push({
@@ -121,8 +121,8 @@ export function buildDocs(): Doc[] {
     title: "Education",
     href: "/#about",
     kind: "About",
-    text: `${education.degree} ${education.school} ${education.when} ${education.detail} university degree graduate student`,
-    answer: `${education.degree}, ${education.school}, ${education.when}. ${education.detail}.`,
+    text: `${masters.degree} ${masters.when} master maestria ${education.degree} ${education.school} ${education.when} ${education.detail} university degree graduate student`,
+    answer: `${masters.degree}, ${masters.school}. ${masters.when}. ${education.degree}, ${education.school}, ${education.when}. ${education.detail}.`,
   });
   roles.forEach((r, i) =>
     docs.push({ id: `role-${i}`, title: `${r.title}, ${r.org}`, href: "/#about", kind: "Role", text: `${r.title} ${r.org} ${r.detail} ${r.when}`, answer: `${r.title} at ${r.org} (${r.when}). ${r.detail}` })
