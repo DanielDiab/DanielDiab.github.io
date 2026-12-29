@@ -131,7 +131,7 @@ function OptiCloud() {
 }
 
 export const STILL_BG: Record<string, string> = {
-  charter: "#fbf4e4",
+  charter: C.bone, // "#fbf4e4" behind a terminal screenshot
   kith: C.maroon,
   senecareader: C.bone,
   botville: C.ink,

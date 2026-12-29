@@ -326,6 +326,16 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 .next-case p { font-weight: 600; }
 .next-case span { display: block; margin-bottom: 16px; }
 .next-case:hover span { color: var(--gold); }
+/* the end of a case study: where to go next, and how to reach me. The buttons drop below when the name is long */
+.case-end { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px; padding: 96px var(--m) 110px; }
+.case-end .next-case { flex: 1 0 auto; max-width: 100%; padding: 0; }
+.case-end-acts { display: flex; gap: 10px; }
+.case-end-acts .btn { white-space: nowrap; }
+@media (max-width: 560px) {
+  .case-end { padding-bottom: 72px; }
+  .case-end-acts { width: 100%; }
+  .case-end-acts .btn { flex: 1 1 0; min-height: 50px; padding: 0 16px; font-size: 1rem; }
+}
 
 /* pipeline: a real sequence, so its stages are an ordered list */
 .pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
@@ -523,19 +533,21 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 .tc-steps li { position: relative; display: grid; grid-template-columns: 2.2em minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; padding: 7px 12px; opacity: 0.42; transition: opacity 0.3s ease, background-color 0.3s ease, color 0.3s ease; overflow: hidden; }
 .tc-n { color: var(--gold); font-size: var(--s-small); }
 .tc-k { font-weight: 700; }
-.tc-k em { display: block; font-style: normal; font-weight: 500; font-size: 0.875rem; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* its own row, under the name and the technology, so it reads whole at every width */
+.tc-d { grid-column: 2 / -1; font-weight: 500; font-size: 0.875rem; line-height: 1.35; opacity: 0.75; }
 .tc-k { min-width: 0; }
 .tc-tech { font-size: var(--s-small); font-weight: 700; color: var(--gold); text-align: right; }
 .tc-steps li.done { opacity: 1; }
 .tc-steps li.run { opacity: 1; background: var(--gold); color: var(--ink); }
 .tc-steps li.run .tc-n, .tc-steps li.run .tc-tech { color: var(--ink); }
-.tc-steps li.run .tc-k em { opacity: 0.85; }
+.tc-steps li.run .tc-d { opacity: 0.85; }
 .tc-steps li.run::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--ink); transform-origin: left; animation: fill 0.7s linear both; }
 @keyframes fill { from { transform: scaleX(0); } }
 .tc-steps li.block { opacity: 1; background: #a2413e; color: var(--white); }
 .tc-steps li.block .tc-n, .tc-steps li.block .tc-tech { color: var(--white); }
+.tc-steps li.block .tc-d { opacity: 1; }
 .tc-steps li.skip { opacity: 0.18; }
 .tc-foot { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; padding-top: 12px; font-size: var(--s-small); font-weight: 600; color: var(--gold); }
 .tc-stop { color: var(--white); }
-@media (max-width: 560px) { .tc-k em { display: none; } .trace-card { padding: 16px; } }
+@media (max-width: 560px) { .trace-card { padding: 16px; } }
 @media (prefers-reduced-motion: reduce) { .tc-dot, .tc-q, .tc-steps li.run::after { animation: none; } }

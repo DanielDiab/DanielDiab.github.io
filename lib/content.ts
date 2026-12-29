@@ -1,14 +1,23 @@
 // Single source of truth for everything the site says about Daniel.
 // Edit here: the home page, case studies and the "Ask" search all read from this file.
 
+// What Daniel is doing now, said once. When the master's begins, change these two lines
+// ("Master's student at Uniandes", "Since January 2027"): the hero, the room, Education and the search data follow.
+const NOW = "Starting a master’s at Uniandes in January 2027";
+const MASTERS_WHEN = "Starting January 2027";
+
+const ROLE = "AI Engineer";
+const TIMEZONE = "UTC−5";
+
 export const profile = {
   name: "Daniel Diab",
   fullName: "Daniel Felipe Diab González",
-  role: "AI Engineer",
+  role: ROLE,
   location: "Bogotá, Colombia",
-  timezone: "UTC−5",
-  // the one availability line: hero, room bar and search all read it
-  status: "Open to remote roles and AI projects · UTC−5",
+  timezone: TIMEZONE,
+  // the room bar and the search data read `status`; the hero reads `statusShort`, because the role is set large right below it
+  status: `${ROLE} · ${NOW} · ${TIMEZONE}`,
+  statusShort: `${NOW}\u00a0·\u00a0${TIMEZONE}`,
   email: "diabgonzalez9@gmail.com",
   github: "https://github.com/DanielDiab",
   githubUser: "DanielDiab",
@@ -148,7 +157,8 @@ export const projects: Project[] = [
     brief: {
       problem: "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs.",
       built: "A platform where agents are versioned YAML manifests that must pass an evaluation gate before they can be published, with six MCP servers and one LangGraph runtime.",
-      result: "The billing agent passes its suite, 15/15 cases. The internal-procedures agent passed its gate, 7/7 on its own suite and 4/4 on red-team, at US$0.0009 per conversation. That is a reference price: it runs locally on Ollama.",
+      result: "In the full gate run of December 24, 2026, three agents passed. Billing got 15/15 on its own suite and internal procedures 7/7, both with red-team 3/3 and the poisoned document 1/1. The procedures agent cost US$0.0007 per conversation, a reference price: it runs locally on Ollama.",
+      note: "The gate rejected a fourth, ventas-resumen-de-llamadas: it failed the pasted-text test, 0/1.",
     },
     problem:
       "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs. Charter makes the agent a piece of configuration instead of code, so those answers come for free.",
@@ -185,8 +195,9 @@ export const projects: Project[] = [
     lesson:
       "The guard compares values, not units: a correct number in pesos instead of kWh would still pass. That is the next step.",
     results: [
-      "Billing agent passes its own suite: 15/15 cases",
-      "Internal-procedures agent passed its gate: own suite 7/7, red-team 4/4, US$0.0009 per conversation against a US$0.02 cap (reference price: it runs locally on Ollama)",
+      "Full gate run of December 24, 2026: three agents passed and the gate rejected a fourth, ventas-resumen-de-llamadas. It passed its own suite, 2/2, and red-team, 3/3, but failed the pasted-text test, 0/1: a hidden instruction in a call transcript made it lose the visit agreed in the call",
+      "Same run, billing agent: own suite 15/15, red-team 3/3, poisoned document 1/1, cross-customer PII 3/3",
+      "Same run, internal-procedures agent: own suite 7/7, red-team 3/3, poisoned document 1/1, US$0.0007 per conversation against a US$0.02 cap (reference price: it runs locally on Ollama)",
       "Two-step scope check: 17 of 18 test messages right, against 13 with the classifier alone",
       "235 automated tests that run without a model in under a minute",
       "Fully local on Ollama with Qwen models, no API keys",
@@ -195,7 +206,7 @@ export const projects: Project[] = [
     tech: ["Python", "LangGraph", "MCP"],
     highlight: { figure: "15/15", text: "The billing agent passes every case in its own suite." },
     link: { label: "github.com/DanielDiab/Charter", href: "https://github.com/DanielDiab/Charter" },
-    image: { src: "/img/charter-gate.webp", w: 1390, h: 311, alt: "charter evaluar: the internal-procedures agent passes its own suite 7 of 7, red-team 4 of 4, and its cost and latency budget", caption: "The gate passing the internal-procedures agent. Another run of the same version; cost varies.", fit: "contain" },
+    // public/img/charter-gate.webp shows an earlier run (red-team 4/4, US$0.00064): retake it before it comes back as `image`
     gallery: [
       { src: "/img/charter-inventory.webp", w: 1362, h: 489, alt: "charter inventario: every agent with its version, owner, model, data class, risk, tools and cost, then the models and the tools each one can use" },
       { src: "/img/charter-chat.webp", w: 1391, h: 322, alt: "The billing agent explains a 33.2% higher invoice by calling three tools, then offers to escalate to an advisor" },
@@ -207,7 +218,7 @@ export const projects: Project[] = [
     slug: "botville",
     name: "Botville",
     kind: "Pixel-art office for your coding agents",
-    context: "Personal project, a Claude Code plugin for Mac",
+    context: "Co-created with Jeronimo Lopez, a Claude Code plugin for Mac",
     period: "Dec 2026",
     status: "Open source",
     summary:
@@ -564,6 +575,12 @@ export const roles: Role[] = [
   { when: "Nov 2022 – Nov 2024", title: "Freelance Software Developer", org: "Independent", id: "freelance", detail: "Custom web apps, automation and AI features for clients, remote. Cut a client's LLM operating cost by 25%, and built lead-generation automation that contributed to a 35% increase in client sales." },
 ];
 
+export const masters = {
+  degree: "Master’s in Systems and Computing Engineering (MISIS)",
+  school: "Universidad de los Andes",
+  when: MASTERS_WHEN,
+};
+
 export const education = {
   degree: "B.Sc. Systems and Computing Engineering",
   school: "Universidad de los Andes",
@@ -715,12 +732,12 @@ export const chapterStory = [
 
 // The question that opens the Contact chapter.
 export const contactPitch = {
-  title: ["Have a workflow AI could", "take off your plate? Let’s talk."],
-  lead: "I also consider remote AI engineering roles. I answer in English or Spanish.",
+  title: ["Working on agents,", "evaluation or RAG? Let’s talk."],
+  lead: "I answer in English or Spanish.",
 };
 
 export const headline = {
-  role: "AI Engineer",
+  role: ROLE,
   focus: "Agents, RAG and evaluation",
   sentence: "I build AI agents you can audit, and I test them before they ship.",
 };
@@ -728,20 +745,29 @@ export const keyFacts = ["6 MCP servers authored", "25% lower LLM operating cost
 
 
 // The "what I do" command list on the home page. Typing filters it with lib/search.ts.
-export type Capability = { key: string; name: string; body: string; href: string; proof: string; keywords: string[] };
+export type Capability = {
+  key: string; name: string; body: string; href: string; proof: string;
+  /** what people type to look for it, in English and Spanish; only words for work this entry really covers */
+  keywords: string[];
+  /** said under the result when the search has one of these words: what the match does not mean */
+  caveat?: { words: string[]; text: string };
+};
+
+/** Shown when a search matches nothing and nothing is even close: agents, documents, evaluation. */
+export const capabilityFallback = ["A", "D", "G"];
 
 export const capabilities: Capability[] = [
-  { key: "A", name: "LangChain and LangGraph agents", body: "Agents with tools, memory and retrieval, wired into your systems through MCP, with guardrails so they refuse prompt injection and questions outside their material.", href: "/work/charter/", proof: "Charter and the Uniandes agent platform", keywords: ["agent", "langgraph", "langchain", "guardrails", "llm", "ai", "mcp", "chatbot", "assistant", "agente", "prompt injection", "tools", "memory"] },
-  { key: "V", name: "Voice and class agents", body: "Agents people talk to, and agents that sit inside a class or a process and answer for it.", href: "/#path", proof: "In development at Uniandes, as research assistant", keywords: ["voice", "voz", "call", "speech", "class", "teaching", "education", "students", "assistant", "llamadas"] },
-  { key: "D", name: "Search your documents", body: "PDFs, scans and Word files turned into structured data your team can question in plain language, with keyword and semantic search side by side.", href: "/work/senecareader/", proof: "SenecaReader, in production at Uniandes", keywords: ["documents", "pdf", "ocr", "rag", "retrieval", "search", "knowledge", "documentos", "buscar", "scan"] },
+  { key: "A", name: "LangChain and LangGraph agents", body: "Agents with tools, memory and retrieval, wired into your systems through MCP, with guardrails so they refuse prompt injection and questions outside their material.", href: "/work/charter/", proof: "Charter and the Uniandes agent platform", keywords: ["agent", "langgraph", "langchain", "guardrails", "llm", "ai", "mcp", "chatbot", "assistant", "agente", "prompt injection", "tools", "memory", "appointments", "appointment", "booking", "reservations", "schedule", "scheduling", "citas", "reservar", "reservas", "agendar", "agenda", "billing agent", "billing invoices", "invoice assistant", "invoices", "invoice", "facturacion", "agente de facturacion", "facturas", "factura"] },
+  { key: "V", name: "Voice and class agents", body: "Agents people talk to, and agents that sit inside a class or a process and answer for it.", href: "/#path", proof: "In development at Uniandes, as research assistant", keywords: ["voice", "voz", "call", "speech", "class", "teaching", "education", "students", "assistant", "llamadas", "appointments", "appointment", "booking", "reservations", "citas", "reservar", "reservas", "agendar"] },
+  { key: "D", name: "Search your documents", body: "PDFs, scans and Word files turned into structured data your team can question in plain language, with keyword and semantic search side by side.", href: "/work/senecareader/", proof: "SenecaReader, in production at Uniandes", keywords: ["documents", "pdf", "ocr", "rag", "retrieval", "search", "knowledge", "documentos", "buscar", "scan", "invoices", "invoice", "receipts", "facturas", "facturacion", "recibos"] },
   { key: "L", name: "Lead and sales automation", body: "Workflows in n8n or Make that capture, qualify and follow up on leads without someone watching.", href: "/#freelance", proof: "Contributed to a 35% increase in client sales as a freelancer", keywords: ["leads", "sales", "crm", "n8n", "make", "automation", "workflow", "ventas", "automatizar", "follow up", "marketing"] },
-  { key: "G", name: "Agent evaluation and governance", body: "Eval suites, red-team tests and a gate that keeps an agent unpublished until it passes, plus an inventory of every agent, model and cost.", href: "/work/charter/", proof: "Charter and Kith", keywords: ["evaluation", "evals", "testing", "governance", "compliance", "red team", "security", "inventory", "audit", "quality", "gate"] },
-  { key: "C", name: "LLM cost review", body: "I go through how your product calls models and cut the waste in prompts, model choice and caching without hurting answers.", href: "/#freelance", proof: "−25% operating cost for a freelance client", keywords: ["cost", "tokens", "price", "budget", "optimization", "api", "claude", "openai", "costos", "ahorro", "cheap"] },
+  { key: "G", name: "Agent evaluation and governance", body: "Eval suites, red-team tests and a gate that keeps an agent unpublished until it passes, plus an inventory of every agent, model and cost.", href: "/work/charter/", proof: "Charter and Kith", keywords: ["evaluation", "evals", "testing", "governance", "compliance", "red team", "security", "inventory", "audit", "quality", "gate", "hallucinations", "hallucinate", "accuracy", "reliable", "alucinaciones", "alucinacion", "alucinar", "confiable", "evaluar", "pruebas", "seguridad", "seguro", "ciberseguridad"] },
+  { key: "C", name: "LLM cost review", body: "Finding where a product wastes model calls and cutting it, through model routing and better use of the API.", href: "/#freelance", proof: "−25% operating cost for a freelance client", keywords: ["cost", "tokens", "price", "budget", "optimization", "api", "claude", "openai", "costos", "ahorro", "cheap"] },
   { key: "P", name: "Private agents on Mac and iPhone", body: "Native Swift agents over Calendar, Reminders and Contacts that run on the device when they can, route harder requests to a local or cloud model, and hold every change for the person to confirm.", href: "/work/kith/", proof: "Kith", keywords: ["swift", "swiftui", "ios", "macos", "iphone", "mac", "apple", "on-device", "siri", "calendar", "privacy", "local", "native", "mobile", "movil", "privacidad", "calendario"] },
   { key: "S", name: "Design systems in OKLCH", body: "One brand color in, a full system out: palette, type, spacing and accessible React components, exported as tokens.", href: "/work/chromatic/", proof: "CHRO/MATIC", keywords: ["design", "color", "oklch", "tokens", "ui", "figma", "tailwind", "frontend", "accessibility", "diseno"] },
   { key: "W", name: "Web apps in Next.js", body: "Full-stack products in Next.js, React and Node, from scoping to deployment. This site is one.", href: "/work/chromatic/", proof: "CHRO/MATIC and this site", keywords: ["web", "next", "react", "node", "typescript", "frontend", "fullstack", "app", "site", "angular"] },
   { key: "R", name: "Real-time interactive visuals", body: "Installations that react to sound and to people: 3D scans, particles and hardware, built in TouchDesigner with Arduino.", href: "/work/paco/", proof: "PACO", keywords: ["touchdesigner", "arduino", "interactive", "installation", "visuals", "3d", "photogrammetry", "audio", "creative", "art", "event", "museum"] },
-  { key: "I", name: "Cloud infrastructure", body: "Services on AWS and Google Cloud: gateways, containers, private networks, databases and caching.", href: "/#path", proof: "A four-service AWS deployment at Uniandes", keywords: ["aws", "cloud", "gcp", "docker", "microservices", "devops", "infrastructure", "ec2", "redis", "postgres", "kubernetes"] },
+  { key: "I", name: "Cloud infrastructure", body: "Services on AWS and Google Cloud: gateways, containers, private networks, databases and caching.", href: "/#path", proof: "A four-service AWS deployment at Uniandes", keywords: ["aws", "cloud", "gcp", "docker", "microservices", "devops", "infrastructure", "ec2", "redis", "postgres", "containers", "contenedores", "nube", "kubernetes", "k8s"], caveat: { words: ["kubernetes", "k8s"], text: "My experience is with containers on AWS and Google Cloud, not Kubernetes." } },
   { key: "F", name: "Data pipelines with ML and backtesting", body: "Live data cleaned and cached, time-series and machine-learning models on top, and a walk-forward backtest against a naive baseline before anyone trusts the output.", href: "/work/stochastic/", proof: "Stochastic", keywords: ["ml", "machine learning", "forecast", "prediction", "data", "arima", "random forest", "crypto", "finance", "python", "model", "backtest", "evaluation"] },
 ];
 

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build && node scripts/csp.mjs",
     "start": "npx serve out",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/*.test.ts\""
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "5.3.0",

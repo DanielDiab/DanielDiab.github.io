@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 // The hero's centrepiece: a request running through the kind of agent Daniel builds, step by step,
 // with the skill behind each step. It loops, and it is labelled as an
 // illustration: figures are illustrative per step,
-// modelled on Charter's real budgets (US$0.0009 per conversation in the documented gate run).
+// modelled on Charter's real budgets (US$0.0007 to US$0.0010 per conversation in the gate run of December 24, 2026).
 
 const STEPS = [
   { k: "Input guard", d: "Blocks injection and off-topic questions before the model runs", tech: "Guardrails", ms: 4, tok: 0 },
@@ -60,8 +60,9 @@ export default function AgentTrace() {
           return (
             <li key={s.k} className={state}>
               <span className="tc-n num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="tc-k">{s.k}<em>{s.d}</em></span>
+              <span className="tc-k">{s.k}</span>
               <span className="tc-tech">{s.tech}</span>
+              <span className="tc-d">{s.d}</span>
             </li>
           );
         })}

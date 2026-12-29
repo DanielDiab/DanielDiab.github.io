@@ -130,10 +130,16 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
         </div>
       </section>
 
-      <Link href={`/work/${next.slug}/`} className="next-case field-ink">
-        <span className="display" style={fit(next.name)}>{next.name}</span>
-        <p>Next case study</p>
-      </Link>
+      <div className="case-end field-ink">
+        <Link href={`/work/${next.slug}/`} className="next-case">
+          <span className="display" style={fit(next.name)}>{next.name}</span>
+          <p>Next case study</p>
+        </Link>
+        <p className="case-end-acts">
+          <a className="btn btn-light" href={`mailto:${profile.email}?subject=Hello%20Daniel`}>Email me</a>
+          <a className="btn" href={profile.resume} download>Résumé (PDF)</a>
+        </p>
+      </div>
     </article>
     <Footer />
     </>

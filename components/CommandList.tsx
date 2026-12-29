@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { capabilities } from "@/lib/content";
-import { buildCapabilityDocs, createIndex, type Trace } from "@/lib/search";
+import { capabilities, capabilityFallback, profile } from "@/lib/content";
+import { buildCapabilityDocs, createIndex, mentions, type Trace } from "@/lib/search";
 import { scrollMotion } from "@/lib/motion";
+
+const hits = (n: number, kind: string) => `${n} ${kind} hit${n === 1 ? "" : "s"}`;
+const byKey = (keys: string[]) => keys.map((k) => capabilities.find((c) => c.key === k)!).filter(Boolean);
 
 // What I do, set as a command menu. Typing runs a small hybrid retriever:
 // input guardrail, BM25 keyword search, concept search, reciprocal rank fusion. No API.
@@ -15,7 +18,11 @@ export default function CommandList() {
   const input = useRef<HTMLInputElement>(null);
 
   const trace: Trace | null = q.trim() ? search(q) : null;
-  const rows = !trace ? capabilities : trace.blocked ? [] : trace.fused.map((h) => capabilities.find((c) => c.key === h.doc.id)!).filter(Boolean);
+  const missed = trace?.blocked === "off-topic";
+  const close = missed && trace.nearest.length > 0;
+  const rows = !trace ? capabilities
+    : missed ? byKey(close ? trace.nearest.map((h) => h.doc.id) : capabilityFallback)
+    : trace.blocked ? [] : byKey(trace.fused.map((h) => h.doc.id));
   const current = rows.find((r) => r.key === sel) ?? rows[0];
 
   useEffect(() => {
@@ -54,10 +61,15 @@ export default function CommandList() {
         id="cmd-input" ref={input} className="cmd-input" type="search" autoComplete="off" spellCheck={false}
         placeholder="Search what I do"
         value={q}
-        onChange={(e) => setQ(e.target.value)}
+        onChange={(e) => { setQ(e.target.value); setSel(""); /* a new search opens its first result */ }}
         onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); move(rows[0]?.key === current?.key ? 0 : 1); document.getElementById(`cmd-${current?.key}`)?.focus(); } }}
         aria-controls="cmd-list"
       />
+      {missed && (
+        <p className="cmd-empty cmd-miss" role="status">
+          {close ? "No exact match. These are the closest things I do" : "Nothing I do matches that, so I won\u2019t pretend. These are things I do"}, or <a href={`mailto:${profile.email}?subject=Hello%20Daniel`}>email me</a> and ask.
+        </p>
+      )}
       {/* a list of buttons that each expand their answer; arrow keys and letters move between them */}
       <ul className="cmd-list" id="cmd-list" aria-label="What I do" onKeyDown={onListKey}>
         {rows.map((c) => {
@@ -79,6 +91,7 @@ export default function CommandList() {
                   </span>
                 )}
               </button>
+              {c.caveat && trace && mentions(q, c.caveat.words) && <p className="cmd-caveat">{c.caveat.text}</p>}
               {on && (
                 <p className="cmd-detail cmd-proof">
                   <span>Done before: {c.proof}.</span>
@@ -90,10 +103,9 @@ export default function CommandList() {
         })}
       </ul>
       {trace?.blocked === "injection" && <p className="cmd-empty" role="status">The input guardrail stopped that. It reads like an instruction, not a question. Try &ldquo;documents&rdquo; or &ldquo;sales&rdquo;.</p>}
-      {trace?.blocked === "off-topic" && <p className="cmd-empty" role="status">Nothing I do matches that, so I won&apos;t pretend. Try &ldquo;PDF&rdquo;, &ldquo;AWS&rdquo; or &ldquo;costs&rdquo;.</p>}
       <p className="cmd-trace" aria-live="polite">
         {trace && !trace.blocked
-          ? <>Ranked in {trace.ms.toFixed(1)} ms: {trace.keyword.length} keyword hits, {trace.concept.length} concept hits{trace.concepts.length ? ` (${trace.concepts.join(", ")})` : ""}, fused by reciprocal rank. Runs in your browser.</>
+          ? <>Ranked in {trace.ms.toFixed(1)} ms: {hits(trace.keyword.length, "keyword")}, {hits(trace.concept.length, "concept")}{trace.concepts.length ? ` (${trace.concepts.join(", ")})` : ""}, fused by reciprocal rank. Runs in your browser.</>
           : <span className="cmd-key"><kbd>⌘K</kbd> jumps here.</span>}
       </p>
     </div>
