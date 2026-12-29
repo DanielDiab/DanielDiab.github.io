@@ -188,7 +188,7 @@ export const projects: Project[] = [
       "Billing agent passes its own suite: 15/15 cases",
       "Internal-procedures agent passed its gate: own suite 7/7, red-team 4/4, US$0.0009 per conversation against a US$0.02 cap (reference price: it runs locally on Ollama)",
       "Two-step scope check: 17 of 18 test messages right, against 13 with the classifier alone",
-      "85 automated tests that run without a model in under 20 seconds",
+      "235 automated tests that run without a model in under a minute",
       "Fully local on Ollama with Qwen models, no API keys",
     ],
     stack: ["Python", "LangGraph", "MCP", "Ollama", "SQLite", "Pytest"],
@@ -226,7 +226,7 @@ export const projects: Project[] = [
       },
       {
         title: "An office you read at a glance",
-        body: "Agents that work sit at a desk, free ones wander around, and the ones that need you raise a “!”. The whole interface is one page drawn on a canvas, with five maps and a wardrobe for every robot.",
+        body: "Agents that work sit at a desk, free ones wander around, and the ones that need you raise a “!”. The whole interface is one page drawn on a canvas, with seven maps and a wardrobe for every robot.",
       },
       {
         title: "Messages with a queue",
