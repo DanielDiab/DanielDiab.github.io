@@ -218,7 +218,7 @@ export const projects: Project[] = [
     slug: "botville",
     name: "Botville",
     kind: "Pixel-art office for your coding agents",
-    context: "Personal project, a Claude Code plugin for Mac",
+    context: "Co-created with Jeronimo Lopez, a Claude Code plugin for Mac",
     period: "Dec 2026",
     status: "Open source",
     summary:
