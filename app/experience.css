@@ -179,7 +179,10 @@ html:not(.js) .sh { background: var(--ink); }
 .lab { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
 .lab-h { margin-bottom: 10px; font-size: var(--s-lead); font-weight: 800; font-stretch: 130%; text-transform: uppercase; letter-spacing: -0.01em; }
 .lab-p { max-width: 52ch; margin-bottom: 22px; opacity: 0.8; }
-.lab-trace { position: sticky; top: 84px; }
+/* the card follows the list only where all of it fits under the header; the heights are the card's tallest at each width */
+@media (min-width: 1426px) and (min-height: 807px), (min-width: 1226px) and (min-height: 845px), (min-width: 1101px) and (min-height: 912px), (min-width: 901px) and (min-height: 1068px) {
+  .lab-trace { position: sticky; top: 84px; }
+}
 .ch-ask .cmd-input { height: 56px; font-size: 1.375rem; }
 .ch-ask .cmd-list { margin-top: 10px; }
 .ch-ask .cmd-row { padding: 6px 14px 7px; }
@@ -359,7 +362,6 @@ html:not(.js) .sh { background: var(--ink); }
   /* on a phone the arrow says it; the words stay for screen readers */
   .pl-go-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .pl-go svg { width: 22px; height: 22px; }
-  .lab-trace { position: static; }
   /* on a phone the line above the skills names the projects, so the cards would say it twice */
   .sm { grid-template-rows: none; gap: 10px; }
   .sm-status, .sm-skills { grid-column: 1; grid-row: auto; }

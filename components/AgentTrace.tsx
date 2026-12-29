@@ -60,8 +60,9 @@ export default function AgentTrace() {
           return (
             <li key={s.k} className={state}>
               <span className="tc-n num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="tc-k">{s.k}<em>{s.d}</em></span>
+              <span className="tc-k">{s.k}</span>
               <span className="tc-tech">{s.tech}</span>
+              <span className="tc-d">{s.d}</span>
             </li>
           );
         })}
