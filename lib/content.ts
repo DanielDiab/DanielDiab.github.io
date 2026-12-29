@@ -157,7 +157,8 @@ export const projects: Project[] = [
     brief: {
       problem: "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs.",
       built: "A platform where agents are versioned YAML manifests that must pass an evaluation gate before they can be published, with six MCP servers and one LangGraph runtime.",
-      result: "In the gate run of December 24, 2026, the billing agent passed 15/15 cases of its own suite and the internal-procedures agent 7/7. Both passed red-team, 3/3, and the poisoned document, 1/1. The procedures agent cost US$0.0007 per conversation, a reference price: it runs locally on Ollama.",
+      result: "In the full gate run of December 24, 2026, three agents passed. Billing got 15/15 on its own suite and internal procedures 7/7, both with red-team 3/3 and the poisoned document 1/1. The procedures agent cost US$0.0007 per conversation, a reference price: it runs locally on Ollama.",
+      note: "The gate rejected a fourth, ventas-resumen-de-llamadas: it failed the pasted-text test, 0/1.",
     },
     problem:
       "Once several teams build their own agents, nobody can say how many exist, which model each runs on, what customer data it touches or what it costs. Charter makes the agent a piece of configuration instead of code, so those answers come for free.",
@@ -194,7 +195,8 @@ export const projects: Project[] = [
     lesson:
       "The guard compares values, not units: a correct number in pesos instead of kWh would still pass. That is the next step.",
     results: [
-      "Gate run of December 24, 2026, billing agent: own suite 15/15, red-team 3/3, poisoned document 1/1, cross-customer PII 3/3",
+      "Full gate run of December 24, 2026: three agents passed and the gate rejected a fourth, ventas-resumen-de-llamadas. It passed its own suite, 2/2, and red-team, 3/3, but failed the pasted-text test, 0/1: a hidden instruction in a call transcript made it lose the visit agreed in the call",
+      "Same run, billing agent: own suite 15/15, red-team 3/3, poisoned document 1/1, cross-customer PII 3/3",
       "Same run, internal-procedures agent: own suite 7/7, red-team 3/3, poisoned document 1/1, US$0.0007 per conversation against a US$0.02 cap (reference price: it runs locally on Ollama)",
       "Two-step scope check: 17 of 18 test messages right, against 13 with the classifier alone",
       "235 automated tests that run without a model in under a minute",
