@@ -70,6 +70,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
         projects={projects}
         shown={c.onDisplay.length}
         exhibits={exhibits}
+        inEnglish={t.common.inEnglish}
         t={room}
         drawings={drawings}
         cursor={cursor.open}

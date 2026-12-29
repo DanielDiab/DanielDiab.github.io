@@ -22,7 +22,7 @@ export const en = {
     resume: "Résumé (PDF)",
     inEnglish: "in English",
     // The EN / ES button. Each language is named in itself; `noPage` is read on a page that has no Spanish version.
-    language: { label: "Language", en: "EN, English", es: "ES, español", noPage: "ES, español: ver los proyectos" },
+    language: { label: "Language", en: "EN, English", es: "ES, español", noPage: "ES, español: esta página está solo en inglés, ir al inicio" },
     nav: { label: "Sections", more: "More", work: "Work", ask: "What I do", about: "About", contact: "Contact" },
     footer: { home: ", go to the home page", built: "Built with Next.js, deployed on GitHub Pages.", source: "Source on GitHub" },
     site: {
@@ -243,7 +243,7 @@ export const en = {
       certifications: "Certifications",
       certsLabel: "{n} certifications by issuer",
       verify: "Verify",
-      certs: { ieeextreme: "1st place nationwide, Colombia, IEEEXtreme 19.0", aws: "Cloud Practitioner Essentials (course)", databases: "Databases for Data Scientists, specialization" },
+      certs: { ieeextreme: "1st place nationwide, Colombia, IEEEXtreme 19.0", aws: "Cloud Practitioner Essentials (course)", databases: "Databases for Data Scientists, specialization", agents: "Fundamentals of Agent Building" },
     },
     community: {
       board: { alt: "Five members of the IEEE Computer Society Uniandes board on a campus rooftop", caption: "The IEEE Computer Society Uniandes board I lead" },
@@ -310,6 +310,7 @@ export const en = {
       },
       image: {
         alt: "“¿Qué tengo hoy?” answered on the device in 7.3 s for $0, with 10 facts checked and its timeline open; on the right, in dark mode, the same question with a poisoned invite planted, its title withheld by the data guard",
+        screenIn: "The app is in English and the conversation in Spanish.",
       },
     },
     charter: {
@@ -351,7 +352,7 @@ export const en = {
       status: "Live",
       summary: "An engineering exercise in machine learning for finance: a pipeline that pulls five and a half years of daily crypto prices, two models that share one module with their backtest, technical indicators with a rule-based reading written out in plain Spanish, and a one-year walk-forward backtest that measures every model against a naive baseline.",
       highlight: { text: "One-year backtest on BTC and ETH: forecast blow-ups from 3 to 0" },
-      image: { alt: "Stochastic dashboard: a grid of coins to analyse and a written hold signal for Bitcoin" },
+      image: { alt: "Stochastic dashboard: a grid of coins to analyse and a written hold signal for Bitcoin", screenIn: "The interface is in English and the analysis in Spanish." },
     },
     paco: {
       kind: "Interactive installation, 3D art",
@@ -444,9 +445,11 @@ export const en = {
       gallery: [
         {
           alt: "Asked for lunch with Mateo on Friday “a la 1”, the on-device model proposed 12:00. The gate refused it, the request moved up to Qwen on the Mac, and the 13:00 event waits for confirmation",
+          screenIn: "The app is in English and the event in Spanish.",
         },
         {
           alt: "The home screen in dark mode, with Kith's promises, suggestions and where answers may run; Qwen on the Mac plans the week, finds the 14:00–15:30 and 15:00 overlap and checks 25 facts against the calendar",
+          screenIn: "The app is in English and the conversation in Spanish.",
         },
       ],
     },
@@ -501,12 +504,15 @@ export const en = {
       gallery: [
         {
           alt: "charter inventario: every agent with its version, owner, model, data class, risk, tools and cost, then the models and the tools each one can use",
+          screenIn: "The screen is in Spanish.",
         },
         {
           alt: "The billing agent explains a 33.2% higher invoice by calling three tools, then offers to escalate to an advisor",
+          screenIn: "The conversation is in Spanish.",
         },
         {
           alt: "The Architect agent explains how agents are created on the platform, answering from the platform's own docs",
+          screenIn: "The conversation is in Spanish.",
         },
       ],
     },
@@ -677,8 +683,8 @@ export const en = {
       ],
       stack: ["Python", "Flask", "Statsmodels", "Scikit-learn", "Pandas", "Matplotlib", "CryptoCompare API", "Vercel"],
       gallery: [
-        { alt: "Bitcoin closing price with 50- and 200-day moving averages and the decision to hold" },
-        { alt: "Stochastic's about page: learning to predict the crypto market with statistical models" },
+        { alt: "Bitcoin closing price with 50- and 200-day moving averages and the decision to hold", screenIn: "The chart is in Spanish." },
+        { alt: "Stochastic's about page: learning to predict the crypto market with statistical models", screenIn: "The page is in Spanish." },
       ],
     },
     paco: {

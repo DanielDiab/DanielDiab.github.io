@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
+import InEnglish from "@/components/InEnglish";
 import PageLink from "@/components/PageLink";
 import PaletteDemo from "@/components/PaletteDemo";
 import Tour from "@/components/Tour";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import { getContent } from "@/lib/content";
-import { fill } from "@/lib/i18n/format";
+import { captionOf, fill } from "@/lib/i18n/format";
 import { mailto, profile } from "@/lib/profile";
 import PathLabel from "@/components/PathLabel";
 import JsonLd from "@/components/JsonLd";
@@ -56,11 +57,11 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
       </section>
 
       {tour && p.image ? (
-        <div className="tour" style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties}><Tour image={p.image} t={t.tour} tour={tour} caption={p.image.caption} /></div>
+        <div className="tour" style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties}><Tour image={p.image} t={t.tour} tour={tour} caption={p.image.caption && captionOf(p.image)} /></div>
       ) : (
         <>
           <div className={`case-still${p.image ? " has-img" : ""}`} style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties} data-reveal><div className="open" style={{ position: "absolute", inset: 0 }}>{p.image ? <img src={p.image.src} width={p.image.w} height={p.image.h} alt={p.image.alt} fetchPriority="high" style={p.slug === "paco" || p.image.fit ? { objectFit: "contain", objectPosition: "center", padding: p.image.fit ? "24px var(--m)" : undefined } : undefined} /> : <Still t={c.t.home.drawings} />}</div></div>
-          {p.image?.caption && <p className="case-cap field-bone">{p.image.caption}</p>}
+          {(p.image?.caption || p.image?.screenIn) && <p className="case-cap field-bone">{p.image.caption ? captionOf(p.image) : p.image.screenIn}</p>}
         </>
       )}
 
@@ -83,7 +84,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
             {gallery.map((g, k) => (
               <figure key={g.src} className="rise" style={{ "--i": k + 1 } as React.CSSProperties}>
                 <img src={g.src} width={g.w} height={g.h} alt={g.alt} loading="lazy" />
-                <figcaption>{g.alt}</figcaption>
+                <figcaption>{captionOf(g)}</figcaption>
               </figure>
             ))}
           </div>
@@ -121,7 +122,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
       <div className="case-end field-ink">
         <PageLink locale={locale} page={next.page} className="next-case">
           <span className="display" style={fit(next.name)}>{next.name}</span>
-          <p>{t.next}</p>
+          <p>{t.next}<InEnglish when={!next.story} label={c.t.common.inEnglish} /></p>
         </PageLink>
         <p className="case-end-acts">
           <a className="btn btn-light" href={mailto(c.mail)}>{c.t.common.email}</a>

@@ -5,6 +5,9 @@ import type { PageId } from "./locales.ts";
 
 type Tree = Record<string, unknown>;
 
+/** Texts one language can have without the other: a screen in Spanish only needs a note on the English page. */
+export const ONLY_IN = ["screenIn"];
+
 /** The parts of the text files each page prints. */
 export function partsOf(page: PageId): string[] {
   if (page === "home") return ["common", "home", "cards"];
@@ -27,7 +30,7 @@ export function figures(text: string, locale: "en" | "es"): string[] {
 const slots = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join(" ");
 
 /** Every problem in the texts of the given pages, one line each. Empty when all is well. */
-export function problems(pages: PageId[], en: unknown, other: unknown, { onlyIn = [] as string[] } = {}): string[] {
+export function problems(pages: PageId[], en: unknown, other: unknown, { onlyIn = ONLY_IN } = {}): string[] {
   const found = new Set<string>();
   const optional = (path: string) => onlyIn.includes(path.split(".").at(-1)!);
   const walk = (page: string, path: string, a: unknown, b: unknown) => {

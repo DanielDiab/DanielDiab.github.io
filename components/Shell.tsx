@@ -6,9 +6,10 @@ import type { Exhibit } from "./Exhibition";
 import PathLabel from "./PathLabel";
 import RoomBoundary from "./RoomBoundary";
 import { STILLS, STILL_BG } from "./Stills";
+import InEnglish from "./InEnglish";
 import PageLink from "./PageLink";
 import type { Project } from "@/lib/content";
-import { fill } from "@/lib/i18n/format";
+import { captionOf, fill } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Texts } from "@/lib/i18n/types";
 import { track } from "@/lib/analytics";
@@ -37,7 +38,7 @@ function BogotaClock() {
   return <time className="num" suppressHydrationWarning>{t || "--:--"}</time>;
 }
 
-function ProjectPanel({ locale, t, drawings, p, i, total, go }: { locale: Locale; t: Texts["home"]["room"]; drawings: Texts["home"]["drawings"]; p: Project; i: number; total: number; go: (d: number) => void }) {
+function ProjectPanel({ locale, inEnglish, t, drawings, p, i, total, go }: { locale: Locale; inEnglish: string; t: Texts["home"]["room"]; drawings: Texts["home"]["drawings"]; p: Project; i: number; total: number; go: (d: number) => void }) {
   const Still = STILLS[p.slug];
   // a case without a version in this language shows what the home page knows, and links to the English one
   const story = p.story;
@@ -59,7 +60,7 @@ function ProjectPanel({ locale, t, drawings, p, i, total, go }: { locale: Locale
           ? shots.map((s) => (
               <figure key={s.src}>
                 <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
-                <figcaption>{s.caption ?? s.alt}</figcaption>
+                <figcaption>{captionOf(s)}</figcaption>
               </figure>
             ))
           : Still && <figure className="pp-still" style={{ background: STILL_BG[p.slug] }}><Still t={drawings} /></figure>}
@@ -85,7 +86,7 @@ function ProjectPanel({ locale, t, drawings, p, i, total, go }: { locale: Locale
         </>
       )}
       <div className="pp-actions">
-        <PageLink locale={locale} page={p.page} className="btn">{t.openCase}</PageLink>
+        <PageLink locale={locale} page={p.page} className="btn">{t.openCase}<InEnglish when={!story} label={inEnglish} /></PageLink>
         <button type="button" className="btn btn-quiet" onClick={() => go(-1)}>{t.previous}</button>
         <button type="button" className="btn btn-quiet" onClick={() => go(1)}>{t.next}</button>
       </div>
@@ -94,9 +95,10 @@ function ProjectPanel({ locale, t, drawings, p, i, total, go }: { locale: Locale
 }
 
 export default function Shell({
-  locale, t, drawings, cursor, status, projects, shown, exhibits, github,
+  locale, inEnglish, t, drawings, cursor, status, projects, shown, exhibits, github,
 }: {
   locale: Locale;
+  inEnglish: string;
   t: Texts["home"]["room"];
   drawings: Texts["home"]["drawings"];
   cursor: string;
@@ -209,7 +211,7 @@ export default function Shell({
 
       <aside ref={panelRef} className="panel" role="dialog" aria-modal="false" aria-label={pi >= 0 ? projects[pi].name : t.work} tabIndex={-1} hidden={!open}>
         <button type="button" className="panel-close" onClick={() => show(null)}>{t.closePanel}</button>
-        {pi >= 0 && <ProjectPanel locale={locale} t={t} drawings={drawings} p={projects[pi]} i={pi} total={shown} go={go} />}
+        {pi >= 0 && <ProjectPanel locale={locale} inEnglish={inEnglish} t={t} drawings={drawings} p={projects[pi]} i={pi} total={shown} go={go} />}
         {open === "work" && (
           <div className="pp">
             <h2 className="display pp-name">{t.work}</h2>

@@ -101,6 +101,9 @@ code { font-family: var(--code); font-size: 0.85em; }
 .bar a { text-decoration: none; }
 .bar-menu { display: none; }
 
+/* "(en inglés)", after a link that leaves the Spanish pages */
+.in-en { white-space: nowrap; font-weight: 500; }
+
 /* EN / ES, in both headers: the language you're reading is set in the bar's gold */
 .ls { display: flex; flex: none; font-weight: 700; font-size: var(--s-small); white-space: nowrap; }
 .ls-l { display: block; padding: 8px 7px; color: inherit; text-decoration: none; }

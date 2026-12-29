@@ -2,6 +2,7 @@ import AgentTrace from "@/components/AgentTrace";
 import CommandList from "@/components/CommandList";
 import CopyEmail from "@/components/CopyEmail";
 import CountUp from "@/components/CountUp";
+import InEnglish from "@/components/InEnglish";
 import PageLink from "@/components/PageLink";
 import { STILLS } from "@/components/Stills";
 import CertTabs from "./CertTabs";
@@ -10,7 +11,7 @@ import KineticName from "./KineticName";
 import SkillMap from "./SkillMap";
 import { BogotaTime } from "./BogotaTime";
 import type { Content } from "@/lib/content";
-import type { PageId } from "@/lib/i18n/locales";
+import { existsIn, type PageId } from "@/lib/i18n/locales";
 import { CHAPTER_NAME, mailto, profile } from "@/lib/profile";
 
 // The home page's chapters, in reading order. Each one is a flat field of one colour.
@@ -121,7 +122,7 @@ const LARGE = ["kith", "charter"];
 const DRAWN = new Set(["charter"]);
 
 export function Work({ c }: Props) {
-  const { locale, projects, onDisplay, t: { home: { work: t, cursor, drawings, header } } } = c;
+  const { locale, projects, onDisplay, t: { common: { inEnglish }, home: { work: t, cursor, drawings, header } } } = c;
   const large = onDisplay.filter((p) => LARGE.includes(p.slug));
   const rest = onDisplay.filter((p) => !LARGE.includes(p.slug));
   return (
@@ -141,7 +142,7 @@ export function Work({ c }: Props) {
                   <b className="num">{p.figure}</b>
                   <span>{p.highlight.text}{p.highlight.note && <em>{p.highlight.note}</em>}</span>
                 </span>
-                <span className="wk-foot"><span className="wk-tech">{p.tech.join(" · ")}</span><span className="pl-go"><span>{t.go}</span><Arrow /></span></span>
+                <span className="wk-foot"><span className="wk-tech">{p.tech.join(" · ")}</span><span className="pl-go"><span>{t.go}<InEnglish when={!p.story} label={inEnglish} /></span><Arrow /></span></span>
               </PageLink>
             </li>
           );
@@ -155,7 +156,7 @@ export function Work({ c }: Props) {
               <b className="pl-name">{p.name}</b>
               <span className="pl-kind">{p.kind}<span className="pl-tech">{p.tech.join(" · ")}</span></span>
               <span className="pl-res">{p.highlight.text}</span>
-              <span className="pl-go"><span className="pl-go-t">{t.go}</span><Arrow /></span>
+              <span className="pl-go"><span className="pl-go-t">{t.go}<InEnglish when={!p.story} label={inEnglish} /></span><Arrow /></span>
             </PageLink>
           </li>
         ))}
@@ -178,7 +179,7 @@ export function Ask({ c, fallback }: Props & { fallback: string[] }) {
       />
       <div className="lab">
         <div className="lab-ask rise">
-          <CommandList locale={c.locale} t={t} capabilities={c.capabilities} fallback={fallback} mail={mailto(c.mail)} />
+          <CommandList inEnglish={c.t.common.inEnglish} locale={c.locale} t={t} capabilities={c.capabilities} fallback={fallback} mail={mailto(c.mail)} />
         </div>
         <div className="lab-trace rise" style={css({ "--i": 1 })}>
           <h3 className="lab-h">{trace.title}</h3>
@@ -199,7 +200,7 @@ export function Skills({ c }: Props) {
     <section className="ch ch-skills field-ink" aria-labelledby="skills-title" data-reveal>
       <span id="skills" data-spot="" className="anchor" />
       <ChapterHead id="skills-title" n="04" label={header.chapters.skills} title={t.title} lead={t.lead} />
-      <div className="rise"><SkillMap locale={c.locale} t={t} view={cursor.view} drawings={drawings} groups={c.skillGroups} cards={cards} /></div>
+      <div className="rise"><SkillMap inEnglish={c.t.common.inEnglish} locale={c.locale} t={t} view={cursor.view} drawings={drawings} groups={c.skillGroups} cards={cards} /></div>
       <p className="sm-toolbox rise"><b>{t.toolbox}</b> {c.toolbox.join(", ")}.</p>
     </section>
   );
@@ -256,7 +257,7 @@ export function Path({ c }: Props) {
 
 // One screen: the figures, one photo and three events. The whole story lives on /ieee/.
 export function Community({ c }: Props) {
-  const { common: { chapter }, home: { community: t, header } } = c.t;
+  const { common: { chapter, inEnglish }, home: { community: t, header } } = c.t;
   return (
     <section className="ch ch-community field-brown" aria-labelledby="chapter-title" data-reveal>
       <span id="chapter" data-spot="" className="anchor" />
@@ -278,7 +279,7 @@ export function Community({ c }: Props) {
               <li key={e.what} className="rise" style={css({ "--i": i + 3 })}><b>{e.what}</b><em>{e.where}</em></li>
             ))}
           </ul>
-          <PageLink locale={c.locale} page="ieee" className="btn cm-more rise" style={css({ "--i": 6 })}>{t.more}<Arrow /></PageLink>
+          <PageLink locale={c.locale} page="ieee" className="btn cm-more rise" style={css({ "--i": 6 })}><span>{t.more}<InEnglish when={!existsIn(c.locale, "ieee")} label={inEnglish} /></span><Arrow /></PageLink>
         </div>
       </div>
     </section>

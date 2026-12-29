@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { STILLS, STILL_BG } from "@/components/Stills";
+import InEnglish from "@/components/InEnglish";
 import PageLink from "@/components/PageLink";
 import type { Project, Skill } from "@/lib/content";
 import { fill } from "@/lib/i18n/format";
-import type { Locale } from "@/lib/i18n/locales";
+import { existsIn, type Locale, type PageId } from "@/lib/i18n/locales";
 import type { Texts } from "@/lib/i18n/types";
 
 // Skills on the left, the projects that prove them on the right. Point at a skill and the projects
@@ -15,7 +16,7 @@ import type { Texts } from "@/lib/i18n/types";
 
 type Card = Pick<Project, "slug" | "name" | "kind" | "page"> & { off?: true; image?: { src: string; w: number; h: number } };
 
-export default function SkillMap({ locale, t, view, groups, cards, drawings }: { locale: Locale; t: Texts["home"]["skills"]; view: string; drawings: Texts["home"]["drawings"]; groups: { group: string; skills: Skill[] }[]; cards: Card[] }) {
+export default function SkillMap({ locale, inEnglish, t, view, groups, cards, drawings }: { locale: Locale; inEnglish: string; t: Texts["home"]["skills"]; view: string; drawings: Texts["home"]["drawings"]; groups: { group: string; skills: Skill[] }[]; cards: Card[] }) {
   const all = groups.flatMap((g) => g.skills);
   const [skill, setSkill] = useState<string | null>(null);
   const [project, setProject] = useState<string | null>(null);
@@ -25,10 +26,11 @@ export default function SkillMap({ locale, t, view, groups, cards, drawings }: {
   const litSkills = new Set(project ? all.filter((s) => s.projects.includes(project)).map((s) => s.name) : skill ? [skill] : []);
   const point = (slug: string) => ({ onPointerEnter: () => setProject(slug), onPointerLeave: () => setProject(null), onFocus: () => setProject(slug), onBlur: () => setProject(null) });
   const pname = cards.find((c) => c.slug === project)?.name;
+  const mark = (page: PageId) => <InEnglish when={!existsIn(locale, page)} label={inEnglish} />;
   // a project on display opens in the room; one that isn't, on its own page
   const open = (slug: string) => {
     const c = cards.find((x) => x.slug === slug)!;
-    return c.off ? <PageLink locale={locale} page={c.page}>{c.name}</PageLink> : <a href={`#${slug}`}>{c.name}</a>;
+    return c.off ? <PageLink locale={locale} page={c.page}>{c.name}{mark(c.page)}</PageLink> : <a href={`#${slug}`}>{c.name}</a>;
   };
   const pick = (name: string) => { setProject(null); setSkill(name); };
 
@@ -90,7 +92,7 @@ export default function SkillMap({ locale, t, view, groups, cards, drawings }: {
         })}
         {cards.filter((c) => c.off).map((c) => (
           <li key={c.slug} className={`sm-more${lit.has(c.slug) ? " lit" : ""}`}>
-            <PageLink locale={locale} page={c.page} className="sm-card" data-cursor={view} {...point(c.slug)}><b>{c.name}</b> <em>{c.kind}</em></PageLink>
+            <PageLink locale={locale} page={c.page} className="sm-card" data-cursor={view} {...point(c.slug)}><b>{c.name}</b> <em>{c.kind}{mark(c.page)}</em></PageLink>
           </li>
         ))}
       </ul>

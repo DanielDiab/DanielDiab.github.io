@@ -205,7 +205,7 @@ const CREDENTIALS: { issuer: string; items: (Omit<Credential, "name"> & Named<"c
   {
     issuer: "Universidad de los Andes",
     items: [
-      { name: "Fundamentals of Agent Building", date: "2026-10", id: "513SLAKK7B7H" },
+      { t: "agents", date: "2026-10", id: "513SLAKK7B7H" },
       { name: "Introduction to UML", date: "2025-02", id: "ZGRA6VYBVFVK" },
     ],
   },

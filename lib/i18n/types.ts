@@ -6,8 +6,9 @@ export type Texts = typeof en;
 export type Slug = keyof Texts["cards"];
 export type Step = { title: string; body: string };
 
-/** A picture's description. The case page and the room print it under the picture. */
-export type ShotText = { alt: string; caption?: string };
+/** A picture's description. The case page and the room print it under the picture, or the `caption` if there is one.
+ *  `screenIn` says what language the screen is in, when it isn't the page's: that file has it and the other may not (ONLY_IN in check.ts). */
+export type ShotText = { alt: string; caption?: string; screenIn?: string };
 
 /** What the home page and the room say about a project. */
 export type CardText = {

@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import InEnglish from "@/components/InEnglish";
 import PageLink from "@/components/PageLink";
-import type { Locale } from "@/lib/i18n/locales";
+import { existsIn, type Locale } from "@/lib/i18n/locales";
 import type { Capability } from "@/lib/content";
 import { count, fill, number } from "@/lib/i18n/format";
 import type { Texts } from "@/lib/i18n/types";
@@ -11,7 +12,7 @@ import { scrollMotion } from "@/lib/motion";
 
 // What I do, set as a command menu. Typing runs a small hybrid retriever:
 // input guardrail, BM25 keyword search, concept search, reciprocal rank fusion. No API.
-export default function CommandList({ locale, t, capabilities, fallback, mail }: { locale: Locale; t: Texts["home"]["ask"]; capabilities: Capability[]; /** shown when nothing matches */ fallback: string[]; mail: string }) {
+export default function CommandList({ locale, inEnglish, t, capabilities, fallback, mail }: { locale: Locale; inEnglish: string; t: Texts["home"]["ask"]; capabilities: Capability[]; /** shown when nothing matches */ fallback: string[]; mail: string }) {
   const search = useMemo(() => createIndex(buildCapabilityDocs(capabilities)), [capabilities]);
   const byKey = (keys: string[]) => keys.map((k) => capabilities.find((c) => c.key === k)!).filter(Boolean);
   const [q, setQ] = useState("");
@@ -96,7 +97,7 @@ export default function CommandList({ locale, t, capabilities, fallback, mail }:
               {on && (
                 <p className="cmd-detail cmd-proof">
                   <span>{fill(t.proof, { proof: c.proof })}</span>
-                  {c.page ? <PageLink locale={locale} page={c.page}>{t.readCase}</PageLink> : <a href={c.hash}>{t.seeWhere}</a>}
+                  {c.page ? <PageLink locale={locale} page={c.page}>{t.readCase}<InEnglish when={!existsIn(locale, c.page)} label={inEnglish} /></PageLink> : <a href={c.hash}>{t.seeWhere}</a>}
                 </p>
               )}
             </li>

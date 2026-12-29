@@ -13,12 +13,16 @@ export const number = (locale: Locale, n: number, decimals = 0) => {
   return whole.replace(/\B(?=(\d{3})+$)/g, thousands) + (rest ? point + rest : "");
 };
 
+/** What goes under a picture: its text, and the language of the screen when it isn't the page's. */
+export const captionOf = ({ alt, caption = alt, screenIn }: { alt: string; caption?: string; screenIn?: string }) =>
+  screenIn ? `${caption}${caption.endsWith(".") ? "" : "."} ${screenIn}` : caption;
+
 const MONTHS: Record<Locale, string[]> = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"],
-  es: ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."],
+  es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
 };
 
-/** "2026-11" is "Nov 2026" or "nov. 2026"; a year alone stays as it is. */
+/** "2026-11" is "Nov 2026" or "nov 2026"; a year alone stays as it is. */
 export const month = (locale: Locale, date: string) => {
   const [year, m] = date.split("-");
   return m ? `${MONTHS[locale][Number(m) - 1]} ${year}` : year;
