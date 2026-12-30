@@ -12,7 +12,11 @@ export const prefersSpanish = () => { try { return localStorage.getItem(KEY) ===
 // Going back to the root shows the page that was there: it doesn't count as opening the site.
 const WENT_BACK = `(performance.getEntriesByType("navigation")[0]||{}).type==="back_forward"`;
 
-export const wentBack = () => (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "back_forward";
+/** True when this document is the root and going back opened it. */
+export const wentBack = () => {
+  const visit = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  return visit?.type === "back_forward" && new URL(visit.name).pathname === "/";
+};
 
 /** Runs while the English home page is still loading, so someone who chose Spanish doesn't see it first. */
 export const rootScript = `(function(){try{if(localStorage.getItem("${KEY}")==="es"&&!(${WENT_BACK}))location.replace("/es/"+location.search+location.hash)}catch(e){}})();`;
