@@ -574,13 +574,18 @@ footer { padding: var(--gap-section) var(--m) 28px; overflow: hidden; }
 @media (min-width: 901px) { :lang(es) .block h2 { font-size: min(1rem + 2.1vw, 3.3vw, 3rem); } }
 :lang(es) .case-end-acts { flex-wrap: wrap; }
 :lang(es) .cm-stats li > span { hyphens: auto; }
+/* "Cerrar" sits beside this title */
+:lang(es) .pp-all { font-size: clamp(2.5rem, 5vw, 4rem); }
 @media (max-width: 520px) {
-  /* "Cerrar" sits beside this title */
-  :lang(es) .pp-all { font-size: 2rem; padding-right: 72px; }
+  :lang(es) .pp-all { font-size: min(2rem, (100vw - 124px) / 8.4); padding-right: 72px; }
 }
 @media (max-width: 365px) {
   :lang(es) :is(.pl-go > span, .in-en, .btn) { white-space: normal; }
   :lang(es) dd { hyphens: auto; }
+}
+@media (max-width: 380px), (min-width: 901px) and (max-width: 920px) {
   :lang(es) .tc-steps li { grid-template-columns: 2.2em minmax(0, 1fr); }
   :lang(es) .tc-steps .tc-tech { grid-column: 2; text-align: left; }
 }
+/* "−25 %" carries a space, and the arrow is right after it */
+:lang(es) .h2-stats b { font-size: min(clamp(2rem, 3.4vw, 3.5rem), 17cqi); }
