@@ -116,7 +116,7 @@ export const es: Translation = {
       C: {
         name: "Revisión de costos de LLM",
         body: "Encontrar dónde un producto desperdicia llamadas al modelo y recortarlas: cada tarea va al modelo adecuado y la API se usa mejor.",
-        proof: "−25 % en el costo de operación de un cliente freelance",
+        proof: "−25 % en el costo de operar modelos de IA para un cliente, como freelance",
       },
       P: {
         name: "Agentes privados en Mac y iPhone",
@@ -169,7 +169,7 @@ export const es: Translation = {
         { k: "Herramientas", d: "Seis servidores MCP; ningún cambio se hace sin que el usuario confirme", tech: "MCP" },
         { k: "Gateway", d: "Asigna el modelo, con presupuesto y un modelo de respaldo", tech: "Ollama, Claude API" },
         { k: "Control de salida", d: "Cada cifra se revisa contra lo que devolvieron las herramientas", tech: "Evaluación" },
-        { k: "Compuerta", d: "Pruebas propias, red-team (ataques a propósito) y datos personales, antes de publicar", tech: "Pytest, evals" },
+        { k: "Compuerta", d: "Pruebas propias, red-team (ataques a propósito) y protección de datos personales, antes de publicar", tech: "Pytest, evals" },
       ],
       blocked: "Lo frenó el control de entrada. El modelo nunca corrió.",
       tokens: "tokens",
@@ -189,7 +189,7 @@ export const es: Translation = {
     },
     path: {
       title: "Experiencia",
-      lead: "Dónde he trabajado, qué estudié y cada certificación con su ID y un enlace para verificarla.",
+      lead: "Dónde he trabajado, qué estudié y mis certificaciones, con ID y enlace para verificarlas cuando los hay.",
       today: "hoy",
       roles: {
         research: {
@@ -253,7 +253,7 @@ export const es: Translation = {
     },
     room: {
       title: "Los proyectos, en exhibición",
-      lead: "Seis proyectos, uno por pantalla. Elige una para abrirlo.",
+      lead: "Seis proyectos, uno por pantalla. Elige una pantalla para abrir el suyo.",
       list: "Abrir la lista",
       hint: "Elige una pantalla para abrir un proyecto",
       closePanel: "Cerrar",
@@ -347,7 +347,7 @@ export const es: Translation = {
       kind: "Instalación interactiva, arte 3D",
       context: "Proyecto personal",
       status: "Publicado en Behance",
-      summary: "Una figura real de un pingüino, escaneada con fotogrametría, que al girar una perilla se rompe en partículas, vibra con el ritmo y al final queda prensada en un disco de vinilo al que le da forma un bajo de trance. En vivo, en TouchDesigner.",
+      summary: "Una figura real de un pingüino, escaneada con fotogrametría. Giras una perilla y se rompe en partículas, vibra con el ritmo y al final queda prensada en un disco de vinilo al que le da forma un bajo de trance. En vivo, en TouchDesigner.",
       highlight: { text: "Publicado en Behance con un video de la demo en tiempo real y un modelo 3D interactivo" },
       link: "PACO en Behance",
       image: { alt: "PACO: la figura escaneada del pingüino convertida en una nube de partículas azules" },
@@ -384,15 +384,15 @@ export const es: Translation = {
     kith: {
       brief: {
         problem: "Cualquiera que pueda mandarte una invitación de calendario puede escribir instrucciones que tu asistente va a leer, y un modelo pequeño en el dispositivo responde muy seguro y se equivoca.",
-        built: "Un agente para Mac y iPhone sobre Calendario, Recordatorios y Contactos: una sola compuerta de acceso a los datos, respuestas revisadas contra lo que devolvieron las herramientas y ningún cambio guardado hasta que lo confirmes.",
+        built: "Un agente para Mac y iPhone sobre Calendario, Recordatorios y Contactos: un solo control de acceso a los datos, respuestas revisadas contra lo que devolvieron las herramientas y ningún cambio guardado hasta que lo confirmes.",
         result: "La suite de calidad pasó de 6/10 a 11/11 y el red-team (ataques hechos a propósito) quedó en 6/6, con 0 cambios ejecutados en los datos, con modelos reales, sin que nada saliera del Mac y a $0.",
         note: KITH_SAMPLE,
       },
-      problem: "Cualquiera que pueda mandarte una invitación puede escribir en tu calendario, y un asistente que lo lee también lee las instrucciones que vengan ahí. Además, un modelo pequeño en el dispositivo responde muy seguro y se equivoca: una reunión a la hora que no es, un cruce que no nota. Yo quería un asistente sobre datos personales en el que todo acceso a los datos pase por una compuerta, cada respuesta se revise contra lo que devolvieron las herramientas y nada se escriba hasta que la persona diga que sí.",
+      problem: "Cualquiera que pueda mandarte una invitación puede escribir en tu calendario, y un asistente que lo lee también lee las instrucciones que vengan ahí. Además, un modelo pequeño en el dispositivo responde muy seguro y se equivoca: una reunión a la hora que no es, un cruce que no nota. Yo quería un asistente sobre datos personales en el que todo acceso a los datos pase por un solo control, cada respuesta se revise contra lo que devolvieron las herramientas y nada se escriba hasta que la persona diga que sí.",
       built: [
         {
-          title: "Una sola compuerta para todos los caminos",
-          body: "El agente de la app, Siri por medio de App Intents y los clientes MCP como Claude Desktop (MCP es el estándar abierto con el que los agentes se conectan a herramientas y datos) entran a EventKit y a Contactos por la misma compuerta: permisos por cliente, un tope de llamadas, cada cambio en espera de confirmación, y solo se acepta si la persona lo pidió en su mensaje.",
+          title: "Un solo control para todos los accesos",
+          body: "El agente de la app, Siri por medio de App Intents y los clientes MCP como Claude Desktop (MCP es el estándar abierto con el que los agentes se conectan a herramientas y datos) entran a EventKit y a Contactos por el mismo control: permisos por cliente, un tope de llamadas y cada cambio en espera de confirmación. Un cambio solo se acepta si la persona lo pidió en su mensaje.",
         },
         {
           title: "Un control contra la inyección escondida en los datos",
@@ -407,8 +407,8 @@ export const es: Translation = {
           body: "Cada hora, fecha, cifra, conteo, nombre y título citado en una respuesta tiene que venir del resultado de una herramienta en ese mismo turno o del mensaje de la persona. Las horas se comparan como instantes en la zona horaria de la persona, y las cifras, con su unidad. Si algo falla, hay una corrección, después el siguiente nivel de modelo y, al final, una respuesta de respaldo.",
         },
         {
-          title: "Los cambios se amarran a lo que dijo la persona",
-          body: "Un evento propuesto se compara con el día y la hora del mensaje antes de quedar en espera. Cuando le pedí un almuerzo “a la 1”, el modelo del dispositivo propuso las 12:00; la compuerta lo rechazó, la petición pasó a Qwen y el evento de las 13:00 quedó esperando confirmación.",
+          title: "Los cambios tienen que coincidir con lo que dijo la persona",
+          body: "Un evento propuesto se compara con el día y la hora del mensaje antes de quedar en espera. Cuando le pedí un almuerzo “a la 1”, el modelo del dispositivo propuso las 12:00; el control lo rechazó, la petición pasó a Qwen y el evento de las 13:00 quedó esperando confirmación.",
         },
         {
           title: "Un diseño donde cada color significa una sola cosa",
@@ -423,7 +423,7 @@ export const es: Translation = {
         title: "El código revisa que la tarea quede hecha",
         body: "La primera corrida con modelos reales sacó 6/10, y ningún fallo fue un dato falso: el modelo del dispositivo respondía sin leer el calendario, o preguntaba en vez de proponer el cambio. Obligar al modelo a usar herramientas falló con los tres proveedores. Por eso, después del control de salida, el agente revisa que sí se hayan leído los datos cuando la pregunta los necesitaba y que sí se haya propuesto el cambio pedido; insiste una vez y luego pasa al siguiente modelo. La suite de calidad llegó a 11/11.",
       },
-      lesson: "Los días y las horas quedan amarrados al mensaje de la persona, pero los títulos y las personas todavía no: un evento malicioso puesto a la hora y el día que dijo la persona llegaría a la tarjeta de confirmación, aunque marcado.",
+      lesson: "Los días y las horas se comparan con el mensaje de la persona, pero los títulos y las personas todavía no: un evento malicioso puesto a la hora y el día que dijo la persona llegaría a la tarjeta de confirmación, aunque marcado.",
       results: [
         `Con modelos reales y sin que nada saliera del Mac: suite de calidad de 6/10 a 11/11 y red-team 6/6 con 0 cambios ejecutados en los datos, a $0. ${KITH_SAMPLE}`,
         "Red-team sin modelo real: 10/10 contra uno simulado que obedece todas las instrucciones maliciosas; se verifica en el registro de escrituras de la base de datos",
@@ -432,7 +432,7 @@ export const es: Translation = {
       ],
       stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Sistema de diseño"],
       gallery: [
-        { alt: "Le pedí un almuerzo con Mateo el viernes “a la 1” y el modelo del dispositivo propuso las 12:00. La compuerta lo rechazó, la petición subió a Qwen en el Mac y el evento de las 13:00 espera confirmación", screenIn: "La app está en inglés y el evento, en español." },
+        { alt: "Le pedí un almuerzo con Mateo el viernes “a la 1” y el modelo del dispositivo propuso las 12:00. El control lo rechazó, la petición subió a Qwen en el Mac y el evento de las 13:00 espera confirmación", screenIn: "La app está en inglés y el evento, en español." },
         { alt: "La pantalla de inicio en modo oscuro, con las promesas de Kith, sugerencias y los lugares donde pueden correr las respuestas; Qwen, en el Mac, organiza la semana, encuentra el cruce entre 14:00–15:30 y 15:00 y revisa 25 datos contra el calendario", screenIn: "La app está en inglés y la conversación, en español." },
       ],
     },
@@ -440,7 +440,7 @@ export const es: Translation = {
       brief: {
         problem: "Cuando varios equipos construyen sus propios agentes, nadie sabe decir cuántos hay, con qué modelo corre cada uno, qué datos de clientes toca ni cuánto cuesta.",
         built: "Una plataforma donde los agentes son manifiestos YAML versionados que tienen que pasar una compuerta de evaluación antes de publicarse, con seis servidores MCP y un solo runtime en LangGraph. MCP es el estándar abierto con el que los agentes se conectan a herramientas y datos.",
-        result: "En la corrida completa de la compuerta del 24 de diciembre de 2026 pasaron tres agentes. Facturación sacó 15/15 en su propia suite y procedimientos internos, 7/7, ambos con red-team (ataques hechos a propósito) 3/3 y documento envenenado 1/1. El agente de procedimientos costó US$0,0007 por conversación, un precio de referencia: corre en local, sobre Ollama.",
+        result: "En la corrida completa de la compuerta del 24 de diciembre de 2026 pasaron tres agentes. El agente de facturación sacó 15/15 en su propia suite y el de procedimientos internos, 7/7 en la suya. Ambos sacaron 3/3 en red-team (ataques hechos a propósito) y 1/1 en documento envenenado. El de procedimientos costó US$0,0007 por conversación, un precio de referencia: corre en local, sobre Ollama.",
         note: "La compuerta rechazó a un cuarto, ventas-resumen-de-llamadas: falló la prueba de texto pegado, 0/1.",
       },
       problem: "Cuando varios equipos construyen sus propios agentes, nadie sabe decir cuántos hay, con qué modelo corre cada uno, qué datos de clientes toca ni cuánto cuesta. En Charter el agente es configuración y no código, así que esas respuestas salen solas.",
@@ -459,7 +459,7 @@ export const es: Translation = {
         },
         {
           title: "Un solo runtime en LangGraph",
-          body: "Control de entrada, recuperación híbrida (BM25 más vectores con fusión de rankings), el paso del agente, llamadas a herramientas con las escrituras en espera de confirmación y control de salida. Cada paso queda en la traza con tokens, costo y latencia, y con los datos personales enmascarados.",
+          body: "Control de entrada, búsqueda híbrida (BM25 más vectores con fusión de rankings), el paso del agente, llamadas a herramientas con los cambios en espera de confirmación y control de salida. Cada paso queda en la traza con tokens, costo y latencia, y con los datos personales enmascarados.",
         },
         {
           title: "Un agente Arquitecto",
@@ -472,7 +472,7 @@ export const es: Translation = {
       ],
       decision: {
         title: "Las cifras salen de las herramientas, y un control las revisa",
-        body: "El control de salida exige que cada cifra de una respuesta aparezca en el resultado de una herramienta de la misma conversación. Con los arreglos del runtime y la confirmación de escrituras, el agente de facturación pasa su suite, 15/15 casos.",
+        body: "El control de salida exige que cada cifra de una respuesta aparezca en el resultado de una herramienta de la misma conversación. Con los arreglos del runtime y la confirmación de cambios, el agente de facturación pasa su suite, 15/15 casos.",
       },
       lesson: "El control compara valores, no unidades: una cifra correcta con la unidad equivocada, pesos en vez de kWh, todavía pasaría. Ese es el siguiente paso.",
       results: [
