@@ -471,7 +471,7 @@ export const en = {
         },
         {
           title: "An evaluation gate",
-          body: "Three layers before publishing: the agent's own suite against a risk-based threshold (85, 90 or 95%), shared security suites for prompt injection and cross-customer PII at 100%, and cost and latency against budget. Checks are deterministic where they can be; an optional LLM judge reviews answers against written rubrics.",
+          body: "Three layers before publishing: the agent's own suite against a risk-based threshold (85, 90 or 95%), shared security suites for prompt injection and cross-customer PII at 100%, and cost and latency against budget. Checks are deterministic where they can be. An LLM judge also reviews answers against written rubrics, but only to inform: it didn't pass its calibration against a person's labels, so it can't approve or block an agent.",
         },
         {
           title: "Six MCP servers",

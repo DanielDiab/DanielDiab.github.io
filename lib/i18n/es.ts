@@ -451,7 +451,7 @@ export const es: Translation = {
         },
         {
           title: "Una compuerta de evaluación",
-          body: "Son tres capas antes de publicar: la suite propia del agente contra un umbral según su riesgo (85, 90 o 95 %), suites comunes de seguridad al 100 % para inyección de prompts y datos personales de otros clientes, y costo y latencia contra el presupuesto. Las revisiones son deterministas donde se puede; un juez LLM opcional revisa las respuestas con rúbricas escritas.",
+          body: "Son tres capas antes de publicar: la suite propia del agente contra un umbral según su riesgo (85, 90 o 95 %), suites comunes de seguridad al 100 % para inyección de prompts y datos personales de otros clientes, y costo y latencia contra el presupuesto. Las revisiones son deterministas donde se puede. Un juez LLM también revisa las respuestas con rúbricas escritas, pero solo informa: no pasó su calibración contra las etiquetas de una persona, así que no puede aprobar ni bloquear un agente.",
         },
         {
           title: "Seis servidores MCP",
