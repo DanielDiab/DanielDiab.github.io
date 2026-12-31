@@ -17,7 +17,7 @@ export const es: Translation = {
   /* ---------- en todas las páginas ---------- */
   common: {
     skip: "Saltar al contenido",
-    role: "Ingeniero de IA",
+    role: "AI Engineer",
     now: NOW,
     languages: "Español (nativo) · Inglés (C1)",
     email: "Escríbeme",
@@ -28,10 +28,10 @@ export const es: Translation = {
     nav: { label: "Secciones", more: "Más", work: "Proyectos", ask: "Qué hago", about: "Sobre mí", contact: "Contacto" },
     footer: { home: ", ir al inicio", built: "Hecho con Next.js y publicado en GitHub Pages.", source: "Código en GitHub" },
     site: {
-      title: "Daniel Diab, Ingeniero de IA: agentes, RAG y evaluación",
+      title: "Daniel Diab, AI Engineer: agentes, RAG y evaluación",
       description: "Construyo agentes de IA que se pueden auditar: compuertas de evaluación, guardrails, trazas y control de costos. Bogotá, Colombia.",
       shareLine: "Agentes · RAG · Evaluación",
-      shareAlt: "Daniel Diab, Ingeniero de IA. Agentes, RAG y evaluación. danieldiab.github.io",
+      shareAlt: "Daniel Diab, AI Engineer. Agentes, RAG y evaluación. danieldiab.github.io",
     },
     chapter: {
       role: "Presidente desde diciembre de 2025",
