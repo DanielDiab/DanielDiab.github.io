@@ -12,8 +12,8 @@ export type Repo = {
   stars: number;
 };
 
-// Coursework repos (talleres, labs, parciales) stay off the portfolio. Edit freely.
-const HIDE = /^(taller|lab|parcial|practica|prueba|caso|dpo|isis|ia_|aprendizaje)|\.github\.io$/i;
+// Coursework repos (talleres, labs, parciales) and exercises stay off the portfolio. Edit freely.
+const HIDE = /^(taller|lab|parcial|practica|prueba|caso|dpo|isis|ia_|aprendizaje)|^ontop_ch$|\.github\.io$/i;
 
 export async function getRepos(limit = 6): Promise<Repo[]> {
   try {
