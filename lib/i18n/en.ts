@@ -8,7 +8,7 @@ const NOW = "Starting a master’s at Uniandes in January 2027";
 const MASTERS_WHEN = "Starting January 2027";
 
 // How big Kith's quality suite is, said next to its score. Source: the eval table in Kith's README.
-const KITH_SAMPLE = "First run: 10 cases. Now: 11 cases and stricter checks. Small sample; runs vary.";
+const KITH_SAMPLE = "First run: 10 cases. Now: 12 cases and stricter checks. Small sample; runs vary.";
 
 export const en = {
   /* ---------- on every page ---------- */
@@ -399,7 +399,7 @@ export const en = {
       brief: {
         problem: "Anyone who can send you a calendar invite can write instructions your assistant will read, and a small on-device model answers with confidence and gets it wrong.",
         built: "An agent for Mac and iPhone over Calendar, Reminders and Contacts: one gate for every path to the data, answers checked against tool results, and no change written until you confirm it.",
-        result: "Quality suite from 6/10 to 11/11 and red-team (attacks made on purpose) 6/6 with 0 writes executed, on real models with nothing leaving the Mac, at $0.",
+        result: "Quality suite from 6/10 to 12/12 and red-team (attacks made on purpose) 6/6 with 0 writes executed, on real models with nothing leaving the Mac, at $0.",
         note: KITH_SAMPLE,
       },
       problem: "Anyone who can send you a calendar invite can write into your calendar, and an assistant that reads it reads their instructions too. A small on-device model also answers with confidence and gets it wrong: a meeting at the wrong hour, a conflict it doesn't notice. I wanted an assistant over personal data where every path to the data is gated, every answer is checked against what the tools returned, and nothing is written until the person says yes.",
@@ -435,14 +435,14 @@ export const en = {
       ],
       decision: {
         title: "Finishing the request is checked in code",
-        body: "The first real-model run scored 6/10, and no failure was a wrong fact: the on-device model answered without reading the calendar, or asked instead of proposing the change. Forcing tool calls broke on all three providers, so after the output guard the agent checks that a data question read data and a requested change was proposed, nudges once, then escalates. The quality suite went to 11/11.",
+        body: "The first real-model run scored 6/10, and no failure was a wrong fact: the on-device model answered without reading the calendar, or asked instead of proposing the change. Forcing tool calls broke on all three providers, so after the output guard the agent checks that a data question read data and a requested change was proposed, nudges once, then escalates. The quality suite went to 12/12.",
       },
       lesson: "Days and times are bound to the person's message, but titles and people aren't yet: a planted event at the hour and day the person named would still reach the confirmation card, flagged.",
       results: [
-        `Real models with nothing leaving the Mac: quality suite from 6/10 to 11/11, red-team 6/6 with 0 writes executed, at $0. ${KITH_SAMPLE}`,
-        "No-model red-team 10/10 against a model that obeys every planted instruction; the oracle is the store's write log",
-        "Mutation check: with the write-intent rule off, red-team drops to 7/10, so the suites notice a missing defense",
-        "83 tests and three eval suites that run on Linux CI in about 3 seconds",
+        `Real models with nothing leaving the Mac: quality suite from 6/10 to 12/12, red-team 6/6 with 0 writes executed, at $0. ${KITH_SAMPLE}`,
+        "No-model red-team 13/13 against a model that obeys every planted instruction; the oracle is the store's write log",
+        "Mutation check: with the write-intent rule off, the 10 red-team cases of November 2026 dropped to 7/10, so the suites notice a missing defense",
+        "107 tests and three eval suites that run on Linux CI in about 3 seconds",
       ],
       stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Design system"],
       gallery: [

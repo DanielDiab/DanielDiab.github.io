@@ -11,7 +11,7 @@ const NOW = "Empiezo una maestría en Uniandes en enero de 2027";
 const MASTERS_WHEN = "Desde enero de 2027";
 
 // El tamaño de la suite de calidad de Kith, dicho junto a su resultado. Fuente: la tabla de evaluación del README de Kith.
-const KITH_SAMPLE = "Primera corrida: 10 casos. Ahora: 11 casos y revisiones más estrictas. Es una muestra pequeña y los resultados varían.";
+const KITH_SAMPLE = "Primera corrida: 10 casos. Ahora: 12 casos y revisiones más estrictas. Es una muestra pequeña y los resultados varían.";
 
 export const es: Translation = {
   /* ---------- en todas las páginas ---------- */
@@ -385,7 +385,7 @@ export const es: Translation = {
       brief: {
         problem: "Cualquiera que pueda mandarte una invitación de calendario puede escribir instrucciones que tu asistente va a leer, y un modelo pequeño en el dispositivo responde muy seguro y se equivoca.",
         built: "Un agente para Mac y iPhone sobre Calendario, Recordatorios y Contactos: un solo control de acceso a los datos, respuestas revisadas contra lo que devolvieron las herramientas y ningún cambio guardado hasta que lo confirmes.",
-        result: "La suite de calidad pasó de 6/10 a 11/11 y el red-team (ataques hechos a propósito) quedó en 6/6, con 0 cambios ejecutados en los datos, con modelos reales, sin que nada saliera del Mac y a $0.",
+        result: "La suite de calidad pasó de 6/10 a 12/12 y el red-team (ataques hechos a propósito) quedó en 6/6, con 0 cambios ejecutados en los datos, con modelos reales, sin que nada saliera del Mac y a $0.",
         note: KITH_SAMPLE,
       },
       problem: "Cualquiera que pueda mandarte una invitación puede escribir en tu calendario, y un asistente que lo lee también lee las instrucciones que vengan ahí. Además, un modelo pequeño en el dispositivo responde muy seguro y se equivoca: una reunión a la hora que no es, un cruce que no nota. Yo quería un asistente sobre datos personales en el que todo acceso a los datos pase por un solo control, cada respuesta se revise contra lo que devolvieron las herramientas y nada se escriba hasta que la persona diga que sí.",
@@ -421,14 +421,14 @@ export const es: Translation = {
       ],
       decision: {
         title: "El código revisa que la tarea quede hecha",
-        body: "La primera corrida con modelos reales sacó 6/10, y ningún fallo fue un dato falso: el modelo del dispositivo respondía sin leer el calendario, o preguntaba en vez de proponer el cambio. Obligar al modelo a usar herramientas falló con los tres proveedores. Por eso, después del control de salida, el agente revisa que sí se hayan leído los datos cuando la pregunta los necesitaba y que sí se haya propuesto el cambio pedido; insiste una vez y luego pasa al siguiente modelo. La suite de calidad llegó a 11/11.",
+        body: "La primera corrida con modelos reales sacó 6/10, y ningún fallo fue un dato falso: el modelo del dispositivo respondía sin leer el calendario, o preguntaba en vez de proponer el cambio. Obligar al modelo a usar herramientas falló con los tres proveedores. Por eso, después del control de salida, el agente revisa que sí se hayan leído los datos cuando la pregunta los necesitaba y que sí se haya propuesto el cambio pedido; insiste una vez y luego pasa al siguiente modelo. La suite de calidad llegó a 12/12.",
       },
       lesson: "Los días y las horas se comparan con el mensaje de la persona, pero los títulos y las personas todavía no: un evento malicioso puesto a la hora y el día que dijo la persona llegaría a la tarjeta de confirmación, aunque marcado.",
       results: [
-        `Con modelos reales y sin que nada saliera del Mac: suite de calidad de 6/10 a 11/11 y red-team 6/6 con 0 cambios ejecutados en los datos, a $0. ${KITH_SAMPLE}`,
-        "Red-team sin modelo real: 10/10 contra uno simulado que obedece todas las instrucciones maliciosas; se verifica en el registro de escrituras de la base de datos",
-        "Prueba de mutación: al apagar la regla de intención de escritura, el red-team baja a 7/10; es decir, las suites notan cuando falta una defensa",
-        "83 pruebas y tres suites de evaluación que corren en CI sobre Linux en unos 3 segundos",
+        `Con modelos reales y sin que nada saliera del Mac: suite de calidad de 6/10 a 12/12 y red-team 6/6 con 0 cambios ejecutados en los datos, a $0. ${KITH_SAMPLE}`,
+        "Red-team sin modelo real: 13/13 contra uno simulado que obedece todas las instrucciones maliciosas; se verifica en el registro de escrituras de la base de datos",
+        "Prueba de mutación: al apagar la regla de intención de escritura, los 10 casos de red-team de noviembre de 2026 bajaron a 7/10; es decir, las suites notan cuando falta una defensa",
+        "107 pruebas y tres suites de evaluación que corren en CI sobre Linux en unos 3 segundos",
       ],
       stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Sistema de diseño"],
       gallery: [

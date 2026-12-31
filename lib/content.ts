@@ -45,7 +45,7 @@ type ProjectFacts = {
 const PROJECTS: ProjectFacts[] = [
   {
     slug: "kith", name: "Kith", when: "2026-11",
-    tech: ["Swift", "Foundation Models", "MCP"], figure: "6/10 → 11/11",
+    tech: ["Swift", "Foundation Models", "MCP"], figure: "6/10 → 12/12",
     link: { label: "github.com/DanielDiab/Kith", href: "https://github.com/DanielDiab/Kith" },
     image: { src: "/img/kith-today.webp", w: 2000, h: 880 },
     gallery: [
