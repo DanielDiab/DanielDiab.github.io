@@ -303,7 +303,7 @@ export const en = {
       kind: "Native agent over your own Apple data",
       context: "Personal project, Mac and iPhone",
       status: "Open source",
-      summary: "An agent for Mac and iPhone over your Calendar, Reminders and Contacts that you can audit. Simple questions stay on the device, harder ones move to an open model on your Mac and, only if you allow it, to Claude. Every answer shows where it ran, what it cost and the facts it was checked against.",
+      summary: "An agent for Mac and iPhone over your Calendar, Reminders and Contacts that you can audit. Simple questions start on the device; harder ones, and answers that fail a check, move to an open model on your Mac and, only if you allow it, to Claude. Every answer shows where it ran, what it cost and the facts it was checked against.",
       highlight: {
         text: "Quality suite, on real models with nothing leaving the Mac.",
         note: KITH_SAMPLE,

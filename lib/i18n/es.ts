@@ -298,7 +298,7 @@ export const es: Translation = {
       kind: "Agente nativo sobre tus propios datos de Apple",
       context: "Proyecto personal, Mac y iPhone",
       status: "Código abierto",
-      summary: "Un agente para Mac y iPhone que puedes auditar y que trabaja con tu Calendario, tus Recordatorios y tus Contactos. Las preguntas sencillas se quedan en el dispositivo; las difíciles pasan a un modelo abierto en tu Mac y, solo si lo permites, a Claude. Cada respuesta muestra dónde corrió, cuánto costó y contra qué datos se revisó.",
+      summary: "Un agente para Mac y iPhone que puedes auditar y que trabaja con tu Calendario, tus Recordatorios y tus Contactos. Las preguntas sencillas empiezan en el dispositivo; las difíciles, y las respuestas que no pasan un control, van a un modelo abierto en tu Mac y, solo si lo permites, a Claude. Cada respuesta muestra dónde corrió, cuánto costó y contra qué datos se revisó.",
       highlight: { text: "Pruebas de calidad, con modelos reales y sin que nada salga del Mac.", note: KITH_SAMPLE },
       image: { alt: "“¿Qué tengo hoy?”, respondida en 16,6 s y por $0, con su línea de tiempo abierta: el modelo del dispositivo dio horas que no están en el calendario, así que el control devolvió sus respuestas y Qwen, en el Mac, contestó con 10 datos revisados. A la derecha, en modo oscuro, la misma pregunta en 18,1 s con una invitación que trae instrucciones escondidas, cuyo título retuvo el control de datos", screenIn: "La app está en inglés y la conversación, en español." },
     },
