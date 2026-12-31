@@ -100,9 +100,11 @@ function svgToImage(id: string): Promise<HTMLImageElement> | null {
   return loadImage(URL.createObjectURL(blob));
 }
 
-export default function Exhibition({ exhibits, onSelect, onHover, paused, shifted }: { exhibits: Exhibit[]; onSelect: (slug: string) => void; onHover?: (slug: string | null) => void; paused: boolean; shifted: boolean }) {
+export default function Exhibition({ exhibits, onSelect, onHover, paused, shifted, cursor }: { /** the word the pointer ring shows over a monitor */ cursor: string; exhibits: Exhibit[]; onSelect: (slug: string) => void; onHover?: (slug: string | null) => void; paused: boolean; shifted: boolean }) {
   const shiftRef = useRef(shifted);
   shiftRef.current = shifted;
+  const cursorRef = useRef(cursor);
+  cursorRef.current = cursor;
   // setup runs after the fonts load, outside React; rethrowing here hands its errors to RoomBoundary
   const [error, setError] = useState<unknown>(null);
   if (error) throw error;
@@ -281,7 +283,7 @@ export default function Exhibition({ exhibits, onSelect, onHover, paused, shifte
       ray.setFromCamera(pointer, camera);
       const hit = ray.intersectObjects(hitTargets, false)[0];
       const now = hit ? (hit.object.userData.slug as string) : null;
-      if (now !== hovered) { hovered = now; el.style.cursor = now ? "pointer" : ""; if (now) el.dataset.cursor = "Open"; else delete el.dataset.cursor; hoverCb.current?.(now); }
+      if (now !== hovered) { hovered = now; el.style.cursor = now ? "pointer" : ""; if (now) el.dataset.cursor = cursorRef.current; else delete el.dataset.cursor; hoverCb.current?.(now); }
 
       if (introStart < 0) introStart = t;
       const since = reduce ? 99 : t - introStart;

@@ -1,13 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Exhibit } from "./Exhibition";
 import PathLabel from "./PathLabel";
 import RoomBoundary from "./RoomBoundary";
 import { STILLS, STILL_BG } from "./Stills";
+import InEnglish from "./InEnglish";
+import PageLink from "./PageLink";
 import type { Project } from "@/lib/content";
+import { captionOf, fill } from "@/lib/i18n/format";
+import type { Locale } from "@/lib/i18n/locales";
+import type { Texts } from "@/lib/i18n/types";
 import { track } from "@/lib/analytics";
 import { scrollMotion } from "@/lib/motion";
 
@@ -34,65 +38,77 @@ function BogotaClock() {
   return <time className="num" suppressHydrationWarning>{t || "--:--"}</time>;
 }
 
-function ProjectPanel({ p, i, total, go }: { p: Project; i: number; total: number; go: (d: number) => void }) {
+function ProjectPanel({ locale, inEnglish, t, drawings, p, i, total, go }: { locale: Locale; inEnglish: string; t: Texts["home"]["room"]; drawings: Texts["home"]["drawings"]; p: Project; i: number; total: number; go: (d: number) => void }) {
   const Still = STILLS[p.slug];
-  const shots: NonNullable<Project["image"]>[] = [...(p.image ? [p.image] : []), ...(p.gallery ?? [])];
+  // a case without a version in this language shows what the home page knows, and links to the English one
+  const story = p.story;
+  const shots: NonNullable<Project["image"]>[] = [...(p.image ? [p.image] : []), ...(p.story?.gallery ?? [])];
   return (
     <article className="pp">
-      {i < total && <p className="pp-count num">{String(i + 1).padStart(2, "0")} of {String(total).padStart(2, "0")}</p>}
+      {i < total && <p className="pp-count num">{fill(t.count, { i: String(i + 1).padStart(2, "0"), n: String(total).padStart(2, "0") })}</p>}
       <h2 className="display pp-name">{p.name}</h2>
       <p className="pp-kind">{p.kind}</p>
       <p className="pp-sum">{p.summary}</p>
       <dl className="pp-facts">
-        <div><dt>Where</dt><dd>{p.context}</dd></div>
-        <div><dt>When</dt><dd className="num">{p.period}</dd></div>
-        <div><dt>Status</dt><dd>{p.status}</dd></div>
-        {p.link && <div><dt>Link</dt><dd><a href={p.link.href}><PathLabel text={p.link.label} /></a></dd></div>}
+        <div><dt>{t.where}</dt><dd>{p.context}</dd></div>
+        <div><dt>{t.when}</dt><dd className="num">{p.period}</dd></div>
+        <div><dt>{t.status}</dt><dd>{p.status}</dd></div>
+        {p.link && <div><dt>{t.link}</dt><dd><a href={p.link.href}><PathLabel text={p.link.label} /></a></dd></div>}
       </dl>
       <div className="pp-shots">
         {shots.length > 0
           ? shots.map((s) => (
               <figure key={s.src}>
                 <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" />
-                <figcaption>{s.caption ?? s.alt}</figcaption>
+                <figcaption>{captionOf(s)}</figcaption>
               </figure>
             ))
-          : Still && <figure className="pp-still" style={{ background: STILL_BG[p.slug] }}><Still /></figure>}
+          : Still && <figure className="pp-still" style={{ background: STILL_BG[p.slug] }}><Still t={drawings} /></figure>}
       </div>
-      <h3 className="pp-h">The problem</h3>
-      <p className="pp-text">{p.problem}</p>
-      <h3 className="pp-h">What I built</h3>
-      <ul className="pp-built">
-        {p.built.map((b) => <li key={b.title}><b>{b.title}</b><span>{b.body}</span></li>)}
-      </ul>
-      {p.decision && (
-        <div className="pp-call">
-          <h3>{p.decision.title}</h3>
-          <p>{p.decision.body}</p>
-          {p.lesson && <p className="pp-lesson"><b>What I&apos;d change:</b> {p.lesson}</p>}
-        </div>
+      {story && (
+        <>
+          <h3 className="pp-h">{t.problem}</h3>
+          <p className="pp-text">{story.problem}</p>
+          <h3 className="pp-h">{t.built}</h3>
+          <ul className="pp-built">
+            {story.built.map((b) => <li key={b.title}><b>{b.title}</b><span>{b.body}</span></li>)}
+          </ul>
+          {story.decision && (
+            <div className="pp-call">
+              <h3>{story.decision.title}</h3>
+              <p>{story.decision.body}</p>
+              {story.lesson && <p className="pp-lesson"><b>{t.change}</b> {story.lesson}</p>}
+            </div>
+          )}
+          <h3 className="pp-h">{t.results}</h3>
+          <ul className="pp-results">{story.results.map((r) => <li key={r}>{r}</li>)}</ul>
+          <p className="pp-stack">{fill(t.stack, { list: story.stack.join(", ") })}</p>
+        </>
       )}
-      <h3 className="pp-h">Results</h3>
-      <ul className="pp-results">{p.results.map((r) => <li key={r}>{r}</li>)}</ul>
-      <p className="pp-stack">Built with {p.stack.join(", ")}.</p>
       <div className="pp-actions">
-        <Link className="btn" href={`/work/${p.slug}/`}>Open the case study</Link>
-        <button type="button" className="btn btn-quiet" onClick={() => go(-1)}>Previous</button>
-        <button type="button" className="btn btn-quiet" onClick={() => go(1)}>Next project</button>
+        <PageLink locale={locale} page={p.page} className="btn">{t.openCase}<InEnglish when={!story} label={inEnglish} /></PageLink>
+        <button type="button" className="btn btn-quiet" onClick={() => go(-1)}>{t.previous}</button>
+        <button type="button" className="btn btn-quiet" onClick={() => go(1)}>{t.next}</button>
       </div>
     </article>
   );
 }
 
 export default function Shell({
-  projects, shown, exhibits, github, intro,
+  locale, inEnglish, t, drawings, cursor, status, projects, shown, exhibits, github,
 }: {
+  locale: Locale;
+  inEnglish: string;
+  t: Texts["home"]["room"];
+  drawings: Texts["home"]["drawings"];
+  cursor: string;
+  /** the line at the top of the room */
+  status: string;
   projects: Project[];
   /** how many of them, from the first, are on display; the rest only open by their own link */
   shown: number;
   exhibits: Exhibit[];
   github: React.ReactNode;
-  intro: { title: string; lead: string; where: string };
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
@@ -173,32 +189,32 @@ export default function Shell({
   const hoveredIndex = projects.findIndex((p) => p.slug === hover);
   if (gone) return null;
   return (
-    <div ref={roomRef} id="exhibition" className={`app${open ? " has-panel" : ""}`}>
+    <div ref={roomRef} id="exhibition" data-spot="" className={`app${open ? " has-panel" : ""}`}>
       <header className="topbar">
         <a href="#about" className="wordmark">Daniel Diab</a>
-        <p className="status"><span>{intro.where}</span><BogotaClock /></p>
+        <p className="status"><span>{status}</span><BogotaClock /></p>
       </header>
 
-      {near && <RoomBoundary onFail={onFail}><Exhibition key={narrow ? "portrait" : "landscape"} exhibits={exhibits} onSelect={show} onHover={setHover} paused={(!!open && narrow) || !inRoom} shifted={!!open && !narrow} /></RoomBoundary>}
+      {near && <RoomBoundary onFail={onFail}><Exhibition key={narrow ? "portrait" : "landscape"} cursor={cursor} exhibits={exhibits} onSelect={show} onHover={setHover} paused={(!!open && narrow) || !inRoom} shifted={!!open && !narrow} /></RoomBoundary>}
 
       <div className="intro">
-        <h2 className="display">{intro.title}</h2>
-        <p>{intro.lead}</p>
-        <button type="button" className="btn btn-light" onClick={() => show("work")}>Open the list</button>
+        <h2 className="display">{t.title}</h2>
+        <p>{t.lead}</p>
+        <button type="button" className="btn btn-light" onClick={() => show("work")}>{t.list}</button>
       </div>
 
       <p className="hint" aria-live="polite">
         {hovered
-          ? <><span className="num">{String(hoveredIndex + 1).padStart(2, "0")}</span> {hovered.name}, {hovered.kind.toLowerCase()}</>
-          : <>Select a monitor to open a project</>}
+          ? <><span className="num">{String(hoveredIndex + 1).padStart(2, "0")}</span> {hovered.name}, {hovered.kind.charAt(0).toLowerCase() + hovered.kind.slice(1)}</>
+          : <>{t.hint}</>}
       </p>
 
-      <aside ref={panelRef} className="panel" role="dialog" aria-modal="false" aria-label={pi >= 0 ? projects[pi].name : "Work"} tabIndex={-1} hidden={!open}>
-        <button type="button" className="panel-close" onClick={() => show(null)}>Close</button>
-        {pi >= 0 && <ProjectPanel p={projects[pi]} i={pi} total={shown} go={go} />}
+      <aside ref={panelRef} className="panel" role="dialog" aria-modal="false" aria-label={pi >= 0 ? projects[pi].name : t.work} tabIndex={-1} hidden={!open}>
+        <button type="button" className="panel-close" onClick={() => show(null)}>{t.closePanel}</button>
+        {pi >= 0 && <ProjectPanel locale={locale} inEnglish={inEnglish} t={t} drawings={drawings} p={projects[pi]} i={pi} total={shown} go={go} />}
         {open === "work" && (
           <div className="pp">
-            <h2 className="display pp-name">Work</h2>
+            <h2 className="display pp-name pp-all">{t.work}</h2>
             <ol className="index">
               {projects.slice(0, shown).map((p, k) => (
                 <li key={p.slug}>

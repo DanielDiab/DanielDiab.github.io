@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 
 type Shot = { src: string; w: number; h: number; alt: string };
 
-export default function Tour({ image, tour, caption }: { image: Shot; tour: { src: string; alt: string; label: string }; caption?: string }) {
+export default function Tour({ image, tour, caption, t }: { t: { stop: string; loading: string; failed: string }; image: Shot; tour: { src: string; alt: string; label: string }; caption?: string }) {
   const [state, setState] = useState<"still" | "loading" | "playing" | "failed">("still");
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
@@ -32,10 +32,10 @@ export default function Tour({ image, tour, caption }: { image: Shot; tour: { sr
         {ready && (
           <button type="button" className="btn btn-ink" onClick={() => setState(on ? "still" : "loading")}>
             <svg viewBox="0 0 24 24" aria-hidden="true">{on ? <rect x="6" y="6" width="12" height="12" fill="currentColor" /> : <path d="M7 4.5v15L20 12z" fill="currentColor" />}</svg>
-            {state === "playing" ? "Stop the tour" : state === "loading" ? "Loading" : tour.label}
+            {state === "playing" ? t.stop : state === "loading" ? t.loading : tour.label}
           </button>
         )}
-        <p>{caption}{state === "failed" && " The tour could not be loaded. Try again."}</p>
+        <p>{caption}{state === "failed" && ` ${t.failed}`}</p>
       </div>
     </>
   );

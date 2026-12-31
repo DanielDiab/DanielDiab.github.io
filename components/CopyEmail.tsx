@@ -3,21 +3,21 @@
 import { useState } from "react";
 import { track } from "@/lib/analytics";
 
-export default function CopyEmail({ email }: { email: string }) {
+export default function CopyEmail({ email, t }: { email: string; t: { copy: string; copied: string; copyBlocked: string } }) {
   const [msg, setMsg] = useState("");
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      setMsg("Copied");
+      setMsg(t.copied);
       track("email-copy");
     } catch {
-      setMsg("Copy blocked. Select the address above.");
+      setMsg(t.copyBlocked);
     }
     setTimeout(() => setMsg(""), 2200);
   };
   return (
     <>
-      <button type="button" className="btn btn-solid" onClick={copy}>Copy email</button>
+      <button type="button" className="btn btn-solid" onClick={copy}>{t.copy}</button>
       <span className="toast" role="status" aria-live="polite">{msg}</span>
     </>
   );

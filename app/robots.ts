@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/i18n/locales";
 
 // Written to out/robots.txt at build time.
 export const dynamic = "force-static";

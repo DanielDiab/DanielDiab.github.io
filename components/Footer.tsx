@@ -1,13 +1,16 @@
-import Link from "next/link";
-import { profile } from "@/lib/content";
+import PageLink from "@/components/PageLink";
+import type { Locale } from "@/lib/i18n/locales";
+import { getContent } from "@/lib/content";
+import { profile } from "@/lib/profile";
 
-export default function Footer() {
+export default function Footer({ locale }: { locale: Locale }) {
+  const t = getContent(locale).t.common.footer;
   return (
     <footer className="field-indigo">
-      <Link href="/" className="closing display">{profile.name}<span className="sr">, go to the home page</span></Link>
+      <PageLink locale={locale} page="home" className="closing display">{profile.name}<span className="sr">{t.home}</span></PageLink>
       <div className="foot-row">
         <span>{profile.fullName}, {profile.location}</span>
-        <span>Built with Next.js, deployed on GitHub Pages. <a href={profile.github}>Source on GitHub</a></span>
+        <span>{t.built} <a href={profile.github}>{t.source}</a></span>
       </div>
     </footer>
   );

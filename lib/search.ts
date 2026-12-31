@@ -3,7 +3,7 @@
 // a concept retriever (cosine over concept vectors, a stand-in for embeddings),
 // and reciprocal rank fusion to merge them. No model, no API, no cost.
 
-import { profile, projects, services, roles, stack, credentials, education, masters, capabilities } from "./content.ts";
+import type { Capability } from "./content.ts";
 
 export type Doc = {
   id: string;
@@ -16,7 +16,7 @@ export type Doc = {
 
 const STOP = new Set(
   "a an the and or of to in on for with is are was were be been do does did what which who whom how why where when can could would should you your i me my we our it its this that these those about from at by as into have has had any some tell show give make get please".split(" ")
-    .concat("el la los las un una unos unas y o de del en con por para que cual como donde cuando es son fue ser tu tus mi mis me te se lo al su sus hay puedes puede".split(" "))
+    .concat("el la los las un una unos unas y o de del en con por para que cual como donde cuando es son fue ser tu tus mi mis me te se lo al su sus hay puedes puede contra".split(" "))
 );
 
 export function normalize(s: string): string {
@@ -40,7 +40,7 @@ function stem(t: string): string {
 
 // Concept groups play the role of an embedding space: words that mean
 // the same thing land on the same axis, in English or Spanish.
-const CONCEPTS: Record<string, string[]> = {
+const CONCEPTS = {
   retrieval: ["rag", "retrieval", "search", "document", "pdf", "ocr", "knowledge", "corpus", "minutes", "actas", "documento", "buscar", "busqueda", "index", "ingestion"],
   agents: ["agent", "agentic", "langgraph", "multi-agent", "mcp", "tool", "llm", "ai", "ia", "gpt", "claude", "chatbot", "assistant", "agente", "genai", "generative"],
   automation: ["automation", "automate", "workflow", "n8n", "make", "zapier", "integration", "process", "automatizar", "automatizacion", "flujo", "manual"],
@@ -60,7 +60,8 @@ const CONCEPTS: Record<string, string[]> = {
   language: ["english", "spanish", "language", "idioma", "ingle", "espanol", "bilingual"],
 };
 
-const CONCEPT_KEYS = Object.keys(CONCEPTS);
+export type Concept = keyof typeof CONCEPTS;
+const CONCEPT_KEYS = Object.keys(CONCEPTS) as Concept[];
 const WORD_TO_CONCEPT = new Map<string, number[]>();
 CONCEPT_KEYS.forEach((key, i) => {
   for (const w of CONCEPTS[key]) {
@@ -84,66 +85,8 @@ function cosine(a: number[], b: number[]): number {
   return na && nb ? dot / Math.sqrt(na * nb) : 0;
 }
 
-export function buildCapabilityDocs(): Doc[] {
-  return capabilities.map((c) => ({ id: c.key, title: c.name, href: c.href, kind: c.proof, text: [c.name, c.body, c.proof, ...c.keywords].join(" "), answer: c.body }));
-}
-
-export function buildDocs(): Doc[] {
-  const docs: Doc[] = projects.map((p) => ({
-    id: p.slug,
-    title: p.name,
-    href: `/work/${p.slug}/`,
-    kind: p.kind,
-    text: [p.name, p.kind, p.context, p.summary, p.problem, ...p.built.map((b) => `${b.title} ${b.body}`), p.decision?.body ?? "", ...p.results, ...p.stack, ...p.keywords].join(" "),
-    answer: p.summary,
-  }));
-  services.forEach((s, i) =>
-    docs.push({ id: `service-${i}`, title: s.title, href: "/#services", kind: "Service", text: [s.title, s.body, s.proof, ...s.keywords, "service hire"].join(" "), answer: `${s.body} Past result: ${s.proof}.` })
-  );
-  docs.push({
-    id: "contact",
-    title: "Contact and availability",
-    href: "/#contact",
-    kind: "Contact",
-    text: `contact hire email available job role project ${profile.status} ${profile.email} ${profile.location} remote`,
-    answer: `${profile.status}. Email ${profile.email}, or reach me on LinkedIn.`,
-  });
-  docs.push({
-    id: "location",
-    title: "Where I'm based",
-    href: "/#about",
-    kind: "About",
-    text: `where based live location ${profile.location} bogota colombia timezone ${profile.timezone} remote ${profile.languages} english spanish language`,
-    answer: `${profile.location} (${profile.timezone}). I work in ${profile.languages}.`,
-  });
-  docs.push({
-    id: "education",
-    title: "Education",
-    href: "/#about",
-    kind: "About",
-    text: `${masters.degree} ${masters.when} master maestria ${education.degree} ${education.school} ${education.when} ${education.detail} university degree graduate student`,
-    answer: `${masters.degree}, ${masters.school}. ${masters.when}. ${education.degree}, ${education.school}, ${education.when}. ${education.detail}.`,
-  });
-  roles.forEach((r, i) =>
-    docs.push({ id: `role-${i}`, title: `${r.title}, ${r.org}`, href: "/#about", kind: "Role", text: `${r.title} ${r.org} ${r.detail} ${r.when}`, answer: `${r.title} at ${r.org} (${r.when}). ${r.detail}` })
-  );
-  docs.push({
-    id: "stack",
-    title: "Stack",
-    href: "/#about",
-    kind: "Skills",
-    text: stack.map((s) => `${s.group} ${s.items.join(" ")}`).join(" "),
-    answer: stack.map((s) => `${s.group}: ${s.items.join(", ")}`).join(". ") + ".",
-  });
-  docs.push({
-    id: "credentials",
-    title: "Credentials",
-    href: "/#about",
-    kind: "Credentials",
-    text: credentials.map((c) => `${c.issuer} ${c.items.map((i) => i.name).join(" ")}`).join(" ") + " certification certificate award competition",
-    answer: credentials.map((c) => `${c.issuer}: ${c.items.map((i) => i.name).join(", ")}`).join(". ") + ".",
-  });
-  return docs;
+export function buildCapabilityDocs(capabilities: Capability[]): Doc[] {
+  return capabilities.map((c) => ({ id: c.key, title: c.name, href: c.page ? `/${c.page}/` : `/${c.hash}`, kind: c.proof, text: [c.name, c.body, c.proof, ...c.keywords].join(" "), answer: c.body }));
 }
 
 type Indexed = { doc: Doc; tokens: string[]; tf: Map<string, number>; vec: number[] };
@@ -156,7 +99,7 @@ export type Trace = {
   keyword: Hit[];
   concept: Hit[];
   fused: Hit[];
-  concepts: string[];
+  concepts: Concept[];
   /** only when nothing matches: the documents whose words are spelled most like the query, or none */
   nearest: Hit[];
   ms: number;
@@ -227,7 +170,7 @@ export function createIndex(docs: Doc[]) {
     const t0 = typeof performance !== "undefined" ? performance.now() : 0;
     const done = (tr: Omit<Trace, "ms">): Trace => ({ ...tr, ms: Math.max(0.1, (typeof performance !== "undefined" ? performance.now() : 0) - t0) });
     const q = tokenize(query);
-    const base = { query, keyword: [], concept: [], fused: [], concepts: [] as string[], nearest: [] as Hit[] };
+    const base = { query, keyword: [], concept: [], fused: [], concepts: [] as Concept[], nearest: [] as Hit[] };
     if (!query.trim()) return done({ ...base, blocked: "empty" });
     if (INJECTION.test(query)) return done({ ...base, blocked: "injection" });
 

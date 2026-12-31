@@ -32,7 +32,7 @@ html:not(.js) .sh { background: var(--ink); }
 .sh-nav a.on { background: var(--gold); color: var(--ink); }
 .sh-nav a.on .num { color: var(--ink); }
 .sh-now { display: none; font-size: var(--s-small); font-weight: 600; }
-.sh-now span { color: var(--gold-text); }
+.sh-now span:not(.sh-of) { color: var(--gold-text); }
 .sh-now b { margin-left: 6px; }
 .sh-cta { padding: 10px 16px; background: var(--white); color: var(--ink); font-weight: 700; font-size: var(--s-small); font-stretch: 120%; text-transform: uppercase; text-decoration: none; transition: background-color 0.2s ease; }
 .sh-nav a, .sh-cta { white-space: nowrap; }
@@ -332,13 +332,22 @@ html:not(.js) .sh { background: var(--ink); }
   .sm-meta em { font-size: 0.8125rem; }
 }
 /* the header gets compact before its links run out of room */
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
+  .sh { gap: 14px; }
+  .sh-nav a { gap: 6px; padding: 9px; }
+}
+@media (max-width: 1260px) {
   .sh { gap: 10px; }
   .sh-nav a { padding: 9px 7px; font-size: 0.9375rem; }
   .sh-cta { padding: 9px 10px; font-size: 0.875rem; }
   .sh-nav a .num { display: none; }
 }
-@media (max-width: 940px) { .sh-nav a { padding: 9px 5px; } }
+@media (max-width: 980px) {
+  .sh-nav a { padding: 9px 5px; }
+  .sh-cv { display: none; }
+  /* the résumé moves from the header to the hero */
+  .h2-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+}
 @media (max-width: 1100px) {
   .h2-foot { grid-template-columns: 1fr; }
 }
@@ -512,6 +521,10 @@ html:not(.js) .sh { background: var(--ink); }
   .sh-cta { display: none; }
   .sh { gap: 8px; }
   .sh-now { font-size: 0.875rem; }
+  /* the EN / ES button takes the place of the total; the menu still lists all seven */
+  .sh-of { display: none; }
+  .sh .ls { font-size: 0.875rem; }
+  .ls-l { padding: 9px 6px; }
   .sh-now b { display: inline; margin-left: 4px; }
 }
 
@@ -535,3 +548,54 @@ html:not(.js) .sh { background: var(--ink); }
 
 /* the smallest phones: the chapter number is enough beside the name */
 @media (max-width: 365px) { .sh-now b { display: none; } }
+
+/* The Spanish labels are longer: the résumé button takes two lines, and the header gets compact sooner.
+   Checked at every width from 320 to 1920. */
+:lang(es) .sh-cv { max-width: 11em; padding-top: 5px; padding-bottom: 5px; white-space: normal; text-align: center; line-height: 1.15; }
+@media (max-width: 1560px) {
+  :lang(es) .sh { gap: 14px; }
+  :lang(es) .sh-nav a { padding: 9px; }
+  :lang(es) .sh-nav a .num { display: none; }
+}
+@media (max-width: 1260px) {
+  :lang(es) .sh { gap: 10px; }
+  :lang(es) .sh-nav a { padding: 9px 7px; }
+}
+@media (max-width: 1130px) {
+  :lang(es) .sh { gap: 8px; }
+  :lang(es) .sh-nav a { padding: 9px 5px; }
+}
+@media (max-width: 1100px) {
+  :lang(es) .sh-cv { display: none; }
+  :lang(es) .h2-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+}
+@media (max-width: 980px) { :lang(es) .sh-nav a { padding: 9px 4px; font-size: 0.875rem; } }
+@media (max-width: 640px) {
+  :lang(es) .sh-of { display: none; }
+  :lang(es) .sh-cta { display: none; }
+}
+@media (max-width: 430px) {
+  :lang(es) .sh { gap: 8px; }
+  :lang(es) .sh-now { padding: 8px; font-size: 0.8125rem; }
+  :lang(es) .sh-now > span { display: none; }
+}
+/* On a phone the rows only show an arrow: a case in English says it in words, like the two big cards. */
+@media (max-width: 900px) {
+  .pl-row:has(.in-en) { grid-template-areas: "n name name" ". kind kind" ". res res" ". go go"; }
+  .pl-row:has(.in-en) .pl-go { justify-self: start; margin-top: 4px; }
+  .pl-row:has(.in-en) .pl-go-t { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+}
+/* The cards of Skills are hidden on a phone because Work already shows those projects. PACO isn't there, so it stays. */
+@media (max-width: 900px) {
+  .sm-cards:has(.in-en) { display: block; grid-column: 1; grid-row: auto; order: 1; }
+  .sm-cards:has(.in-en) > :not(.sm-more) { display: none; }
+}
+/* Capital letters with accents need air between lines. */
+:lang(es) h2.display { line-height: 1.02; }
+:lang(es) .btn { text-align: center; padding-block: 8px; }
+@media (max-width: 380px) {
+  :lang(es) .sh-now b { display: none; }
+  :lang(es) .sh-now > span:first-child { display: inline; }
+}
+@media (max-width: 365px) { :lang(es) .sh { gap: 4px; } }
+@media (max-width: 380px) { :lang(es) .sh-menu a b { font-size: 7.6vw; } }
