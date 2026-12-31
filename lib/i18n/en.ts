@@ -193,7 +193,7 @@ export const en = {
     },
     path: {
       title: "Experience",
-      lead: "Where I've worked, what I studied, and every certification with its ID and a link to verify it.",
+      lead: "Where I've worked, what I studied, and my certifications, with an ID and a link to verify them where there is one.",
       today: "now",
       roles: {
         research: {
