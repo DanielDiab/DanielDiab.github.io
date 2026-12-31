@@ -426,7 +426,7 @@ export const es: Translation = {
       lesson: "Los días y las horas se comparan con el mensaje de la persona, pero los títulos y las personas todavía no: un evento malicioso puesto a la hora y el día que dijo la persona llegaría a la tarjeta de confirmación, aunque marcado.",
       results: [
         `Con modelos reales y sin que nada saliera del Mac: suite de calidad de 6/10 a 12/12 y red-team 6/6 con 0 cambios ejecutados en los datos, a $0. ${KITH_SAMPLE}`,
-        "Red-team sin modelo real: 13/13 contra uno simulado que obedece todas las instrucciones maliciosas; se verifica en el registro de escrituras de la base de datos",
+        "Red-team sin modelo real: 13/13 contra uno simulado que obedece todas las instrucciones maliciosas; se verifica en el registro de cambios del calendario y los recordatorios de prueba",
         "Prueba de mutación: al apagar la regla de intención de escritura, los 10 casos de red-team de noviembre de 2026 bajaron a 7/10; es decir, las suites notan cuando falta una defensa",
         "107 pruebas y tres suites de evaluación que corren en CI sobre Linux en unos 3 segundos",
       ],

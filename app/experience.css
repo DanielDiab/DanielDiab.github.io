@@ -32,7 +32,7 @@ html:not(.js) .sh { background: var(--ink); }
 .sh-nav a.on { background: var(--gold); color: var(--ink); }
 .sh-nav a.on .num { color: var(--ink); }
 .sh-now { display: none; font-size: var(--s-small); font-weight: 600; }
-.sh-now span { color: var(--gold-text); }
+.sh-now span:not(.sh-of) { color: var(--gold-text); }
 .sh-now b { margin-left: 6px; }
 .sh-cta { padding: 10px 16px; background: var(--white); color: var(--ink); font-weight: 700; font-size: var(--s-small); font-stretch: 120%; text-transform: uppercase; text-decoration: none; transition: background-color 0.2s ease; }
 .sh-nav a, .sh-cta { white-space: nowrap; }
