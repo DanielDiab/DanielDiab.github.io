@@ -214,7 +214,7 @@ export const en = {
         ambassador: {
           title: "Ambassador",
           org: "IEEE CS SYP TechX Initiative",
-          detail: "Represents the program within the Section, supporting outreach and technical education.",
+          detail: "Represents the TechX program, supporting outreach and technical education.",
         },
         techtalks: {
           title: "Organizer",

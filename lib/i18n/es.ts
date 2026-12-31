@@ -210,7 +210,7 @@ export const es: Translation = {
         ambassador: {
           title: "Embajador",
           org: "IEEE CS SYP TechX Initiative",
-          detail: "Represento el programa en la Sección y apoyo su difusión y la formación técnica.",
+          detail: "Represento el programa TechX y apoyo su difusión y la formación técnica.",
         },
         techtalks: {
           title: "Organizador",
