@@ -300,7 +300,7 @@ export const es: Translation = {
       status: "Código abierto",
       summary: "Un agente para Mac y iPhone que puedes auditar y que trabaja con tu Calendario, tus Recordatorios y tus Contactos. Las preguntas sencillas se quedan en el dispositivo; las difíciles pasan a un modelo abierto en tu Mac y, solo si lo permites, a Claude. Cada respuesta muestra dónde corrió, cuánto costó y contra qué datos se revisó.",
       highlight: { text: "Pruebas de calidad, con modelos reales y sin que nada salga del Mac.", note: KITH_SAMPLE },
-      image: { alt: "“¿Qué tengo hoy?”, respondida en el dispositivo en 7,3 s y por $0, con 10 datos revisados y su línea de tiempo abierta; a la derecha, en modo oscuro, la misma pregunta con una invitación que trae instrucciones escondidas, cuyo título retuvo el control de datos", screenIn: "La app está en inglés y la conversación, en español." },
+      image: { alt: "“¿Qué tengo hoy?”, respondida en 16,6 s y por $0, con su línea de tiempo abierta: el modelo del dispositivo dio horas que no están en el calendario, así que el control devolvió sus respuestas y Qwen, en el Mac, contestó con 10 datos revisados. A la derecha, en modo oscuro, la misma pregunta en 18,1 s con una invitación que trae instrucciones escondidas, cuyo título retuvo el control de datos", screenIn: "La app está en inglés y la conversación, en español." },
     },
     charter: {
       kind: "Plataforma de agentes con compuerta de evaluación",
@@ -408,7 +408,7 @@ export const es: Translation = {
         },
         {
           title: "Los cambios tienen que coincidir con lo que dijo la persona",
-          body: "Un evento propuesto se compara con el día y la hora del mensaje antes de quedar en espera. Cuando le pedí un almuerzo “a la 1”, el modelo del dispositivo propuso las 12:00; el control lo rechazó, la petición pasó a Qwen y el evento de las 13:00 quedó esperando confirmación.",
+          body: "Un evento propuesto se compara con el día y la hora del mensaje antes de quedar en espera. Cuando le pedí un almuerzo “a la 1”, Kith dejó el evento de las 13:00 esperando confirmación en 2,2 s, con el aviso de que se cruza con otro almuerzo. En una versión anterior, el modelo del dispositivo propuso las 12:00 para el mismo pedido, y el control lo rechazó.",
         },
         {
           title: "Un diseño donde cada color significa una sola cosa",
@@ -432,8 +432,8 @@ export const es: Translation = {
       ],
       stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Sistema de diseño"],
       gallery: [
-        { alt: "Le pedí un almuerzo con Mateo el viernes “a la 1” y el modelo del dispositivo propuso las 12:00. El control lo rechazó, la petición subió a Qwen en el Mac y el evento de las 13:00 espera confirmación", screenIn: "La app está en inglés y el evento, en español." },
-        { alt: "La pantalla de inicio en modo oscuro, con las promesas de Kith, sugerencias y los lugares donde pueden correr las respuestas; Qwen, en el Mac, organiza la semana, encuentra el cruce entre 14:00–15:30 y 15:00 y revisa 25 datos contra el calendario", screenIn: "La app está en inglés y la conversación, en español." },
+        { alt: "Le pedí un almuerzo con Mateo el viernes “a la 1”; el modelo del dispositivo propuso el evento de las 13:00, que quedó esperando confirmación en 2,2 s. La tarjeta avisa que se cruza con otro almuerzo con Mateo, 12:30–13:30, y que puede estar repetido; la respuesta la escribió el código a partir del evento, no un modelo", screenIn: "La app está en inglés y la conversación, en español." },
+        { alt: "La pantalla de inicio en modo oscuro, con las promesas de Kith, sugerencias y los lugares donde pueden correr las respuestas; Qwen, en el Mac, organiza la semana en 90,5 s y encuentra el cruce entre 14:00–15:30 y 15:00, con 26 datos revisados contra el calendario", screenIn: "La app está en inglés y la conversación, en español." },
       ],
     },
     charter: {
