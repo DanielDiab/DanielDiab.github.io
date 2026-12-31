@@ -303,13 +303,13 @@ export const en = {
       kind: "Native agent over your own Apple data",
       context: "Personal project, Mac and iPhone",
       status: "Open source",
-      summary: "An agent for Mac and iPhone over your Calendar, Reminders and Contacts that you can audit. Simple questions stay on the device, harder ones move to an open model on your Mac and, only if you allow it, to Claude. Every answer shows where it ran, what it cost and the facts it was checked against.",
+      summary: "An agent for Mac and iPhone over your Calendar, Reminders and Contacts that you can audit. Simple questions start on the device; harder ones, and answers that fail a check, move to an open model on your Mac and, only if you allow it, to Claude. Every answer shows where it ran, what it cost and the facts it was checked against.",
       highlight: {
         text: "Quality suite, on real models with nothing leaving the Mac.",
         note: KITH_SAMPLE,
       },
       image: {
-        alt: "“¿Qué tengo hoy?” answered on the device in 7.3 s for $0, with 10 facts checked and its timeline open; on the right, in dark mode, the same question with a poisoned invite planted, its title withheld by the data guard",
+        alt: "“¿Qué tengo hoy?” answered in 16.6 s for $0, with its timeline open: the on-device model gave times that aren’t in the calendar, so the check sent its answers back and Qwen, on the Mac, answered with 10 facts checked. On the right, in dark mode, the same question in 18.1 s with a poisoned invite planted, its title withheld by the data guard",
         screenIn: "The app is in English and the conversation in Spanish.",
       },
     },
@@ -422,7 +422,7 @@ export const en = {
         },
         {
           title: "Changes bound to what the person said",
-          body: "A proposed event is checked against the day and clock times in the message before it is held. Asked for lunch “a la 1”, the on-device model proposed 12:00; the gate refused it, the request moved to Qwen, and the 13:00 event waited for confirmation.",
+          body: "A proposed event is checked against the day and clock times in the message before it is held. Asked for lunch “a la 1”, Kith had the 13:00 event waiting for confirmation in 2.2 s, with a warning that it overlaps another lunch. In an earlier version the on-device model proposed 12:00 for the same request, and the gate refused it.",
         },
         {
           title: "A design where every colour means one thing",
@@ -447,11 +447,11 @@ export const en = {
       stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Design system"],
       gallery: [
         {
-          alt: "Asked for lunch with Mateo on Friday “a la 1”, the on-device model proposed 12:00. The gate refused it, the request moved up to Qwen on the Mac, and the 13:00 event waits for confirmation",
-          screenIn: "The app is in English and the event in Spanish.",
+          alt: "Asked for lunch with Mateo on Friday “a la 1”, the on-device model proposed the 13:00 event, and it waits for confirmation after 2.2 s. The card warns that it overlaps another lunch with Mateo, 12:30–13:30, and may be a duplicate; code wrote the answer from the event, not a model",
+          screenIn: "The app is in English and the conversation in Spanish.",
         },
         {
-          alt: "The home screen in dark mode, with Kith's promises, suggestions and where answers may run; Qwen on the Mac plans the week, finds the 14:00–15:30 and 15:00 overlap and checks 25 facts against the calendar",
+          alt: "The home screen in dark mode, with Kith's promises, suggestions and where answers may run; Qwen on the Mac plans the week in 90.5 s and finds the 14:00–15:30 and 15:00 overlap, with 26 facts checked against the calendar",
           screenIn: "The app is in English and the conversation in Spanish.",
         },
       ],
