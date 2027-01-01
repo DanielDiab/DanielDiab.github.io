@@ -27,7 +27,7 @@ export const en = {
     footer: { home: ", go to the home page", built: "Built with Next.js, deployed on GitHub Pages.", source: "Source on GitHub" },
     site: {
       title: "Daniel Diab, AI Engineer: agents, RAG and evaluation",
-      description: "I build AI agents you can audit: evaluation gates, guardrails, tracing and cost control. Bogotá, Colombia.",
+      description: "Daniel Felipe Diab González, AI Engineer in Bogotá, Colombia. I build AI agents you can audit: evaluation gates, guardrails, tracing and cost control.",
       // the line on the picture shown when the site is shared (scripts/og-image.html)
       shareLine: "Agents · RAG · Evaluation",
       shareAlt: "Daniel Diab, AI Engineer. Agents, RAG and evaluation. danieldiab.github.io",

@@ -7,9 +7,9 @@ import { useEffect, useRef } from "react";
 // a slow wave runs through the letters instead. Positions are measured once per layout,
 // so the effect never chases its own reflow.
 
-type Props = { first: string; last: string; photo: string; /** the word after the name in the photo's description */ portrait: string };
+type Props = { first: string; last: string; photo: string; /** the name in the photo's description */ fullName: string; /** the word after it */ portrait: string };
 
-export default function KineticName({ first, last, photo, portrait }: Props) {
+export default function KineticName({ first, last, photo, fullName, portrait }: Props) {
   const root = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -76,7 +76,7 @@ export default function KineticName({ first, last, photo, portrait }: Props) {
       <span className="sr">{first} {last}</span>
       <span className="kn-line kn-1" aria-hidden="true">{word(first)}</span>
       <span className="kn-line kn-2" aria-hidden="true">
-        <span className="kn-face"><img src={photo} fetchPriority="high" width={580} height={580} alt={`${first} ${last}, ${portrait}`} /></span>
+        <span className="kn-face"><img src={photo} fetchPriority="high" width={580} height={580} alt={`${fullName}, ${portrait}`} /></span>
         {word(last)}
       </span>
     </h1>
