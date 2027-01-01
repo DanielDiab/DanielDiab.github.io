@@ -35,6 +35,8 @@ export type StoryText = {
   stack: string[];
   note?: string;
   tour?: { label: string; alt: string };
+  /** `still` describes the frame shown before playing; `scenes` are what the video shows, in order */
+  video?: { label: string; alt: string; still: string; scenes: string[]; note: string };
   gallery?: ShotText[];
 };
 

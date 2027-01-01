@@ -34,7 +34,11 @@ trails the pointer and says "Open" over monitors and "View" over project cards. 
 **Projects on display.** Six, in this order: Kith, Charter, Botville, SenecaReader, CHRO/MATIC and Stochastic.
 PACO is off display (`offDisplay` in `lib/content.ts`): it keeps its case study, its line in the skill map and its /#paco link.
 Botville's pictures and its 16-second tour are its real page fed with made-up agents. The tour is an animated WebP behind a button
-(`tour`, `components/Tour.tsx`): it needs no change to the content policy, never starts by itself and only downloads when asked for.
+(`tour`, `components/Tour.tsx`): it needs nothing in the content policy beyond the images, never starts by itself and only downloads when asked for.
+Kith's case opens with a real video, its repository's `docs/demo/kith-demo.mp4` (`video`, `components/Demo.tsx`), so it can be paused and rewound.
+It follows the same rules: a still and a button, nothing downloaded before pressing it. It does need the content policy: `scripts/csp.mjs` allows
+`media-src 'self'`, and only the built site in `out/` shows whether that works, because `next dev` has no policy. The video is upright: beside its
+three scenes on a wide screen and never taller than it, edge to edge on a phone.
 SenecaReader belongs to Universidad de los Andes, so its page uses a drawing and public facts only. The Uniandes agent platform is parked
 (`lib/parked.ts`) until its contract allows screenshots and figures; the role stays in the timeline.
 OptiCloud (a course project) and the freelance work (a job, not a project) were taken off the wall; the
@@ -73,7 +77,8 @@ Six sizes: 16 / 19 / 26 / 76 / 130 px, plus the 216px hero line.
 ## Pictures
 
 All photographs and screenshots are Daniel's own (`public/img/`), shown as taken with no filters.
-The one deliberate crop is the portrait inside the name.
+The deliberate crops are the portrait inside the name and Kith's screenshots, cut to the conversation so they can be read:
+the lead one is the lunch card with its overlap warning, and the 4:3 closeup for the monitor comes from a frame of the video.
 PACO images come from his Behance project. Projects without screenshots (the agent platform,
 freelance work, OptiCloud) use flat drawings in `components/Stills.tsx` until real ones exist.
 

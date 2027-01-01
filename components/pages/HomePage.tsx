@@ -15,10 +15,9 @@ import { profileJsonLd } from "@/lib/site";
 
 // Which plinth each project stands on: three tall ones at the back, three in front.
 const ROOM = ["botville", "kith", "charter", "senecareader", "chromatic", "stochastic"];
+// A 4:3 picture fills a monitor, so a project with wider screenshots brings a `closeup`.
 // Terminal screenshots read as blank at monitor size, so Charter shows its drawing on the screen.
 const DRAWN = new Set(["charter"]);
-// A 4:3 picture fills a monitor: Kith's confirmation screen has that shape; others bring a `closeup`.
-const SCREEN: Record<string, string> = { kith: "/img/kith-held.webp" };
 
 export default async function HomePage({ locale }: { locale: Locale }) {
   const repos = await getRepos(6);
@@ -29,7 +28,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
   const exhibits: Exhibit[] = ROOM.map((slug) => {
     const i = projects.findIndex((p) => p.slug === slug);
     const p = projects[i];
-    return { slug, name: p.name, index: String(i + 1).padStart(2, "0"), src: DRAWN.has(slug) ? undefined : SCREEN[slug] ?? p.closeup?.src ?? p.image?.src, svgId: p.image && !DRAWN.has(slug) ? undefined : `still-${slug}`, bg: STILL_BG[slug] ?? "#1b1b1b" };
+    return { slug, name: p.name, index: String(i + 1).padStart(2, "0"), src: DRAWN.has(slug) ? undefined : p.closeup?.src ?? p.image?.src, svgId: p.image && !DRAWN.has(slug) ? undefined : `still-${slug}`, bg: STILL_BG[slug] ?? "#1b1b1b" };
   }).filter((e) => e.name);
 
   // the room's list panel ends with the latest repositories

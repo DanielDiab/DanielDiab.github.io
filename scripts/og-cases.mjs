@@ -25,9 +25,8 @@ const asset = (path) => pathToFileURL(join(root, path)).href;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 // How a screenshot sits in the strip under the name, where the default (cover, from the top) doesn't work.
-// Kith's confirmation screen says more at this size than its lead picture.
 const FRAME = {
-  kith: { src: "/img/kith-held.webp", position: "50% 3%" },
+  kith: { position: "50% 16%" }, // the event and its overlap warning
   charter: { bg: "#fbf4e4" },
   botville: { position: "50% 34%" },
   paco: { bg: "#000", fit: "contain", position: "50% 50%" },

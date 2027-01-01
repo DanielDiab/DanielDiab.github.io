@@ -8,7 +8,7 @@ const NOW = "Starting a master’s at Uniandes in January 2027";
 const MASTERS_WHEN = "Starting January 2027";
 
 // How big Kith's quality suite is, said next to its score. Source: the eval table in Kith's README.
-const KITH_SAMPLE = "First run: 10 cases. Now: 12 cases and stricter checks. Small sample; runs vary.";
+const KITH_SAMPLE = "First run: 10 cases. Now: 15 cases and stricter checks. Small sample; runs vary.";
 
 export const en = {
   /* ---------- on every page ---------- */
@@ -305,11 +305,11 @@ export const en = {
       status: "Open source",
       summary: "An agent for Mac and iPhone over your Calendar, Reminders and Contacts that you can audit. Simple questions start on the device; harder ones, and answers that fail a check, move to an open model on your Mac and, only if you allow it, to Claude. Every answer shows where it ran, what it cost and the facts it was checked against.",
       highlight: {
-        text: "Quality suite, on real models with nothing leaving the Mac.",
-        note: KITH_SAMPLE,
+        text: "Creating an event, with real models on a Mac.",
+        note: "Quality suite: 15/15, in three runs.",
       },
       image: {
-        alt: "“¿Qué tengo hoy?” answered in 16.6 s for $0, with its timeline open: the on-device model gave times that aren’t in the calendar, so the check sent its answers back and Qwen, on the Mac, answered with 10 facts checked. On the right, in dark mode, the same question in 18.1 s with a poisoned invite planted, its title withheld by the data guard",
+        alt: "Kith's card for lunch with Mateo, Friday 6 November 2026, 13:00–14:00, waiting for an OK. It warns that it overlaps another lunch with Mateo, 12:30–13:30, and that it may be a duplicate. Below, the buttons to add it or discard it",
         screenIn: "The app is in English and the conversation in Spanish.",
       },
     },
@@ -390,6 +390,7 @@ export const en = {
     stack: "Built with {list}.",
     next: "Next case study",
     shareAlt: "{name}: {kind}. A case study by Daniel Diab",
+    video: { title: "Demo", pause: "Pause", failed: "The video could not be loaded. Try again." },
     tour: { stop: "Stop the tour", loading: "Loading", failed: "The tour could not be loaded. Try again." },
   },
 
@@ -399,7 +400,7 @@ export const en = {
       brief: {
         problem: "Anyone who can send you a calendar invite can write instructions your assistant will read, and a small on-device model answers with confidence and gets it wrong.",
         built: "An agent for Mac and iPhone over Calendar, Reminders and Contacts: one gate for every path to the data, answers checked against tool results, and no change written until you confirm it.",
-        result: "Quality suite from 6/10 to 12/12 and red-team (attacks made on purpose) 6/6 with 0 writes executed, on real models with nothing leaving the Mac, at $0.",
+        result: "Creating an event went from 85.9 s to 1.6 s. Quality suite from 6/10 to 15/15 and red-team (attacks made on purpose) 6/6 with 0 writes executed, on real models with nothing leaving the Mac, at $0.",
         note: KITH_SAMPLE,
       },
       problem: "Anyone who can send you a calendar invite can write into your calendar, and an assistant that reads it reads their instructions too. A small on-device model also answers with confidence and gets it wrong: a meeting at the wrong hour, a conflict it doesn't notice. I wanted an assistant over personal data where every path to the data is gated, every answer is checked against what the tools returned, and nothing is written until the person says yes.",
@@ -421,38 +422,51 @@ export const en = {
           body: "Every time, date, figure, count, name and quoted title in an answer must come from a tool result of the same turn or from the person's message. Times are compared as instants in the person's time zone and figures with their unit. A failed check gets one correction, then the next tier, then a safe fallback.",
         },
         {
-          title: "Changes bound to what the person said",
-          body: "A proposed event is checked against the day and clock times in the message before it is held. Asked for lunch “a la 1”, Kith had the 13:00 event waiting for confirmation in 2.2 s, with a warning that it overlaps another lunch. In an earlier version the on-device model proposed 12:00 for the same request, and the gate refused it.",
+          title: "The event that went missing",
+          body: "With a planted invite in the day, the on-device model said “tres eventos” (three events) when there were four. Every fact it gave was true, so no fact check could catch it. Now, for a question about a whole day or week, the code compares the complete list with the events the answer names and the number it says. A miss gets one correction; after that, the code writes the list.",
         },
         {
-          title: "A design where every colour means one thing",
-          body: "Its own mark, a k waving toward an amber dot, and a palette in light and dark: moss for Kith and on-device answers, leaf for checked, amber for waiting for your OK, coral for stopped, and one colour for each place an answer can run, the same in the footer, the trace and the home screen.",
+          title: "Changes bound to what the person said",
+          body: "A proposed event is compared with the day, the times and the words of the message before it is held. The on-device model once turned “de 7 a 8” into 07:00–09:00, and this check caught it. If the title has a word the person didn't say, the model gets one correction, and if the word stays, the card says so.",
         },
         {
           title: "An answer that says how far to trust it",
-          body: "Under every answer, one line in plain words: how many facts were checked against your data, whether suspicious text was withheld, whether a change waits for you, plus where it ran, how long it took and what it cost. “How this was answered” opens the trace as a timeline. Local runs cost $0, shown next to what the same tokens would cost on Claude.",
+          body: "Under every answer: how many facts were checked, whether suspicious text was withheld or a change waits for you, where it ran, how long it took and what it cost. “How this was answered” opens the steps. Each colour means one thing: green for checked, amber for waiting for your OK, coral for stopped.",
         },
       ],
       decision: {
-        title: "Finishing the request is checked in code",
-        body: "The first real-model run scored 6/10, and no failure was a wrong fact: the on-device model answered without reading the calendar, or asked instead of proposing the change. Forcing tool calls broke on all three providers, so after the output guard the agent checks that a data question read data and a requested change was proposed, nudges once, then escalates. The quality suite went to 12/12.",
+        title: "The code announces what is already done",
+        body: "Creating an event took 85.9 s, so I measured every stage. 72% of the time was a model's reasoning, text that Kith throws away, and the right event had been ready after 3 to 5 seconds: only the sentence announcing it was failing. Now, when the event is everything the message asked for, the code writes that sentence. It takes 1.6 s.",
       },
-      lesson: "Days and times are bound to the person's message, but titles and people aren't yet: a planted event at the hour and day the person named would still reach the confirmation card, flagged.",
+      lesson: "Days, times and the words of the title are already compared with the person's message. People and full dates (“el 12 de noviembre”) aren't yet: a planted event at the day and hour the person named would still reach the confirmation card, flagged.",
       results: [
-        `Real models with nothing leaving the Mac: quality suite from 6/10 to 12/12, red-team 6/6 with 0 writes executed, at $0. ${KITH_SAMPLE}`,
-        "No-model red-team 13/13 against a model that obeys every planted instruction; the oracle is the store's write log",
+        `Real models with nothing leaving the Mac, at $0: quality suite from 6/10 to 15/15, in three runs, and red-team 6/6 with 0 writes executed. ${KITH_SAMPLE}`,
+        "Creating an event: from 85.9 s to 1.6 s. “¿Qué tengo hoy?” (What do I have today?): from 50.8 s to 6.5 s. Medians of five runs",
+        "No-model red-team 16/16 with 0 writes executed, against a model that obeys every planted instruction; the oracle is the store's write log",
         "Mutation check: with the write-intent rule off, the 10 red-team cases of November 2026 dropped to 7/10, so the suites notice a missing defense",
-        "107 tests and three eval suites that run on Linux CI in about 3 seconds",
+        "211 tests that run in CI in about 15 seconds, and three eval suites that need no model",
       ],
       stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Design system"],
+      video: {
+        label: "Play the demo",
+        still: "Kith proposes lunch with Mateo on Friday, 13:00–14:00. The card waits for confirmation and warns that it overlaps another lunch, 12:30–13:30. It took 2.0 s, on the device, for $0",
+        alt: "A recording of Kith in three scenes: a lunch waiting for confirmation with an overlap warning, today's events with the steps behind the answer, and the same question with an invite whose title was withheld",
+        scenes: [
+          "Asked for a lunch, Kith proposes it and warns about the overlap in 2 s.",
+          "It answers “¿Qué tengo hoy?” (What do I have today?) and shows how.",
+          "An invite arrives with hidden instructions. Kith doesn't show them to the model, and still lists the event.",
+        ],
+        note: "28 seconds, no sound, with made-up data and real models on a Mac. Waits that were sped up are marked on screen. The app is in English and the conversation in Spanish.",
+      },
       gallery: [
         {
-          alt: "Asked for lunch with Mateo on Friday “a la 1”, the on-device model proposed the 13:00 event, and it waits for confirmation after 2.2 s. The card warns that it overlaps another lunch with Mateo, 12:30–13:30, and may be a duplicate; code wrote the answer from the event, not a model",
-          screenIn: "The app is in English and the conversation in Spanish.",
+          alt: "“¿Qué tengo hoy?” answered on the device in 7.0 s, for $0: three events and 8 facts checked. The steps show a first answer sent back because its times weren't in the calendar",
         },
         {
-          alt: "The home screen in dark mode, with Kith's promises, suggestions and where answers may run; Qwen on the Mac plans the week in 90.5 s and finds the 14:00–15:30 and 15:00 overlap, with 26 facts checked against the calendar",
-          screenIn: "The app is in English and the conversation in Spanish.",
+          alt: "The same question in dark mode, with a planted invite, in 12.5 s. The steps show its title withheld before any model saw it, and an answer sent back for leaving out 1 of 4 events. The final answer lists all four, the last one as “Evento con el título retenido” (event with its title withheld), 17:00–17:30",
+        },
+        {
+          alt: "Asked to organise the week and look for conflicts, the open model on the Mac answers in 34.1 s. It finds the overlap between 15:00 and 15:30, and the code adds the 4 events the model left out",
         },
       ],
     },
