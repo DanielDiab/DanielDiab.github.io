@@ -52,6 +52,7 @@ export const layoutMetadata = (locale: Locale, { title, description } = siteText
   ...shareMetadata({ locale, page: "home", title, description }),
   alternates: undefined,
   referrer: "strict-origin-when-cross-origin",
+  ...(profile.googleVerification && { verification: { google: profile.googleVerification } }),
 });
 
 export const homeMetadata = (locale: Locale): Metadata => ({ alternates: alternatesOf(locale, "home") });
@@ -94,6 +95,16 @@ export const profileJsonLd = (locale: Locale) => ({
     sameAs: [profile.github, profile.linkedin],
   },
 });
+
+/** The name search engines should show for the whole site. It belongs on the root page only. */
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: profile.name,
+  alternateName: [profile.fullName, "danieldiab.github.io"],
+  url: `${SITE_URL}/`,
+  publisher: { "@id": PERSON_ID },
+};
 
 export const caseJsonLd = (locale: Locale, p: Project) => ({
   "@context": "https://schema.org",

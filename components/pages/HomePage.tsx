@@ -11,7 +11,7 @@ import LangSwitch from "@/components/LangSwitch";
 import RememberLanguage from "@/components/RememberLanguage";
 import JsonLd from "@/components/JsonLd";
 import type { Locale } from "@/lib/i18n/locales";
-import { profileJsonLd } from "@/lib/site";
+import { profileJsonLd, websiteJsonLd } from "@/lib/site";
 
 // Which plinth each project stands on: three tall ones at the back, three in front.
 const ROOM = ["botville", "kith", "charter", "senecareader", "chromatic", "stochastic"];
@@ -57,6 +57,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       {locale === "en" && <RememberLanguage />}
+      {locale === "en" && <JsonLd data={websiteJsonLd} />}
       <JsonLd data={profileJsonLd(locale)} />
       <SiteHeader lang={<LangSwitch locale={locale} page="home" t={t.common.language} />} t={t.home.header} email={profile.email} mail={mailto(c.mail)} resume={profile.resume} acts={{ email: t.common.email, resume: t.common.resume }} />
       <Hero c={c} />

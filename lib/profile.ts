@@ -8,6 +8,8 @@ export const profile = {
   github: "https://github.com/DanielDiab",
   githubUser: "DanielDiab",
   linkedin: "https://www.linkedin.com/in/daniel-felipe-diab-gonzalez/",
+  // The code of Google Search Console's "HTML tag" method (only the content="…" value). Empty: no tag is written.
+  googleVerification: "qXin4r6bCVX4-VVbZK2CjOIXjCKNJZcz42qmq5_hDOg",
   // the PDF lives in public/; the hero, header, phone menu and contact link to it. It exists in English only.
   resume: "/Daniel_Diab_Resume.pdf",
 };

@@ -29,7 +29,7 @@ export const es: Translation = {
     footer: { home: ", ir al inicio", built: "Hecho con Next.js y publicado en GitHub Pages.", source: "Código en GitHub" },
     site: {
       title: "Daniel Diab, AI Engineer: agentes, RAG y evaluación",
-      description: "Construyo agentes de IA que se pueden auditar: compuertas de evaluación, guardrails, trazas y control de costos. Bogotá, Colombia.",
+      description: "Daniel Felipe Diab González, AI Engineer en Bogotá, Colombia. Construyo agentes de IA que se pueden auditar: evaluación, guardrails, trazas y costos.",
       shareLine: "Agentes · RAG · Evaluación",
       shareAlt: "Daniel Diab, AI Engineer. Agentes, RAG y evaluación. danieldiab.github.io",
     },

@@ -74,7 +74,7 @@ export function Hero({ c }: Props) {
         <p className="h2-where">Bogotá <BogotaTime /></p>
       </div>
 
-      <KineticName first="Daniel" last="Diab" photo="/img/portrait.jpg" portrait={t.portrait} />
+      <KineticName first="Daniel" last="Diab" photo="/img/portrait.jpg" fullName={profile.fullName} portrait={t.portrait} />
 
       <div className="h2-foot">
         <div className="h2-lead-wrap">
