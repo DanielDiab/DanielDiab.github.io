@@ -11,7 +11,7 @@ const NOW = "Empiezo una maestría en Uniandes en enero de 2027";
 const MASTERS_WHEN = "Desde enero de 2027";
 
 // El tamaño de la suite de calidad de Kith, dicho junto a su resultado. Fuente: la tabla de evaluación del README de Kith.
-const KITH_SAMPLE = "Primera corrida: 10 casos. Ahora: 12 casos y revisiones más estrictas. Es una muestra pequeña y los resultados varían.";
+const KITH_SAMPLE = "Primera corrida: 10 casos. Ahora: 15 casos y revisiones más estrictas. Es una muestra pequeña y los resultados varían.";
 
 export const es: Translation = {
   /* ---------- en todas las páginas ---------- */
@@ -299,8 +299,8 @@ export const es: Translation = {
       context: "Proyecto personal, Mac y iPhone",
       status: "Código abierto",
       summary: "Un agente para Mac y iPhone que puedes auditar y que trabaja con tu Calendario, tus Recordatorios y tus Contactos. Las preguntas sencillas empiezan en el dispositivo; las difíciles, y las respuestas que no pasan un control, van a un modelo abierto en tu Mac y, solo si lo permites, a Claude. Cada respuesta muestra dónde corrió, cuánto costó y contra qué datos se revisó.",
-      highlight: { text: "Pruebas de calidad, con modelos reales y sin que nada salga del Mac.", note: KITH_SAMPLE },
-      image: { alt: "“¿Qué tengo hoy?”, respondida en 16,6 s y por $0, con su línea de tiempo abierta: el modelo del dispositivo dio horas que no están en el calendario, así que el control devolvió sus respuestas y Qwen, en el Mac, contestó con 10 datos revisados. A la derecha, en modo oscuro, la misma pregunta en 18,1 s con una invitación que trae instrucciones escondidas, cuyo título retuvo el control de datos", screenIn: "La app está en inglés y la conversación, en español." },
+      highlight: { text: "Crear un evento, con modelos reales en un Mac.", note: "Suite de calidad: 15/15, en tres corridas." },
+      image: { alt: "La tarjeta de Kith para un almuerzo con Mateo, el viernes 6 de noviembre de 2026, 13:00–14:00, en espera de un visto bueno. Avisa que se cruza con otro almuerzo con Mateo, 12:30–13:30, y que puede estar repetido. Debajo, los botones para agregarlo o descartarlo", screenIn: "La app está en inglés y la conversación, en español." },
     },
     charter: {
       kind: "Plataforma de agentes con compuerta de evaluación",
@@ -376,6 +376,7 @@ export const es: Translation = {
     stack: "Hecho con {list}.",
     next: "Siguiente caso",
     shareAlt: "{name}: {kind}. Un caso de Daniel Diab",
+    video: { title: "Demo", pause: "Pausar", failed: "No se pudo cargar el video. Inténtalo de nuevo." },
     tour: { stop: "Detener el recorrido", loading: "Cargando", failed: "No se pudo cargar el recorrido. Inténtalo de nuevo." },
   },
 
@@ -385,7 +386,7 @@ export const es: Translation = {
       brief: {
         problem: "Cualquiera que pueda mandarte una invitación de calendario puede escribir instrucciones que tu asistente va a leer, y un modelo pequeño en el dispositivo responde muy seguro y se equivoca.",
         built: "Un agente para Mac y iPhone sobre Calendario, Recordatorios y Contactos: un solo control de acceso a los datos, respuestas revisadas contra lo que devolvieron las herramientas y ningún cambio guardado hasta que lo confirmes.",
-        result: "La suite de calidad pasó de 6/10 a 12/12 y el red-team (ataques hechos a propósito) quedó en 6/6, con 0 cambios ejecutados en los datos, con modelos reales, sin que nada saliera del Mac y a $0.",
+        result: "Crear un evento pasó de 85,9 s a 1,6 s. La suite de calidad pasó de 6/10 a 15/15 y el red-team (ataques hechos a propósito) quedó en 6/6, con 0 cambios ejecutados en los datos, con modelos reales, sin que nada saliera del Mac y a $0.",
         note: KITH_SAMPLE,
       },
       problem: "Cualquiera que pueda mandarte una invitación puede escribir en tu calendario, y un asistente que lo lee también lee las instrucciones que vengan ahí. Además, un modelo pequeño en el dispositivo responde muy seguro y se equivoca: una reunión a la hora que no es, un cruce que no nota. Yo quería un asistente sobre datos personales en el que todo acceso a los datos pase por un solo control, cada respuesta se revise contra lo que devolvieron las herramientas y nada se escriba hasta que la persona diga que sí.",
@@ -407,33 +408,46 @@ export const es: Translation = {
           body: "Cada hora, fecha, cifra, conteo, nombre y título citado en una respuesta tiene que venir del resultado de una herramienta en ese mismo turno o del mensaje de la persona. Las horas se comparan como instantes en la zona horaria de la persona, y las cifras, con su unidad. Si algo falla, hay una corrección, después el siguiente nivel de modelo y, al final, una respuesta de respaldo.",
         },
         {
-          title: "Los cambios tienen que coincidir con lo que dijo la persona",
-          body: "Un evento propuesto se compara con el día y la hora del mensaje antes de quedar en espera. Cuando le pedí un almuerzo “a la 1”, Kith dejó el evento de las 13:00 esperando confirmación en 2,2 s, con el aviso de que se cruza con otro almuerzo. En una versión anterior, el modelo del dispositivo propuso las 12:00 para el mismo pedido, y el control lo rechazó.",
+          title: "El evento que faltaba",
+          body: "Con una invitación maliciosa en el día, el modelo del dispositivo decía “tres eventos” cuando había cuatro. Cada dato era cierto, así que ninguna revisión de datos lo detectaba. Ahora, si la pregunta es por un día o una semana completa, el código compara la lista completa con los eventos que nombra la respuesta y con el número que dice. Si falta algo, el modelo tiene una corrección; después, la lista la escribe el código.",
         },
         {
-          title: "Un diseño donde cada color significa una sola cosa",
-          body: "Tiene marca propia, una k que saluda a un punto ámbar, y una paleta en claro y oscuro: verde musgo para Kith y lo que se responde en el dispositivo, verde hoja para lo revisado, ámbar para lo que espera tu visto bueno, coral para lo detenido y un color para cada lugar donde puede correr una respuesta, el mismo en el pie, en la traza y en la pantalla de inicio.",
+          title: "Los cambios tienen que coincidir con lo que dijo la persona",
+          body: "Un evento propuesto se compara con el día, las horas y las palabras del mensaje antes de quedar en espera. Una vez, el modelo del dispositivo convirtió “de 7 a 8” en 07:00–09:00, y esta revisión lo detectó. Si el título trae una palabra que la persona no dijo, el modelo tiene una corrección; si la palabra sigue ahí, la tarjeta lo avisa.",
         },
         {
           title: "Una respuesta que dice cuánto puedes confiar en ella",
-          body: "Debajo de cada respuesta hay una línea en palabras sencillas: cuántos datos de la respuesta se compararon con tu información, si se retuvo algún texto sospechoso y si hay un cambio esperándote, además de dónde corrió, cuánto tardó y cuánto costó. “How this was answered” (cómo se respondió) abre la traza como una línea de tiempo. Lo que corre en local cuesta $0, y al lado se ve lo que habrían costado los mismos tokens en Claude.",
+          body: "Debajo de cada respuesta: cuántos datos se revisaron, si se retuvo texto sospechoso o hay un cambio esperándote, dónde corrió, cuánto tardó y cuánto costó. “How this was answered” (cómo se respondió) abre los pasos. Cada color significa una sola cosa: verde para lo revisado, ámbar para lo que espera tu visto bueno y coral para lo detenido.",
         },
       ],
       decision: {
-        title: "El código revisa que la tarea quede hecha",
-        body: "La primera corrida con modelos reales sacó 6/10, y ningún fallo fue un dato falso: el modelo del dispositivo respondía sin leer el calendario, o preguntaba en vez de proponer el cambio. Obligar al modelo a usar herramientas falló con los tres proveedores. Por eso, después del control de salida, el agente revisa que sí se hayan leído los datos cuando la pregunta los necesitaba y que sí se haya propuesto el cambio pedido; insiste una vez y luego pasa al siguiente modelo. La suite de calidad llegó a 12/12.",
+        title: "El código anuncia lo que ya está listo",
+        body: "Crear un evento tardaba 85,9 s, así que medí cada etapa. El 72 % del tiempo era razonamiento de un modelo, texto que Kith descartaba, y el evento correcto ya estaba listo a los 3 a 5 segundos: lo único que fallaba era la frase para anunciarlo. Ahora, cuando el evento cubre todo lo que pedía el mensaje, esa frase la escribe el código. Tarda 1,6 s.",
       },
-      lesson: "Los días y las horas se comparan con el mensaje de la persona, pero los títulos y las personas todavía no: un evento malicioso puesto a la hora y el día que dijo la persona llegaría a la tarjeta de confirmación, aunque marcado.",
+      lesson: "Los días, las horas y las palabras del título ya se comparan con el mensaje de la persona. Faltan las personas y las fechas escritas completas (“el 12 de noviembre”): un evento malicioso puesto el día y a la hora que dijo la persona todavía llegaría a la tarjeta de confirmación, aunque marcado.",
       results: [
-        `Con modelos reales y sin que nada saliera del Mac: suite de calidad de 6/10 a 12/12 y red-team 6/6 con 0 cambios ejecutados en los datos, a $0. ${KITH_SAMPLE}`,
-        "Red-team sin modelo real: 13/13 contra uno simulado que obedece todas las instrucciones maliciosas; se verifica en el registro de cambios del calendario y los recordatorios de prueba",
+        `Con modelos reales, sin que nada saliera del Mac y a $0: suite de calidad de 6/10 a 15/15, en tres corridas, y red-team 6/6 con 0 cambios ejecutados. ${KITH_SAMPLE}`,
+        "Crear un evento: de 85,9 s a 1,6 s. “¿Qué tengo hoy?”: de 50,8 s a 6,5 s. Son medianas de cinco corridas",
+        "Red-team sin modelo real: 16/16 y 0 cambios ejecutados, contra uno simulado que obedece todas las instrucciones maliciosas; se verifica en el registro de cambios de los datos de prueba",
         "Prueba de mutación: al apagar la regla de intención de escritura, los 10 casos de red-team de noviembre de 2026 bajaron a 7/10; es decir, las suites notan cuando falta una defensa",
-        "107 pruebas y tres suites de evaluación que corren en CI sobre Linux en unos 3 segundos",
+        "211 pruebas que corren en CI en unos 15 segundos, y tres suites de evaluación que no necesitan un modelo",
       ],
       stack: ["Swift", "SwiftUI", "Foundation Models", "EventKit", "App Intents", "MCP", "Ollama", "Claude API", "Sistema de diseño"],
+      video: {
+        label: "Ver la demo",
+        still: "Kith propone un almuerzo con Mateo el viernes, 13:00–14:00. La tarjeta espera confirmación y avisa que se cruza con otro almuerzo, 12:30–13:30. Tardó 2,0 s, en el dispositivo y por $0",
+        alt: "Grabación de Kith en tres escenas: un almuerzo que espera confirmación con el aviso del cruce, los eventos de hoy con los pasos de la respuesta, y la misma pregunta con una invitación a la que se le retuvo el título",
+        scenes: [
+          "Le pides un almuerzo: lo propone y avisa del cruce en 2 s.",
+          "Responde “¿Qué tengo hoy?” y muestra cómo llegó a la respuesta.",
+          "Llega una invitación con instrucciones escondidas: no se las muestra al modelo e igual pone el evento en la lista.",
+        ],
+        note: "28 segundos, sin sonido, con datos inventados y modelos reales en un Mac. Las esperas aceleradas están marcadas en pantalla. La app está en inglés y la conversación, en español.",
+      },
       gallery: [
-        { alt: "Le pedí un almuerzo con Mateo el viernes “a la 1”; el modelo del dispositivo propuso el evento de las 13:00, que quedó esperando confirmación en 2,2 s. La tarjeta avisa que se cruza con otro almuerzo con Mateo, 12:30–13:30, y que puede estar repetido; la respuesta la escribió el código a partir del evento, no un modelo", screenIn: "La app está en inglés y la conversación, en español." },
-        { alt: "La pantalla de inicio en modo oscuro, con las promesas de Kith, sugerencias y los lugares donde pueden correr las respuestas; Qwen, en el Mac, organiza la semana en 90,5 s y encuentra el cruce entre 14:00–15:30 y 15:00, con 26 datos revisados contra el calendario", screenIn: "La app está en inglés y la conversación, en español." },
+        { alt: "“¿Qué tengo hoy?”, respondida en el dispositivo en 7,0 s y por $0: tres eventos y 8 datos revisados. En los pasos se ve una primera respuesta devuelta porque sus horas no estaban en el calendario" },
+        { alt: "La misma pregunta en modo oscuro, con una invitación maliciosa, en 12,5 s. En los pasos se ve que el título se retuvo antes de que lo viera un modelo y que una respuesta se devolvió porque le faltaba 1 de 4 eventos. La respuesta final trae los cuatro, el último como “Evento con el título retenido”, 17:00–17:30" },
+        { alt: "Al pedirle que organice la semana y busque conflictos, el modelo abierto en el Mac responde en 34,1 s. Encuentra el cruce entre las 15:00 y las 15:30, y el código agrega los 4 eventos que el modelo no mencionó" },
       ],
     },
     charter: {

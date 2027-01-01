@@ -35,6 +35,8 @@ type ProjectFacts = {
   closeup?: Picture;
   /** a short recording the lead picture can play on the case page: an animated WebP */
   tour?: { src: string };
+  /** a real video the case page opens with, and the frame shown until someone plays it */
+  video?: Picture & { poster: string };
   gallery?: Picture[];
   /** keeps its case study and its skills, but isn't among the six on display */
   offDisplay?: true;
@@ -45,12 +47,15 @@ type ProjectFacts = {
 const PROJECTS: ProjectFacts[] = [
   {
     slug: "kith", name: "Kith", when: "2026-11",
-    tech: ["Swift", "Foundation Models", "MCP"], figure: "6/10 → 12/12",
+    tech: ["Swift", "Foundation Models", "MCP"], figure: "86 s → 2 s",
     link: { label: "github.com/DanielDiab/Kith", href: "https://github.com/DanielDiab/Kith" },
-    image: { src: "/img/kith-today.webp", w: 2000, h: 880 },
+    image: { src: "/img/kith-lunch.webp", w: 750, h: 330 },
+    closeup: { src: "/img/kith-closeup.webp", w: 1000, h: 750 },
+    video: { src: "/video/kith-demo.mp4", w: 1120, h: 1620, poster: "/img/kith-demo.webp" },
     gallery: [
-      { src: "/img/kith-held.webp", w: 2000, h: 1500 },
-      { src: "/img/kith-week.webp", w: 2000, h: 880 },
+      { src: "/img/kith-today.webp", w: 1260, h: 1000 },
+      { src: "/img/kith-poisoned.webp", w: 1260, h: 1394 },
+      { src: "/img/kith-week.webp", w: 1260, h: 700 },
     ],
     keywords: ["swift", "swiftui", "ios", "macos", "iphone", "mac", "apple", "on-device", "foundation models", "eventkit", "calendar", "reminders", "contacts", "siri", "app intents", "agents", "mcp", "guardrails", "prompt injection", "privacy", "local", "ollama", "routing", "evals", "red team", "calendario", "privacidad"],
   },
@@ -122,9 +127,13 @@ const PROJECTS: ProjectFacts[] = [
 type Shot = Picture & ShotText;
 
 /** The case study, with its pictures. */
-export type Story = Omit<StoryText, "gallery" | "tour"> & { gallery?: Shot[]; tour?: { src: string; label: string; alt: string } };
+export type Story = Omit<StoryText, "gallery" | "tour" | "video"> & {
+  gallery?: Shot[];
+  tour?: { src: string; label: string; alt: string };
+  video?: NonNullable<ProjectFacts["video"]> & NonNullable<StoryText["video"]>;
+};
 
-export type Project = Omit<ProjectFacts, "when" | "link" | "image" | "gallery" | "tour"> & Omit<CardText, "link" | "image"> & {
+export type Project = Omit<ProjectFacts, "when" | "link" | "image" | "gallery" | "tour" | "video"> & Omit<CardText, "link" | "image"> & {
   page: PageId;
   period: string;
   link?: { label: string; href: string };
@@ -134,7 +143,7 @@ export type Project = Omit<ProjectFacts, "when" | "link" | "image" | "gallery" |
 };
 
 function buildProjects(locale: Locale, t: Translation): Project[] {
-  return PROJECTS.map(({ when, link, image, gallery, tour, ...facts }) => {
+  return PROJECTS.map(({ when, link, image, gallery, tour, video, ...facts }) => {
     const { link: linkName, image: imageText, ...card } = t.cards[facts.slug];
     const page: PageId = `work/${facts.slug}`;
     const text = existsIn(locale, page) ? t.stories[facts.slug] : undefined;
@@ -147,6 +156,7 @@ function buildProjects(locale: Locale, t: Translation): Project[] {
         ...text,
         gallery: gallery?.map((g, i) => ({ ...g, alt: "", ...text.gallery?.[i] })),
         tour: tour && text.tour && { ...tour, ...text.tour },
+        video: video && text.video && { ...video, ...text.video },
       },
     };
   });

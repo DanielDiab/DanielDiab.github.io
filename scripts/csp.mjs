@@ -23,6 +23,7 @@ for (const file of pages) {
     `script-src 'self' ${hashes.join(" ")}`,
     "style-src 'self' 'unsafe-inline'", // React writes style attributes
     `img-src 'self' data: blob: ${COUNTER}`, // blob: the 3D room turns its drawings into textures
+    "media-src 'self'", // the demo video of a case study
     "font-src 'self'",
     `connect-src 'self' ${COUNTER}`,
     "manifest-src 'self'",

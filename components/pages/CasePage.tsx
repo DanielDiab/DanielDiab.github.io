@@ -3,6 +3,7 @@ import InEnglish from "@/components/InEnglish";
 import PageLink from "@/components/PageLink";
 import PaletteDemo from "@/components/PaletteDemo";
 import Tour from "@/components/Tour";
+import Demo from "@/components/Demo";
 import { STILLS, STILL_BG } from "@/components/Stills";
 import { getContent } from "@/lib/content";
 import { captionOf, fill } from "@/lib/i18n/format";
@@ -28,7 +29,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
   const i = projects.findIndex((x) => x.slug === slug);
   const p = projects[i];
   if (!p?.story) notFound();
-  const { brief, problem, built, decision, lesson, results, stack, note, gallery, tour } = p.story;
+  const { brief, problem, built, decision, lesson, results, stack, note, gallery, tour, video } = p.story;
   const next = projects[(i + 1) % projects.length];
   const Still = STILLS[p.slug];
 
@@ -56,7 +57,9 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
         ))}
       </section>
 
-      {tour && p.image ? (
+      {video ? (
+        <Demo video={video} t={t.video} />
+      ) : tour && p.image ? (
         <div className="tour" style={{ "--bg": STILL_BG[p.slug] } as React.CSSProperties}><Tour image={p.image} t={t.tour} tour={tour} caption={p.image.caption && captionOf(p.image)} /></div>
       ) : (
         <>
@@ -80,7 +83,7 @@ export default function CasePage({ locale, slug }: { locale: Locale; slug: strin
       {gallery && (
         <section id="screens" data-spot="" className="block field-bone gallery" style={{ paddingTop: 0 }} data-reveal>
           <h2 className="display rise">{t.screens}</h2>
-          <div className="shots">
+          <div className={`shots shots-${p.slug}`}>
             {gallery.map((g, k) => (
               <figure key={g.src} className="rise" style={{ "--i": k + 1 } as React.CSSProperties}>
                 <img src={g.src} width={g.w} height={g.h} alt={g.alt} loading="lazy" />
